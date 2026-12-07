@@ -16,7 +16,7 @@ import {
 } from './helper';
 import { header } from './header';
 import { initPopup, initDropFilter, initSidebar } from './component-ui';
-import { form, toast, lazyload, wrapHtml, homeNetwork } from './modules';
+import { form, toast, lazyload, wrapHtml, homeNetwork, homeServices, homeWhyChoose } from './modules';
 
 /* Khởi tạo các thư viện, plugin từ file tổng hợp */
 import pluginsInit from './plugins-init';
@@ -51,6 +51,8 @@ $(document).ready(function () {
 	syncTabsletHoverContent();
 	countUpInit();
 	homeNetwork.init();
+	homeServices.init();
+	homeWhyChoose.init();
 	form.init();
 	toast.init();
 	lazyload.init();

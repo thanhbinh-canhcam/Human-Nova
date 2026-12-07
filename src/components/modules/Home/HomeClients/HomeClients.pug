@@ -10,8 +10,8 @@ section.section-home-clients#clients(data-gsap-layout)
 						- for (let i = 1; i <= 16; i++)
 							- const idx = String(i).padStart(2, '0')
 							.marquee-slide
-								.item-client
-									.client-logo(class="img-ratio ratio:pt-[160_240]")
+								.client-logo
+									.client-thumb(class="img-ratio ratio:pt-[160_240]")
 										+PugImg(`figma/home-clients/client-1-${idx}.png`)
 			.marquee(data-marquee-options='{"speed": 1.2, "direction": "backward", "stopOnMouseEnter": true}')
 				.marquee-viewport
@@ -19,6 +19,6 @@ section.section-home-clients#clients(data-gsap-layout)
 						- for (let i = 1; i <= 16; i++)
 							- const idx = String(i).padStart(2, '0')
 							.marquee-slide
-								.item-client
-									.client-logo(class="img-ratio ratio:pt-[160_240]")
+								.client-logo
+									.client-thumb(class="img-ratio ratio:pt-[160_240]")
 										+PugImg(`figma/home-clients/client-2-${idx}.png`)

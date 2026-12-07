@@ -15,7 +15,7 @@ function formatNumber(num) {
 }
 
 const homeNetwork = {
-	init() {
+	initChart() {
 		const chartEl = document.querySelector('.network-chart');
 		if (!chartEl) return;
 
@@ -76,6 +76,62 @@ const homeNetwork = {
 				startAt
 			);
 		});
+	},
+	initRegions() {
+		const mapWrap = document.querySelector('.network-map-wrap');
+		if (!mapWrap) return;
+
+		const boxes = Array.from(mapWrap.querySelectorAll('[data-region-box]'));
+		if (!boxes.length) return;
+
+		gsap.set(boxes, { autoAlpha: 0, y: 18, scale: 0.9, force3D: true });
+
+		const tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: mapWrap,
+				start: CONFIG.triggerStart,
+				once: true,
+			},
+		});
+
+		boxes.forEach((box, index) => {
+			const countEl = box.querySelector('[data-region-count]');
+			const target = Number(countEl?.getAttribute('data-target') || 0);
+			const startAt = index * 0.1;
+			const counter = { val: 0 };
+
+			tl.to(
+				box,
+				{
+					autoAlpha: 1,
+					y: 0,
+					scale: 1,
+					duration: 0.65,
+					ease: 'back.out(1.4)',
+					force3D: true,
+				},
+				startAt
+			);
+
+			if (countEl && target > 0) {
+				tl.to(
+					counter,
+					{
+						val: target,
+						duration: 0.9,
+						ease: CONFIG.ease,
+						onUpdate: () => {
+							countEl.textContent = Math.round(counter.val);
+						},
+					},
+					startAt
+				);
+			}
+		});
+	},
+	init() {
+		this.initChart();
+		this.initRegions();
 	},
 };
 

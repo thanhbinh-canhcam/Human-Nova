@@ -15,13 +15,13 @@
 	.hero-text
 		@apply flex-column-center gap-3
 	.hero-subtitle
-		@apply heading-4 block
-		background: linear-gradient(90deg, #80e356 0%, #c6fd9c 51%, #80e356 100%)
+		@apply heading-4 block text-transparent
+		background-image: linear-gradient(90deg, #80e356 0%, #c6fd9c 51%, #80e356 100%)
 		-webkit-background-clip: text
 		background-clip: text
-		color: transparent
 	.hero-title
-		@apply heading-60 text-white rem:max-w-[648px]
+		@apply heading-60 text-white
+		@apply lg:max-w-[calc(648/1296*100%)]
 	.hero-desc
 		@apply heading-5 font-normal text-white
 	.hero-actions
@@ -42,9 +42,8 @@
 			@apply bg-primary-2 text-utility-text
 	.block-stats
 		@apply grid grid-cols-2 gap-6 mt-12
-		@apply pt-3 border-t
-		border-color: rgba(217, 217, 217, 0.18)
-	.item-stat
+		@apply pt-3 border-t border-white/20
+	.stat-box
 		@apply flex-column items-start pt-4
 	.sub-item-value
 		@apply heading-2 text-white
@@ -54,24 +53,22 @@
 		&::before
 			content: ""
 			@apply shrink-0 rounded-full
-			width: rr(10px)
-			height: rr(10px)
-			margin-top: rr(6px)
-			background: radial-gradient(circle, #c6fd9c 0%, #80e356 100%)
+			@apply rem:w-[10px] rem:h-[10px] rem:mt-[6px]
+			background-image: radial-gradient(circle, #c6fd9c 0%, #80e356 100%)
 @screen md
 	.section-home-banner
 		.block-stats
-			@apply grid-cols-3 gap-8
+			@apply grid-cols-3 gap-base
 @screen xl
 	.section-home-banner
 		@apply rem:min-h-[955px] rem:pt-[225px] rem:pb-[108px]
 		.block-banner
-			@apply rem:max-w-[1296px] px-0
+			@apply max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)] px-0
 		.block-hero
-			@apply gap-10
+			@apply gap-base
 		.block-stats
 			@apply flex-between-row gap-4 rem:mt-[168px]
-		.item-stat
+		.stat-box
 			@apply rem:pt-[30px]
 		.sub-item-label
 			@apply rem:pt-[20px]

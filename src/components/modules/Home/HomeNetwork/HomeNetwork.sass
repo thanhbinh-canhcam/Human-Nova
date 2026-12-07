@@ -1,7 +1,7 @@
 .section-home-network
 	@apply relative overflow-hidden px-4
 	@apply py-16
-	background: linear-gradient(180deg, #ffffff 0%, #eaf8de 94.53%)
+	background-image: linear-gradient(180deg, #ffffff 0%, #eaf8de 94.53%)
 	.network-bg
 		@apply absolute-full z-0 pointer-events-none
 		opacity: 0.16
@@ -10,16 +10,15 @@
 	.block-network
 		@apply relative z-2 w-full mx-auto
 	.network-top
-		@apply flex-column gap-10
+		@apply flex-column gap-base
 	.network-left
-		@apply flex-column gap-12 w-full
+		@apply flex-column gap-base w-full
 	.network-head
 		@apply flex-column items-start gap-5
 	.network-badge
 		@apply inline-flex items-center rounded-full border
 		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
-		border-color: #eaeaea
-		color: #626364
+		@apply border-utility-border text-primary-muted
 	.network-heading
 		@apply heading-1 text-utility-text
 	.network-desc
@@ -51,20 +50,63 @@
 	.chart-caption
 		@apply body-4 text-primary-4
 	.network-map-wrap
-		@apply w-full mx-auto rem:max-w-[600px]
+		@apply w-full mx-auto
+	.network-map-stage
+		@apply relative w-full mx-auto
+	.network-map-box
+		@apply w-[78.625%] ml-[10.0625%]
 	.network-map
+		@apply w-full
 		img
 			@apply object-contain
+	.network-star-box
+		@apply absolute pointer-events-none w-[1.875%] z-2
+		left: 32.125%
+		top: 14.6925%
+		&::before, &::after
+			content: ""
+			@apply absolute inset-0 rounded-full
+			@apply border border-secondary-2 bg-secondary-2/25
+			animation: hanoiRadar 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite
+		&::after
+			animation-delay: 1.1s
+	.network-star
+		@apply relative z-1 w-full
+		animation: hanoiStarPulse 2.2s ease-in-out infinite
+		filter: drop-shadow(0 0 4px rgba(234, 13, 25, 0.55))
+		img
+			@apply object-contain
+	.network-regions
+		@apply grid grid-cols-2 gap-3 mt-6
+	.region-pill
+		@apply inline-flex items-center justify-between gap-3
+		@apply rounded-full px-4 py-2 text-white
+		@apply shadow-sm
+	.sub-item-label
+		@apply body-4 font-bold whitespace-nowrap
+	.sub-item-percent
+		@apply heading-6 font-bold whitespace-nowrap leading-none
+	.region-north
+		@apply bg-region-north
+	.region-north-central
+		@apply bg-region-north-central
+	.region-central
+		@apply bg-region-central
+	.region-highlands
+		@apply bg-region-highlands
+	.region-hcm
+		@apply col-span-2 bg-region-hcm
+	.region-mekong
+		@apply bg-region-mekong
 	.network-stats
-		@apply grid grid-cols-1 gap-8 mt-12
-	.item-stat
+		@apply grid grid-cols-1 gap-base mt-12
+	.stat-box
 		@apply flex-column items-start border-t border-primary-1 pt-6
 	.sub-item-value
-		@apply heading-2
+		@apply heading-2 text-transparent
 		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
 		-webkit-background-clip: text
 		background-clip: text
-		color: transparent
 	.sub-item-desc
 		@apply body-2 text-primary-4 pt-4
 @screen md
@@ -73,33 +115,81 @@
 			@apply grid-cols-3 rem:gap-[30px]
 		.network-chart
 			@apply rem:gap-[40px]
+		.network-map-wrap
+			@apply relative max-w-[calc(600/768*100%)]
+		.network-map-stage
+			@apply max-w-none
+			padding-top: 100%
+		.network-map-box
+			@apply absolute top-0 ml-0 w-[78.625%]
+			left: 10.0625%
+		.network-regions
+			@apply absolute inset-0 block mt-0 pointer-events-none
+		.region-pill
+			@apply absolute justify-start pointer-events-auto
+			@apply px-5 py-1 gap-4
+		.sub-item-label
+			@apply heading-7
+		.sub-item-percent
+			@apply heading-4
+		.region-north
+			left: 54.5%
+			top: 5.03375%
+		.region-north-central
+			left: 40.75%
+			top: 25.28375%
+		.region-central
+			left: 58.625%
+			top: 51.82125%
+		.region-highlands
+			left: 56.375%
+			top: 71.40875%
+		.region-hcm
+			@apply col-span-1
+			left: 0.125%
+			top: 65.44625%
+		.region-mekong
+			left: 40.375%
+			top: 93.78375%
 @screen xl
 	.section-home-network
 		@apply rem:px-[30px] py-0
 		.network-bg
-			@apply rem:w-[2702px] rem:h-[1344px]
+			@apply w-[calc(2702/1920*100vw)] rem:h-[1344px]
 			left: #{rr(-939px)}
 			top: #{rr(-1px)}
 		.block-network
-			@apply rem:max-w-[1296px] rem:pt-[120px] rem:pb-[120px]
+			@apply max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)] rem:pt-[120px] rem:pb-[120px]
 		.network-top
 			@apply relative flex-row items-start justify-between gap-0
 		.network-left
-			@apply rem:w-[533px] gap-0 shrink-0
+			@apply w-[calc(533/1296*100%)] gap-0 shrink-0
 		.network-chart-box
-			@apply rem:w-[525px] rem:mt-[106px]
+			@apply w-[calc(525/533*100%)] rem:mt-[106px]
 		.network-chart
 			@apply flex items-end rem:gap-[58px] rem:h-[321px]
 		.chart-col
-			@apply rem:w-[137px] shrink-0
-			&:last-child
-				@apply rem:w-[135px]
+			@apply flex-1
 		.network-map-wrap
-			@apply rem:w-[800px] max-w-none mx-0 shrink-0
-			@apply rem:mt-[8px] rem:mr-[-112px]
+			@apply w-[calc(800/1296*100%)] max-w-none mx-0 shrink-0
+			@apply rem:mt-[8px] mr-[-8.642%]
+		.region-pill
+			@apply rem:px-[24px] rem:py-[4px] rem:gap-[24px]
 		.network-stats
 			@apply rem:mt-[98px] rem:gap-[30px]
-		.item-stat
+		.stat-box
 			@apply rem:pt-[30px]
 		.sub-item-desc
 			@apply rem:pt-[20px]
+@keyframes hanoiRadar
+	0%
+		transform: scale(0.9)
+		opacity: 0.85
+	100%
+		transform: scale(3.2)
+		opacity: 0
+@keyframes hanoiStarPulse
+	0%, 100%
+		transform: scale(1)
+	50%
+		transform: scale(1.22)

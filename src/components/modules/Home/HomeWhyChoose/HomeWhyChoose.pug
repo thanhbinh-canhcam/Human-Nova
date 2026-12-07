@@ -1,0 +1,200 @@
+section.section-home-why-choose#why-choose(data-gsap-layout)
+	.why-deploy
+		.why-watermark
+			.marquee(data-marquee-options='{"speed": 0.9, "direction": "forward", "stopOnMouseEnter": false}')
+				.marquee-viewport
+					.marquee-container
+						- for (let i = 0; i < 4; i++)
+							.marquee-slide
+								span.watermark-word HUMAN NOVA
+								.watermark-mark
+									.watermark-mark-inner(class="img-ratio ratio:pt-[76_80]")
+										+PugImg("figma/home-why-choose/watermark-logo.png")
+		.deploy-layout
+			.deploy-media
+				.deploy-photo(class="img-ratio ratio:pt-[965_920]")
+					+PugImg("figma/home-why-choose/deploy-photo.png")
+			.deploy-content
+				.deploy-head
+					span.deploy-badge(data-gsap="fade-up") NĂNG LỰC TRIỂN KHAI
+					h2.deploy-heading(data-gsap="split-words") Kênh tuyển dụng &amp; nguồn ứng viên
+				.deploy-accordion
+					button.accordion-row.is-active(type="button" data-accordion-btn aria-expanded="true")
+						.accordion-summary
+							span.accordion-circle
+								span.accordion-icon-box.accordion-icon-on
+									span.accordion-icon-img(class="img-ratio ratio:pt-[15_13]")
+										+PugImg("figma/home-why-choose/accordion-icon-active.svg")
+								span.accordion-icon-box.accordion-icon-off
+									span.accordion-icon-img(class="img-ratio ratio:pt-[15_13]")
+										+PugImg("figma/home-why-choose/accordion-icon-idle.svg")
+							span.accordion-title 50K+ – Talent Pool
+						.accordion-panel
+							p.accordion-body Kho dữ liệu hơn 50.000 hồ sơ ứng viên được chuẩn hóa theo ngành: Bán lẻ, F&amp;B, Sales, Vận hành và Sản xuất.
+					button.accordion-row(type="button" data-accordion-btn aria-expanded="false")
+						.accordion-summary
+							span.accordion-circle
+								span.accordion-icon-box.accordion-icon-on
+									span.accordion-icon-img(class="img-ratio ratio:pt-[15_13]")
+										+PugImg("figma/home-why-choose/accordion-icon-active.svg")
+								span.accordion-icon-box.accordion-icon-off
+									span.accordion-icon-img(class="img-ratio ratio:pt-[15_13]")
+										+PugImg("figma/home-why-choose/accordion-icon-idle.svg")
+							span.accordion-title 20+ – Hợp tác ĐH &amp; Cao đẳng
+						.accordion-panel
+							p.accordion-body Liên kết 20+ trường ĐH, CĐ và dạy nghề trọng điểm tại Hà Nội, TP.HCM, Cần Thơ, Đà Nẵng, cung cấp nhân sự trẻ.
+					button.accordion-row(type="button" data-accordion-btn aria-expanded="false")
+						.accordion-summary
+							span.accordion-circle
+								span.accordion-icon-box.accordion-icon-on
+									span.accordion-icon-img(class="img-ratio ratio:pt-[15_13]")
+										+PugImg("figma/home-why-choose/accordion-icon-active.svg")
+								span.accordion-icon-box.accordion-icon-off
+									span.accordion-icon-img(class="img-ratio ratio:pt-[15_13]")
+										+PugImg("figma/home-why-choose/accordion-icon-idle.svg")
+							span.accordion-title Digital &amp; MXH
+						.accordion-panel
+							p.accordion-body Khai thác đa kênh VietnamWorks, LinkedIn, TopCV, Joboko… cùng mạng lưới 100+ group Zalo/Facebook nghề nghiệp chuyên sâu.
+					button.accordion-row(type="button" data-accordion-btn aria-expanded="false")
+						.accordion-summary
+							span.accordion-circle
+								span.accordion-icon-box.accordion-icon-on
+									span.accordion-icon-img(class="img-ratio ratio:pt-[15_13]")
+										+PugImg("figma/home-why-choose/accordion-icon-active.svg")
+								span.accordion-icon-box.accordion-icon-off
+									span.accordion-icon-img(class="img-ratio ratio:pt-[15_13]")
+										+PugImg("figma/home-why-choose/accordion-icon-idle.svg")
+							span.accordion-title 100+ – Cộng tác viên tuyển dụng toàn quốc
+						.accordion-panel
+							p.accordion-body Đội ngũ cộng tác viên tuyển dụng địa phương phủ kín 6 vùng kinh tế, giúp tuyển dụng Mass tại chỗ với chi phí tối ưu.
+	.why-commits
+		.block-commits
+			.commits-head
+				span.commits-badge(data-gsap="fade-up") VÌ SAO CHỌN CHÚNG TÔI
+				h2.commits-heading(data-gsap="split-words") Thương hiệu Việt Nam bền vững, uy tín mang đến giá trị thực sự cho khách hàng
+				p.commits-desc(data-gsap="fade-up" data-gsap-delay="0.1") Năm cam kết HumanNova giữ trong mọi hợp đồng dịch vụ
+			.commits-slider.swiper
+				.swiper-wrapper
+					.swiper-slide
+						a.item-commit.group(href="#contact")
+							.sub-item-surface
+								.sub-item-inner
+									.sub-item-icon-box
+										.sub-item-icon(class="img-ratio ratio:pt-[64_64]")
+											+PugImg("figma/home-why-choose/why-icon-1.svg")
+									.sub-item-text
+										h3.sub-item-title Lắng nghe &amp; Thấu hiểu
+										p.sub-item-desc Tìm hiểu kỹ nhu cầu khách hàng để đưa ra giải pháp phù hợp, hiệu quả nhất.
+							.sub-item-corner
+								.sub-item-corner-bg(class="img-ratio ratio:pt-[78_78]")
+									+PugImg("figma/home-why-choose/corner-notch-btn.svg")
+								+MaterialIcon("arrow_right_alt")
+					.swiper-slide
+						a.item-commit.group(href="#contact")
+							.sub-item-surface
+								.sub-item-inner
+									.sub-item-icon-box
+										.sub-item-icon(class="img-ratio ratio:pt-[64_64]")
+											+PugImg("figma/home-why-choose/why-icon-2.svg")
+									.sub-item-text
+										h3.sub-item-title Giải pháp tối ưu
+										p.sub-item-desc Giá trị cao, tiết kiệm chi phí nhưng vẫn đạt hiệu quả vượt trội.
+							.sub-item-corner
+								.sub-item-corner-bg(class="img-ratio ratio:pt-[78_78]")
+									+PugImg("figma/home-why-choose/corner-notch-btn.svg")
+								+MaterialIcon("arrow_right_alt")
+					.swiper-slide
+						a.item-commit.group(href="#contact")
+							.sub-item-surface
+								.sub-item-inner
+									.sub-item-icon-box
+										.sub-item-icon(class="img-ratio ratio:pt-[64_64]")
+											+PugImg("figma/home-why-choose/why-icon-3.svg")
+									.sub-item-text
+										h3.sub-item-title Đồng hành lâu dài
+										p.sub-item-desc Trở thành đối tác dài lâu cùng sự phát triển của khách hàng.
+							.sub-item-corner
+								.sub-item-corner-bg(class="img-ratio ratio:pt-[78_78]")
+									+PugImg("figma/home-why-choose/corner-notch-btn.svg")
+								+MaterialIcon("arrow_right_alt")
+					.swiper-slide
+						a.item-commit.group(href="#contact")
+							.sub-item-surface
+								.sub-item-inner
+									.sub-item-icon-box
+										.sub-item-icon(class="img-ratio ratio:pt-[64_64]")
+											+PugImg("figma/home-why-choose/why-icon-4.svg")
+									.sub-item-text
+										h3.sub-item-title Cung cấp dịch vụ nhân sự hiệu quả, đúng luật
+										p.sub-item-desc Mọi quy trình tuân thủ Bộ luật Lao động và quy định hiện hành.
+							.sub-item-corner
+								.sub-item-corner-bg(class="img-ratio ratio:pt-[78_78]")
+									+PugImg("figma/home-why-choose/corner-notch-btn.svg")
+								+MaterialIcon("arrow_right_alt")
+					.swiper-slide
+						a.item-commit.group(href="#contact")
+							.sub-item-surface
+								.sub-item-inner
+									.sub-item-icon-box
+										.sub-item-icon(class="img-ratio ratio:pt-[64_64]")
+											+PugImg("figma/home-why-choose/why-icon-5.svg")
+									.sub-item-text
+										h3.sub-item-title Tận tụy, trách nhiệm
+										p.sub-item-desc Đồng hành cùng khách hàng đến khi công việc hoàn tất.
+							.sub-item-corner
+								.sub-item-corner-bg(class="img-ratio ratio:pt-[78_78]")
+									+PugImg("figma/home-why-choose/corner-notch-btn.svg")
+								+MaterialIcon("arrow_right_alt")
+					.swiper-slide
+						a.item-commit.group(href="#contact")
+							.sub-item-surface
+								.sub-item-inner
+									.sub-item-icon-box
+										.sub-item-icon(class="img-ratio ratio:pt-[64_64]")
+											+PugImg("figma/home-why-choose/why-icon-6.svg")
+									.sub-item-text
+										h3.sub-item-title Vận hành đúng hạn và chính xác
+										p.sub-item-desc Lương, hồ sơ, báo cáo bàn giao đúng chu kỳ đã cam kết.
+							.sub-item-corner
+								.sub-item-corner-bg(class="img-ratio ratio:pt-[78_78]")
+									+PugImg("figma/home-why-choose/corner-notch-btn.svg")
+								+MaterialIcon("arrow_right_alt")
+					.swiper-slide
+						a.item-commit.group(href="#contact")
+							.sub-item-surface
+								.sub-item-inner
+									.sub-item-icon-box
+										.sub-item-icon(class="img-ratio ratio:pt-[64_64]")
+											+PugImg("figma/home-why-choose/why-icon-7.svg")
+									.sub-item-text
+										h3.sub-item-title Giá dịch vụ hợp lý và cạnh tranh
+										p.sub-item-desc Tối ưu chi phí mà vẫn giữ chất lượng dịch vụ.
+							.sub-item-corner
+								.sub-item-corner-bg(class="img-ratio ratio:pt-[78_78]")
+									+PugImg("figma/home-why-choose/corner-notch-btn.svg")
+								+MaterialIcon("arrow_right_alt")
+					.swiper-slide
+						a.item-commit.group(href="#contact")
+							.sub-item-surface
+								.sub-item-inner
+									.sub-item-icon-box
+										.sub-item-icon(class="img-ratio ratio:pt-[64_64]")
+											+PugImg("figma/home-why-choose/why-icon-8.svg")
+									.sub-item-text
+										h3.sub-item-title Bảo mật thông tin
+										p.sub-item-desc Dữ liệu nhân sự và tiền lương được bảo mật tuyệt đối.
+							.sub-item-corner
+								.sub-item-corner-bg(class="img-ratio ratio:pt-[78_78]")
+									+PugImg("figma/home-why-choose/corner-notch-btn.svg")
+								+MaterialIcon("arrow_right_alt")
+			.commits-nav
+				button.commits-nav-btn.commits-prev(type="button" aria-label="Slide trước")
+					.nav-arrow(class="img-ratio ratio:pt-[52_52]")
+						+PugImg("figma/home-why-choose/nav-prev.svg")
+				.commits-counter
+					span.counter-current(data-commit-current) 1
+					span.counter-sep /
+					span.counter-total(data-commit-total) 8
+				button.commits-nav-btn.commits-next(type="button" aria-label="Slide tiếp theo")
+					.nav-arrow(class="img-ratio ratio:pt-[52_52]")
+						+PugImg("figma/home-why-choose/nav-next.svg")

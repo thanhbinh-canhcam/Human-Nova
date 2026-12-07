@@ -32,18 +32,54 @@ section.section-home-network#network(data-gsap-layout)
 							.chart-year 08.2026
 					p.chart-caption Số nhân viên cung cấp cho khách hàng (2023 – 08.2026). Đơn vị: Người
 			.network-map-wrap
-				.network-map(class="img-ratio ratio:pt-[800_800]")
-					+PugImg("figma/home-network/new-vn-maps.svg")
+				.network-map-stage
+					.network-map-box
+						.network-map(class="img-ratio ratio:pt-[784_629]")
+							+PugImg("figma/home-network/map-main.svg")
+					.network-star-box
+						.network-star(class="img-ratio ratio:pt-[14_15]")
+							+PugImg("figma/home-network/star-hanoi.svg")
+				.network-regions
+					.region-pill.region-north(data-region-box)
+						span.sub-item-label Miền Bắc
+						span.sub-item-percent
+							span(data-region-count data-target="18") 18
+							| %
+					.region-pill.region-north-central(data-region-box)
+						span.sub-item-label Bắc Trung Bộ
+						span.sub-item-percent
+							span(data-region-count data-target="10") 10
+							| %
+					.region-pill.region-central(data-region-box)
+						span.sub-item-label Miền Trung
+						span.sub-item-percent
+							span(data-region-count data-target="13") 13
+							| %
+					.region-pill.region-highlands(data-region-box)
+						span.sub-item-label Tây Nguyên
+						span.sub-item-percent
+							span(data-region-count data-target="10") 10
+							| %
+					.region-pill.region-hcm(data-region-box)
+						span.sub-item-label TP. HCM &amp; Đông Nam Bộ
+						span.sub-item-percent
+							span(data-region-count data-target="36") 36
+							| %
+					.region-pill.region-mekong(data-region-box)
+						span.sub-item-label Mê Kông
+						span.sub-item-percent
+							span(data-region-count data-target="13") 13
+							| %
 		.network-stats(data-gsap-stagger="0.08")
-			.item-stat
+			.stat-box
 				.sub-item-value 9.055
 				p.sub-item-desc
 					| nhân sự đang cung cấp cho khách hàng tính
 					br
 					| đến 08.2026
-			.item-stat
+			.stat-box
 				.sub-item-value × 3,1
 				p.sub-item-desc so với cả năm 2025 – chỉ sau 8 tháng
-			.item-stat
+			.stat-box
 				.sub-item-value 6 vùng
 				p.sub-item-desc kinh tế được phủ nhân sự trên toàn quốc

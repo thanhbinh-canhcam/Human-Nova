@@ -259,6 +259,15 @@ module.exports = {
 					3: '#5f8c42',
 					4: '#4f4f4f',
 					5: '#f7941d',
+					muted: '#626364',
+				},
+				region: {
+					north: '#e2cb02',
+					'north-central': '#7dbb55',
+					central: '#708b34',
+					highlands: '#57a15c',
+					hcm: '#aaa237',
+					mekong: '#5f7331',
 				},
 				secondary: {
 					1: '#131d44',
@@ -268,6 +277,7 @@ module.exports = {
 				utility: {
 					white: '#ffffff',
 					text: '#032707',
+					border: '#eaeaea',
 					50: '#f6f6f6',
 					100: '#efefef',
 					200: '#dcdcdc',

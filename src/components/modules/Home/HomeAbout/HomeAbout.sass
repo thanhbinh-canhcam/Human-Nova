@@ -1,9 +1,10 @@
 .section-home-about
 	@apply relative bg-white px-4
-	@apply pt-16 pb-10
+	@apply pt-16 pb-base
 	.block-about
-		@apply w-full mx-auto rem:max-w-[919px]
-		@apply flex-column items-start gap-8
+		@apply w-full mx-auto max-w-[92%]
+		@apply 2xl:max-w-[calc(919/1920*100vw)]
+		@apply flex-column items-start gap-base
 	.about-head
 		@apply flex-column items-start gap-5
 	.about-badge
@@ -29,4 +30,4 @@
 	.section-home-about
 		@apply rem:pt-[120px] rem:pb-[80px] rem:px-[30px]
 		.block-about
-			@apply gap-10
+			@apply gap-base

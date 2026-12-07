@@ -1,0 +1,187 @@
+.section-home-services
+	@apply relative overflow-hidden
+	.services-showcase
+		@apply px-4 pt-16 pb-base
+		background-image: linear-gradient(180deg, #ffffff 0%, #e9f0e2 94.532%)
+	.block-services
+		@apply w-full mx-auto
+		@apply lg:max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)]
+	.services-hero
+		@apply relative w-full
+	.services-hero-media
+		@apply w-full
+		-webkit-mask-image: url('../img/figma/home-services/hero-mask.svg')
+		mask-image: url('../img/figma/home-services/hero-mask.svg')
+		-webkit-mask-size: 100% 100%
+		mask-size: 100% 100%
+		-webkit-mask-repeat: no-repeat
+		mask-repeat: no-repeat
+		img
+			@apply w-full h-full object-cover
+	.services-hero-badge
+		@apply absolute right-3 -top-6 z-2
+		@apply rounded-full bg-primary-1 sq-20
+		@apply transition-snappy
+		&:hover
+			filter: brightness(1.08)
+	.badge-ring
+		@apply absolute-center w-[72.6%] animate-spin-circle
+	.badge-ring-inner
+		@apply w-full
+		img
+			@apply object-contain
+	.badge-center
+		@apply absolute-center w-[11%]
+	.badge-center-inner
+		@apply w-full
+		img
+			@apply object-contain
+	.services-head
+		@apply flex-column gap-6 mt-12
+	.services-head-left
+		@apply flex-column items-start gap-5
+	.services-badge
+		@apply inline-flex items-center rounded-full border
+		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
+		@apply border-utility-border text-primary-muted
+	.services-heading
+		@apply heading-1 text-utility-text
+	.services-desc
+		@apply body-2 text-primary-muted
+	.services-slider
+		@apply mt-8 overflow-hidden
+		.swiper-wrapper
+			@apply items-stretch
+		.swiper-slide
+			@apply h-auto flex
+	.item-service
+		@apply flex-column w-full rounded-[18px] overflow-hidden
+		@apply bg-white transition-smooth
+		box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04)
+		&:hover
+			box-shadow: 0 12px 32px rgba(3, 39, 7, 0.1)
+			.sub-item-corner .material-symbols-outlined
+				transform: translateX(4px)
+	.sub-item-body
+		@apply flex-1 flex-column justify-between gap-base
+		@apply bg-white p-6
+	.sub-item-top
+		@apply flex items-center justify-between gap-4
+	.sub-item-title
+		@apply heading-4 text-utility-text
+	.sub-item-icon-box
+		@apply shrink-0 rem:w-[48px]
+	.sub-item-icon
+		@apply w-full
+		img
+			@apply object-contain
+	.sub-item-desc
+		@apply body-2 text-primary-4
+	.sub-item-media
+		@apply relative w-full overflow-hidden
+	.sub-item-thumb
+		@apply w-full
+	.sub-item-corner
+		@apply absolute bottom-0 right-0 z-2
+		@apply w-[18.93%] pointer-events-none
+		.material-symbols-outlined
+			@apply absolute text-white title-20 leading-none
+			@apply transition-snappy
+			left: 56%
+			top: 56%
+	.services-fields
+		@apply relative overflow-hidden px-4 py-16
+		&::before
+			content: ""
+			@apply absolute-full z-1 pointer-events-none
+			background-image: linear-gradient(180deg, rgba(0, 17, 2, 0.2) 0%, rgba(0, 17, 2, 0.4) 40%, #001102 100%)
+	.fields-bg
+		@apply absolute-full z-0 pointer-events-none
+		img
+			@apply w-full h-full object-cover
+	.block-fields
+		@apply relative z-2 w-full mx-auto
+		@apply lg:max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)]
+		@apply flex-column justify-between gap-base
+	.fields-top
+		@apply flex-column items-start gap-6
+		@apply lg:max-w-[calc(533/1296*100%)]
+	.fields-badge
+		@apply inline-flex items-center rounded-full border
+		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
+		@apply border-utility-100 text-white
+	.fields-heading
+		@apply heading-1 text-white
+	.fields-desc
+		@apply body-2 text-white
+	.btn-fields-more
+		@apply inline-flex flex-center gap-2 rounded-full
+		@apply rem:h-[48px] px-6 text-white heading-7
+		@apply transition-snappy
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		.material-symbols-outlined
+			@apply title-20 leading-none
+		&:hover
+			filter: brightness(1.08)
+	.fields-tabs
+		@apply grid grid-cols-1 gap-4 pt-8
+	.field-tab
+		@apply relative flex-column items-start text-left gap-3
+		@apply pt-5 pb-2 cursor-pointer transition-snappy
+		@apply opacity-50
+		&::before
+			content: ""
+			@apply absolute top-0 left-0 right-0
+			@apply rem:h-[2px] opacity-0 transition-snappy
+			background-image: linear-gradient(90deg, #80e356 0%, #c6fd9c 51%, #80e356 100%)
+		&:hover
+			@apply opacity-80
+		&.is-active
+			@apply opacity-100
+			&::before
+				@apply opacity-100
+			.field-tab-desc
+				@apply block
+	.field-tab-title
+		@apply heading-4 text-white w-full
+	.field-tab-desc
+		@apply body-2 text-white w-full hidden
+@screen md
+	.section-home-services
+		.services-hero-badge
+			@apply right-auto w-[11.27%] h-auto
+			left: 76.14%
+			top: -11.7%
+			padding-top: 11.27%
+		.services-head
+			@apply flex-row items-end justify-between
+		.services-head-left
+			@apply w-1/2
+		.services-head-right
+			@apply w-1/2
+		.fields-tabs
+			@apply grid-cols-2 gap-6
+@screen xl
+	.section-home-services
+		.services-showcase
+			@apply rem:pt-[120px] rem:pb-[140px] rem:px-[30px]
+		.services-head
+			@apply rem:mt-[120px] gap-0
+		.services-head-right
+			@apply rem:pb-[26px]
+		.services-slider
+			@apply rem:mt-[64px]
+		.sub-item-body
+			@apply rem:p-[40px] rem:gap-[80px]
+		.sub-item-icon-box
+			@apply w-[calc(64/332*100%)]
+		.services-fields
+			@apply rem:min-h-[954px] rem:px-[30px] py-0
+		.block-fields
+			@apply rem:min-h-[954px] rem:pt-[120px] rem:pb-[60px] gap-0
+		.fields-tabs
+			@apply grid-cols-4 gap-0 rem:pl-[32px]
+		.field-tab
+			@apply rem:pr-[24px] rem:pt-[40px] pb-0
+			&.is-active
+				@apply rem:pt-[14px]

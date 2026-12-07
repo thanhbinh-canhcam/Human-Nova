@@ -1,0 +1,208 @@
+.section-home-why-choose
+	@apply relative overflow-hidden bg-white
+	.why-deploy
+		@apply relative overflow-hidden py-16
+	.why-watermark
+		@apply absolute bottom-0 left-0 right-0 z-0
+		@apply pointer-events-none opacity-20 select-none
+		mix-blend-mode: luminosity
+	.marquee
+		@apply w-full
+	.marquee-viewport
+		@apply overflow-hidden w-full
+	.marquee-container
+		@apply flex items-center
+	.marquee-slide
+		@apply shrink-0 flex items-center gap-5 mr-5
+	.watermark-word
+		@apply font-primary font-bold whitespace-nowrap leading-none
+		@apply text-transparent rem:text-[56px]
+		background-image: linear-gradient(90deg, #80e356 0%, #c6fd9c 51%, #80e356 100%)
+		-webkit-background-clip: text
+		background-clip: text
+	.watermark-mark
+		@apply rem:w-[42px] shrink-0
+	.watermark-mark-inner
+		@apply w-full
+		img
+			@apply object-contain
+	.deploy-layout
+		@apply relative z-2 flex-column gap-base
+	.deploy-media
+		@apply w-full
+	.deploy-photo
+		@apply rounded-tr-[18px] overflow-hidden
+	.deploy-content
+		@apply w-full px-4 flex-column gap-base
+	.deploy-head
+		@apply flex-column items-start gap-5
+	.deploy-badge
+		@apply inline-flex items-center rounded-full border
+		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
+		@apply border-utility-100 text-primary-4
+	.deploy-heading
+		@apply heading-1 text-utility-text
+	.deploy-accordion
+		@apply flex-column border-b-2 border-utility-border pb-6
+	.accordion-row
+		@apply flex-column items-start text-left w-full
+		@apply border-t-2 border-utility-border cursor-pointer
+		@apply transition-snappy
+		&.is-active
+			.accordion-circle
+				@apply bg-primary-2 border-primary-2
+			.accordion-icon-on, .accordion-icon-on .accordion-icon-img
+				@apply block
+			.accordion-icon-off, .accordion-icon-off .accordion-icon-img
+				@apply hidden
+			.accordion-title
+				@apply text-primary-1
+			.accordion-panel
+				@apply block
+	.accordion-summary
+		@apply flex items-center gap-4 py-4 w-full
+	.accordion-circle
+		@apply relative flex-center shrink-0 rounded-full
+		@apply rem:w-[46px] rem:h-[46px] border-2 border-utility-border
+		@apply transition-snappy
+	.accordion-icon-box
+		@apply rem:w-[13px]
+	.accordion-icon-img
+		@apply w-full
+		img
+			@apply object-contain
+	.accordion-icon-on, .accordion-icon-on .accordion-icon-img
+		@apply hidden
+	.accordion-icon-off, .accordion-icon-off .accordion-icon-img
+		@apply block
+	.accordion-title
+		@apply heading-6 text-utility-text transition-snappy
+	.accordion-panel
+		@apply hidden pl-16 pb-6 w-full
+	.accordion-body
+		@apply body-2 text-primary-4 text-left
+	.why-commits
+		@apply relative overflow-hidden pt-12 pb-16 px-4
+	.block-commits
+		@apply w-full mx-auto flex-column items-center gap-base
+		@apply lg:max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)]
+	.commits-head
+		@apply flex-column-center text-center gap-5 w-full
+		@apply lg:max-w-[calc(919/1296*100%)]
+	.commits-badge
+		@apply inline-flex items-center rounded-full border
+		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
+		@apply border-utility-100 text-primary-4
+	.commits-heading
+		@apply heading-2 text-utility-text w-full
+	.commits-desc
+		@apply body-2 text-primary-4 w-full
+	.commits-slider
+		@apply w-full overflow-visible
+		.swiper-wrapper
+			@apply items-stretch
+		.swiper-slide
+			@apply w-[82%] h-auto flex
+	.item-commit
+		@apply relative block w-full rem:min-h-[380px]
+		filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.05))
+		&:hover
+			.sub-item-corner .material-symbols-outlined
+				transform: translateX(4px)
+	.sub-item-surface
+		@apply h-full bg-utility-50
+		-webkit-mask-image: url('../img/figma/home-why-choose/card-bg-shape.svg')
+		mask-image: url('../img/figma/home-why-choose/card-bg-shape.svg')
+		-webkit-mask-size: 100% 100%
+		mask-size: 100% 100%
+		-webkit-mask-repeat: no-repeat
+		mask-repeat: no-repeat
+	.sub-item-inner
+		@apply flex-column justify-between h-full p-8 pr-12
+	.sub-item-icon-box
+		@apply rem:w-[48px] mb-8
+	.sub-item-icon
+		@apply w-full
+		img
+			@apply object-contain
+	.sub-item-text
+		@apply flex-column gap-3
+	.sub-item-title
+		@apply heading-5 text-utility-text
+	.sub-item-desc
+		@apply body-2 text-primary-4
+	.sub-item-corner
+		@apply absolute bottom-0 right-0 z-2
+		@apply w-[23.5%] pointer-events-none
+		.material-symbols-outlined
+			@apply absolute text-utility-50 title-20 leading-none
+			@apply transition-snappy
+			left: 56%
+			top: 56%
+	.commits-nav
+		@apply flex items-center gap-6
+	.commits-nav-btn
+		@apply sq-13 shrink-0 cursor-pointer
+		@apply transition-snappy
+		transform: rotate(180deg)
+		&:hover
+			@apply opacity-75
+		&.swiper-button-disabled
+			@apply opacity-40 pointer-events-none
+	.commits-counter
+		@apply flex items-center gap-2 whitespace-nowrap
+	.counter-current
+		@apply heading-4 text-utility-text
+	.counter-sep, .counter-total
+		@apply body-2 text-utility-500
+@screen md
+	.section-home-why-choose
+		.commits-slider
+			.swiper-slide
+				@apply w-[44%]
+		.watermark-word
+			@apply rem:text-[84px]
+@screen lg
+	.section-home-why-choose
+		.deploy-layout
+			@apply flex-row items-center gap-0
+		.deploy-media
+			@apply w-1/2
+		.deploy-content
+			@apply w-1/2 px-10
+		.commits-slider
+			.swiper-slide
+				@apply w-[31%]
+@screen xl
+	.section-home-why-choose
+		.why-deploy
+			@apply rem:py-[120px]
+		.watermark-word
+			@apply rem:text-[110px]
+		.watermark-mark
+			@apply w-20
+		.deploy-media
+			@apply rem:pr-[40px]
+		.deploy-content
+			@apply rem:pl-[15px] rem:pr-[297px] rem:gap-[60px]
+		.deploy-accordion
+			@apply rem:pb-[40px]
+		.accordion-summary
+			@apply rem:py-[17px]
+		.accordion-row.is-active .accordion-summary
+			@apply rem:gap-[24px]
+		.accordion-panel
+			@apply rem:pl-[70px] rem:pb-[44px]
+		.why-commits
+			@apply rem:pt-[80px] rem:pb-[120px] rem:px-[30px]
+		.block-commits
+			@apply rem:gap-[40px]
+		.commits-slider
+			.swiper-slide
+				@apply w-[calc(332/1296*100%)]
+		.item-commit
+			@apply rem:min-h-[422px]
+		.sub-item-inner
+			@apply rem:pt-[40px] rem:pb-[40px] rem:pl-[40px] rem:pr-[60px]
+		.sub-item-icon-box
+			@apply w-[calc(64/231*100%)] rem:mb-[100px]

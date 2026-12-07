@@ -9,16 +9,15 @@
 		@apply w-full
 	.clients-header
 		@apply flex-column-center text-center gap-5
-		@apply px-4 mb-10
+		@apply px-4 mb-base
 	.clients-badge
 		@apply inline-flex items-center rounded-full border
 		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
-		border-color: #eaeaea
-		color: #626364
+		@apply border-utility-border text-primary-muted
 	.clients-heading
 		@apply heading-1 text-utility-text
 	.clients-marquees
-		@apply flex-column gap-5 pb-10
+		@apply flex-column gap-5 pb-base
 	.marquee
 		@apply w-full
 	.marquee-viewport
@@ -26,24 +25,24 @@
 	.marquee-container
 		@apply flex items-center
 	.marquee-slide
-		@apply shrink-0 rem:w-[180px] mr-4
-	.item-client
-		@apply bg-white rounded-5 overflow-hidden
+		@apply shrink-0 w-[calc(100%/2.2)] mr-4
 	.client-logo
+		@apply bg-white rounded-5 overflow-hidden
+	.client-thumb
 		img
 			@apply object-contain
 @screen md
 	.section-home-clients
 		.marquee-slide
-			@apply rem:w-[210px] mr-5
+			@apply w-[calc(100%/4.2)] mr-5
 @screen xl
 	.section-home-clients
 		@apply rem:pt-[80px]
 		&::after
-			@apply rem:max-w-[1296px]
+			@apply max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)]
 		.clients-header
 			@apply rem:mb-[40px]
 		.clients-marquees
 			@apply rem:gap-[20px] rem:pb-[40px]
 		.marquee-slide
-			@apply rem:w-[240px] rem:mr-[20px]
+			@apply w-[calc(240/1920*100vw)] rem:mr-[20px]

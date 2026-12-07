@@ -1,16 +1,17 @@
 # Session Handover
 
-- **Updated**: 2026-12-07 13:54
-- **Task**: Implemented `HomeNetwork` (`63300:1715`), `HomeClients` (`63300:1902`), `HomeAbout` (`63300:1913`)
-- **Status**: Completed & verified with `npm run verify` (`6089ms`, 0 lint violations) and `qa:responsive` (4/4 viewports, 0 flagged across all 3 sections)
+- **Updated**: 2026-12-07 14:16
+- **Task**: Refactored `HomeNetwork` map (`65008:2709` + 6 animated region boxes), implemented `HomeServices` (`63300:1922`+`1946`), `HomeSoftware` (`63300:1974`), `HomeWhyChoose` (`63300:2014`+`2015`)
+- **Status**: Completed & verified with `npm run verify` (`8355ms`, 0 UI rule violations, 53 JS files OK) and `qa:responsive` (4/4 viewports, 0 flagged across all 4 sections)
 
 ## Files Modified
-- `src/components/modules/Home/HomeNetwork/HomeNetwork.pug` & `HomeNetwork.sass`: Hero development map (`new-vn-maps.svg`), 3-bar chart, and 3-col bottom stats.
-- `src/js/modules/home-network.js`, `src/js/modules/index.js`, `src/js/main.js`: Added GSAP ScrollTrigger rising bar (`scaleY`) + count-up animation for `2023 - 2024`, `2025`, `08.2026`.
-- `src/components/modules/Home/HomeClients/HomeClients.pug` & `HomeClients.sass`: 2 opposite-direction Embla `.marquee` rows with 32 exported client logos (`240x160`).
-- `src/components/modules/Home/HomeAbout/HomeAbout.pug` & `HomeAbout.sass`: `VỀ HUMANNOVA` section (`919px` max-width) + CTA button.
-- `src/pages/index.pug` & `plan.md`: Wired 3 sections and marked `[x]` (#4–#6).
+- `tailwind.config.js`: Added semantic tokens `primary.muted`, `utility.border`, and `region.*` colors.
+- `src/components/modules/Home/HomeNetwork/*` & `src/js/modules/home-network.js`: Replaced combined SVG with `map-main.svg` (`65008:2709`) + `star-hanoi.svg` + 6 separate `.region-pill` boxes with GSAP staggered entrance & `%` count-up.
+- `src/components/modules/Home/HomeServices/*` & `src/js/modules/home-services.js`: Diagonal masked hero + spinning `HUMAN NOVA` badge, 6-service Swiper slider, and 4 interactive `LĨNH VỰC HOẠT ĐỘNG` tabs.
+- `src/components/modules/Home/HomeSoftware/*`: 3-column software features section with chamfered notch cards.
+- `src/components/modules/Home/HomeWhyChoose/*` & `src/js/modules/home-why-choose.js`: Left chamfered photo, 4-item interactive accordion + watermark marquee, and 8-card commitment Swiper slider with `< 1 / 8 >` counter.
+- `src/components/modules/Home/{HomeBanner,HomeAbout,HomeClients}/*`, `src/pages/index.pug`, `plan.md`: Resolved all UI rule lint errors, wired sections #7–#9, marked `[x]` (#7–#9).
 
 ## Next
-- Implement remaining sections in `plan.md`: `HomeServices` (`63300:1922`), `HomeSoftware` (`63300:1974`), `HomeWhyChoose` (`63300:2014`+`2015`), `HomeTeam` (`63300:2167`), `HomeNews` (`63300:2235`), `HomeContact` (`63300:2311`).
-- Note: Heavy images `hero-bg.png` (`7561 KB`), `network-bg.png` (`1482 KB`), `new-vn-maps.svg` (`3.18 MB`) can be optimized via `npm run compress:img` later.
+- Implement final 3 sections in `plan.md`: `HomeTeam` (`63300:2167`), `HomeNews` (`63300:2235`), `HomeContact` (`63300:2311`).
+- Note: Optimize heavy assets (> 300 KB) with `npm run compress:img` after finishing remaining sections.
