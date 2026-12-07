@@ -25,7 +25,7 @@
 		&:hover
 			filter: brightness(1.08)
 	.badge-ring
-		@apply absolute-center w-[72.6%] animate-spin-circle
+		@apply absolute-center w-[85%] animate-spin-circle
 	.badge-ring-inner
 		@apply w-full
 		img
@@ -55,7 +55,7 @@
 		.swiper-slide
 			@apply h-auto flex
 	.item-service
-		@apply flex-column w-full rounded-[18px] overflow-hidden
+		@apply flex-column w-full rem:rounded-[18px] overflow-hidden
 		@apply bg-white transition-smooth
 		box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04)
 		&:hover
@@ -81,6 +81,12 @@
 		@apply relative w-full overflow-hidden
 	.sub-item-thumb
 		@apply w-full
+		-webkit-mask-image: url('../img/figma/home-services/service-thumb-mask.svg')
+		mask-image: url('../img/figma/home-services/service-thumb-mask.svg')
+		-webkit-mask-size: 100% 100%
+		mask-size: 100% 100%
+		-webkit-mask-repeat: no-repeat
+		mask-repeat: no-repeat
 	.sub-item-corner
 		@apply absolute bottom-0 right-0 z-2
 		@apply w-[18.93%] pointer-events-none

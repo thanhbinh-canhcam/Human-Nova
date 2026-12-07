@@ -1,0 +1,22 @@
+section.section-home-contact#contact(data-gsap-layout)
+	.contact-bg
+		+PugImg("figma/home-contact/contact-bg.png")
+	.block-contact
+		.contact-head
+			h2.contact-heading(data-gsap="split-words") Liên hệ với chúng tôi
+			p.contact-desc(data-gsap="fade-up" data-gsap-delay="0.1") Để lại thông tin, HumanNova sẽ liên hệ tư vấn giải pháp nhân sự phù hợp với doanh nghiệp của bạn.
+		form.contact-form(action="javascript:void(0)" method="post" novalidate)
+			.contact-fields
+				input.contact-input(type="text" name="fullname" placeholder="Họ tên" required)
+				input.contact-input(type="email" name="email" placeholder="Email" required)
+				input.contact-input(type="tel" name="phone" placeholder="Số điện thoại" required)
+				input.contact-input(type="text" name="message" placeholder="Mô tả yêu cầu")
+			.contact-meta
+				p.contact-note Chúng tôi cam kết bảo mật thông tin của bạn.
+				.contact-captcha-box
+					.contact-captcha(class="img-ratio ratio:pt-[72_240]")
+						+PugImg("figma/home-contact/recaptcha-mock.png")
+			.contact-actions
+				button.btn-contact-submit(type="submit")
+					span.content-text Gửi ngay
+					+MaterialIcon("arrow_right_alt")

@@ -1,0 +1,150 @@
+.section-home-team
+	@apply relative overflow-hidden px-4 py-16
+	background-image: linear-gradient(180deg, #ffffff 0%, #eaf8de 94.532%)
+	.team-deco
+		@apply absolute z-0 pointer-events-none opacity-5
+		@apply w-[85%] left-[-25%] top-[-10%]
+	.team-deco-spin
+		@apply w-full
+		animation: teamDecoSpin 40s linear infinite
+	.team-deco-img
+		@apply w-full
+		img
+			@apply object-contain
+	.block-team
+		@apply relative z-2 w-full mx-auto
+		@apply flex-column gap-base
+		@apply lg:max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)]
+	.team-left
+		@apply flex-column items-start w-full
+	.team-badge
+		@apply inline-flex items-center rounded-full border
+		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
+		@apply border-utility-border text-primary-muted mb-5
+	.team-heading
+		@apply heading-1 text-utility-text mb-6
+	.team-desc
+		@apply body-2 text-primary-muted font-light mb-base
+	.btn-team-all
+		@apply inline-flex flex-center gap-2 rounded-full
+		@apply rem:h-[48px] px-6 text-white heading-7
+		@apply transition-snappy
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		.material-symbols-outlined
+			@apply title-20 leading-none
+		&:hover
+			filter: brightness(1.08)
+	.team-right
+		@apply flex-column gap-base w-full
+	.team-hero
+		@apply w-full
+	.team-hero-media
+		@apply w-full
+		-webkit-mask-image: url('../img/figma/home-team/team-hero-mask.svg')
+		mask-image: url('../img/figma/home-team/team-hero-mask.svg')
+		-webkit-mask-size: 100% 100%
+		mask-size: 100% 100%
+		-webkit-mask-repeat: no-repeat
+		mask-repeat: no-repeat
+		img
+			@apply w-full h-full object-cover
+	.team-list
+		@apply flex-column w-full
+	.item-team
+		@apply relative flex-column gap-4 py-6 px-4
+		@apply border-t border-utility-border transition-smooth
+		.sub-item-position-wrap
+			@apply grid transition-smooth
+			grid-template-rows: 0fr
+		.sub-item-portrait-box
+			@apply hidden w-[45%] mx-auto
+			@apply opacity-0 transition-smooth
+			transform: scale(0.94)
+		.sub-item-portrait
+			@apply hidden
+		&.is-active
+			@apply bg-white z-2
+			box-shadow: 0 8px 28px rgba(3, 39, 7, 0.06)
+			.sub-item-position-wrap
+				grid-template-rows: 1fr
+			.sub-item-position
+				@apply pt-1 opacity-100
+			.sub-item-portrait-box, .sub-item-portrait
+				@apply block
+			.sub-item-portrait-box
+				@apply opacity-100
+				transform: scale(1)
+			.sub-item-arrow
+				@apply bg-primary-1 border-primary-1 text-white
+	.sub-item-main
+		@apply flex-column items-start
+	.sub-item-title
+		@apply heading-5 text-utility-text
+	.sub-item-position
+		@apply overflow-hidden body-2 text-utility-400
+		@apply opacity-0 transition-smooth
+	.sub-item-portrait
+		@apply w-full
+		-webkit-mask-image: url('../img/figma/home-team/member-mask.svg')
+		mask-image: url('../img/figma/home-team/member-mask.svg')
+		-webkit-mask-size: 100% 100%
+		mask-size: 100% 100%
+		-webkit-mask-repeat: no-repeat
+		mask-repeat: no-repeat
+		img
+			@apply w-full h-full object-cover
+	.sub-item-arrow
+		@apply flex-center shrink-0 rounded-full border
+		@apply rem:w-[40px] rem:h-[40px] border-utility-border text-utility-text
+		@apply transition-snappy
+		.material-symbols-outlined
+			@apply title-20 leading-none
+@screen md
+	.section-home-team
+		.item-team
+			@apply flex-row items-center justify-between
+			@apply rem:min-h-[128px] px-7 py-6
+			.sub-item-portrait-box
+				@apply block absolute pointer-events-none z-3
+				@apply w-[27.78%] m-0
+				right: 12.8%
+				top: 50%
+				transform: translateY(-50%) scale(0.92)
+			.sub-item-portrait
+				@apply block
+			&.is-active
+				.sub-item-portrait-box
+					transform: translateY(-50%) scale(1)
+		.sub-item-main
+			@apply w-[52%]
+@screen lg
+	.section-home-team
+		.team-deco
+			@apply w-[60.94%] left-[-21.67%] top-[-13.5%]
+		.block-team
+			@apply flex-row items-start justify-between rem:gap-[30px]
+		.team-left
+			@apply w-[calc(443/1296*100%)] shrink-0
+		.team-right
+			@apply w-[calc(823/1296*100%)] rem:pl-[60px]
+@screen xl
+	.section-home-team
+		@apply rem:py-[120px] rem:px-[30px]
+		.team-badge
+			@apply rem:mb-[22px]
+		.team-heading
+			@apply rem:mb-[30px]
+		.team-desc
+			@apply rem:mb-[76px]
+		.team-right
+			@apply rem:gap-[40px]
+		.item-team
+			@apply rem:px-[29px] py-0
+			&.is-active
+				.sub-item-arrow
+					@apply rem:mr-[23px]
+@keyframes teamDecoSpin
+	from
+		transform: rotate(0deg)
+	to
+		transform: rotate(360deg)

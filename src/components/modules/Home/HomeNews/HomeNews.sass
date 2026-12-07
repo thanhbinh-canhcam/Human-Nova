@@ -1,0 +1,125 @@
+.section-home-news
+	@apply relative bg-white px-4 py-16
+	.block-news
+		@apply w-full mx-auto flex-column gap-base
+		@apply lg:max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)]
+	.news-left
+		@apply flex-column items-start gap-base w-full
+	.news-head
+		@apply flex-column items-start gap-5
+	.news-badge
+		@apply inline-flex items-center rounded-full border
+		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
+		@apply border-utility-100 text-primary-4
+	.news-heading
+		@apply heading-1 text-utility-text
+	.btn-news-all
+		@apply inline-flex flex-center gap-2 rounded-full
+		@apply rem:h-[48px] px-6 text-white heading-7
+		@apply transition-snappy
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		.material-symbols-outlined
+			@apply title-20 leading-none
+		&:hover
+			filter: brightness(1.08)
+	.news-right
+		@apply flex-column gap-base w-full
+	.item-news-featured
+		@apply relative block w-full mb-2
+		&:hover
+			.sub-item-corner .material-symbols-outlined
+				transform: translateX(4px)
+		.sub-item-media
+			@apply relative w-full overflow-hidden
+		.sub-item-thumb
+			@apply w-full
+			-webkit-mask-image: url('../img/figma/home-news/news-featured-mask.svg')
+			mask-image: url('../img/figma/home-news/news-featured-mask.svg')
+			-webkit-mask-size: 100% 100%
+			mask-size: 100% 100%
+			-webkit-mask-repeat: no-repeat
+			mask-repeat: no-repeat
+			&::after
+				content: ""
+				@apply absolute inset-0 z-1 pointer-events-none
+				background-image: linear-gradient(180deg, rgba(0, 17, 2, 0) 40%, rgba(0, 17, 2, 0.78) 100%)
+		.sub-item-caption
+			@apply absolute bottom-0 left-0 z-2
+			@apply w-[84%] px-6 py-6
+		.sub-item-date
+			@apply block body-4 text-white mb-2
+		.sub-item-title
+			@apply heading-3 text-white
+		.sub-item-corner
+			@apply absolute bottom-0 right-0 z-3
+			@apply w-[14.49%] pointer-events-none
+			.material-symbols-outlined
+				@apply absolute text-white title-28 leading-none
+				@apply transition-snappy
+				left: 55%
+				top: 55%
+	.item-news
+		@apply flex-column gap-5 pb-base border-b border-utility-border
+		&:last-child
+			@apply pb-0 border-b-0
+		&:hover
+			.sub-item-title
+				@apply text-primary-1
+			.sub-item-corner .material-symbols-outlined
+				transform: translateX(4px)
+		.sub-item-media-wrap
+			@apply w-full shrink-0
+		.sub-item-media
+			@apply relative w-full overflow-hidden
+		.sub-item-thumb
+			@apply w-full
+			-webkit-mask-image: url('../img/figma/home-news/news-thumb-mask.svg')
+			mask-image: url('../img/figma/home-news/news-thumb-mask.svg')
+			-webkit-mask-size: 100% 100%
+			mask-size: 100% 100%
+			-webkit-mask-repeat: no-repeat
+			mask-repeat: no-repeat
+		.sub-item-corner
+			@apply absolute bottom-0 right-0 z-2
+			@apply w-[21.18%] pointer-events-none
+			.material-symbols-outlined
+				@apply absolute text-white title-18 leading-none
+				@apply transition-snappy
+				left: 55%
+				top: 55%
+		.sub-item-body
+			@apply flex-column items-start gap-3 flex-1
+		.sub-item-date
+			@apply body-4 text-primary-1
+		.sub-item-title
+			@apply heading-5 text-utility-text transition-snappy
+		.sub-item-desc
+			@apply body-2 text-primary-4
+@screen md
+	.section-home-news
+		.item-news
+			@apply flex-row items-start gap-0
+			.sub-item-media-wrap
+				@apply w-[calc(351/773*100%)] pr-[calc(30/773*100%)]
+@screen lg
+	.section-home-news
+		.block-news
+			@apply flex-row items-start justify-between rem:gap-[30px]
+		.news-left
+			@apply w-[calc(443/1296*100%)] shrink-0
+			@apply sticky top-28
+		.news-right
+			@apply w-[calc(823/1296*100%)] rem:pl-[50px]
+@screen xl
+	.section-home-news
+		@apply rem:py-[120px] rem:px-[30px]
+		.news-right
+			@apply rem:gap-[30px]
+		.item-news-featured
+			@apply rem:mb-[10px]
+			.sub-item-caption
+				@apply rem:px-[30px] rem:py-[40px] rem:pr-[80px]
+		.item-news
+			@apply rem:pb-[30px]
+			&:last-child
+				@apply pb-0

@@ -1,15 +1,15 @@
 section.section-home-why-choose#why-choose(data-gsap-layout)
 	.why-deploy
 		.why-watermark
-			.marquee(data-marquee-options='{"speed": 0.9, "direction": "forward", "stopOnMouseEnter": false}')
+			.marquee(data-marquee-options='{"speed": 1.2, "startDelay": 0, "direction": "forward", "stopOnMouseEnter": false}')
 				.marquee-viewport
 					.marquee-container
-						- for (let i = 0; i < 4; i++)
+						- for (let i = 0; i < 6; i++)
 							.marquee-slide
 								span.watermark-word HUMAN NOVA
 								.watermark-mark
 									.watermark-mark-inner(class="img-ratio ratio:pt-[76_80]")
-										+PugImg("figma/home-why-choose/watermark-logo.png")
+										+Img("figma/home-why-choose/watermark-logo.png")
 		.deploy-layout
 			.deploy-media
 				.deploy-photo(class="img-ratio ratio:pt-[965_920]")

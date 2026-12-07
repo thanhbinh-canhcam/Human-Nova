@@ -1,17 +1,14 @@
 # Session Handover
 
-- **Updated**: 2026-12-07 14:16
-- **Task**: Refactored `HomeNetwork` map (`65008:2709` + 6 animated region boxes), implemented `HomeServices` (`63300:1922`+`1946`), `HomeSoftware` (`63300:1974`), `HomeWhyChoose` (`63300:2014`+`2015`)
-- **Status**: Completed & verified with `npm run verify` (`8355ms`, 0 UI rule violations, 53 JS files OK) and `qa:responsive` (4/4 viewports, 0 flagged across all 4 sections)
+- **Updated**: 2026-12-07 15:07
+- **Task**: Completed Homepage (#1–#12 in `plan.md`) — Implemented `HomeTeam` (`63300:2167`), `HomeNews` (`63300:2235`), `HomeContact` (`63300:2311`)
+- **Status**: All 12 Homepage blocks completed & verified with `npm run verify` (`7802ms`, 0 UI rule violations, 54 JS files OK) and `qa:responsive` (4/4 viewports, 0 flagged across all sections)
 
 ## Files Modified
-- `tailwind.config.js`: Added semantic tokens `primary.muted`, `utility.border`, and `region.*` colors.
-- `src/components/modules/Home/HomeNetwork/*` & `src/js/modules/home-network.js`: Replaced combined SVG with `map-main.svg` (`65008:2709`) + `star-hanoi.svg` + 6 separate `.region-pill` boxes with GSAP staggered entrance & `%` count-up.
-- `src/components/modules/Home/HomeServices/*` & `src/js/modules/home-services.js`: Diagonal masked hero + spinning `HUMAN NOVA` badge, 6-service Swiper slider, and 4 interactive `LĨNH VỰC HOẠT ĐỘNG` tabs.
-- `src/components/modules/Home/HomeSoftware/*`: 3-column software features section with chamfered notch cards.
-- `src/components/modules/Home/HomeWhyChoose/*` & `src/js/modules/home-why-choose.js`: Left chamfered photo, 4-item interactive accordion + watermark marquee, and 8-card commitment Swiper slider with `< 1 / 8 >` counter.
-- `src/components/modules/Home/{HomeBanner,HomeAbout,HomeClients}/*`, `src/pages/index.pug`, `plan.md`: Resolved all UI rule lint errors, wired sections #7–#9, marked `[x]` (#7–#9).
+- `src/components/modules/Home/HomeTeam/*` & `src/js/modules/home-team.js`: Left rotating deco (`63300:2169`, `teamDecoSpin` keyframe), CSS-masked diagonal hero (`team-hero-mask.svg`), 4-member accordion with hover/focus expansion showing position + CSS chamfered portrait (`member-mask.svg` on raw `member-1.png`).
+- `src/components/modules/Home/HomeNews/*`: Sticky left heading/CTA, 1 featured article + 3 article rows using raw rectangular photos clipped via CSS `mask-image` (`news-featured-mask.svg`, `news-thumb-mask.svg`) + corner arrow tabs.
+- `src/components/modules/Home/HomeContact/*`: Full-bleed tinted backdrop, frosted backdrop container, 2x2 pill inputs, privacy note + reCAPTCHA box, and white pill submit button.
+- `src/js/modules/index.js`, `src/js/main.js`, `src/pages/index.pug`, `plan.md`: Wired `homeTeam` & final 3 sections; marked `[x]` (#10–#12).
 
 ## Next
-- Implement final 3 sections in `plan.md`: `HomeTeam` (`63300:2167`), `HomeNews` (`63300:2235`), `HomeContact` (`63300:2311`).
-- Note: Optimize heavy assets (> 300 KB) with `npm run compress:img` after finishing remaining sections.
+- Optional visual pixel-review on local preview (`npm start` -> `:7979`) and image compression (`npm run compress:img`) before deploying or building subpages.

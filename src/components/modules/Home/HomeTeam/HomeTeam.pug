@@ -1,0 +1,58 @@
+section.section-home-team#team(data-gsap-layout)
+	.team-deco
+		.team-deco-spin
+			.team-deco-img(class="img-ratio ratio:pt-[1100_1170]")
+				+PugImg("figma/home-team/deco-spin.png")
+	.block-team
+		.team-left
+			span.team-badge(data-gsap="fade-up") ĐỘI NGŨ CHUYÊN GIA
+			h2.team-heading(data-gsap="split-words") Gặp gỡ đội ngũ chuyên gia
+			p.team-desc(data-gsap="fade-up" data-gsap-delay="0.1") We help talented people find their dream jobs. But, just as important are those people we call our colleagues. Our leadership team has a broad range of experience but one common passion helping candidates and organisations fulfil their unique potential.
+			a.btn-team-all(href="#contact")
+				span.content-text Xem tất cả
+				+MaterialIcon("arrow_right_alt")
+		.team-right
+			.team-hero
+				.team-hero-media(class="img-ratio ratio:pt-[325_763]")
+					+PugImg("figma/home-team/team-hero.png")
+			.team-list
+				a.item-team.group.is-active(href="#contact" data-team-row="0")
+					.sub-item-main
+						h3.sub-item-title Ms. Huỳnh Thị Kim Thương
+						.sub-item-position-wrap
+							p.sub-item-position Tổng Giám đốc HumanNova
+					.sub-item-portrait-box
+						.sub-item-portrait(class="img-ratio ratio:pt-[258_212]")
+							+PugImg("figma/home-team/member-1.png")
+					.sub-item-arrow
+						+MaterialIcon("arrow_forward")
+				a.item-team.group(href="#contact" data-team-row="1")
+					.sub-item-main
+						h3.sub-item-title TS. LS. Hồ Minh Khánh
+						.sub-item-position-wrap
+							p.sub-item-position Giám đốc Công ty Luật MKLaw
+					.sub-item-portrait-box
+						.sub-item-portrait(class="img-ratio ratio:pt-[258_212]")
+							+PugImg("figma/home-team/member-1.png")
+					.sub-item-arrow
+						+MaterialIcon("arrow_forward")
+				a.item-team.group(href="#contact" data-team-row="2")
+					.sub-item-main
+						h3.sub-item-title Ms. Ngô Thanh Thúy Lan
+						.sub-item-position-wrap
+							p.sub-item-position Phó Giám đốc PT Dịch vụ Khách hàng
+					.sub-item-portrait-box
+						.sub-item-portrait(class="img-ratio ratio:pt-[258_212]")
+							+PugImg("figma/home-team/member-1.png")
+					.sub-item-arrow
+						+MaterialIcon("arrow_forward")
+				a.item-team.group(href="#contact" data-team-row="3")
+					.sub-item-main
+						h3.sub-item-title Mr. Danny Võ
+						.sub-item-position-wrap
+							p.sub-item-position Cố vấn – Phụ trách Huấn luyện &amp; Phát triển Nguồn nhân lực
+					.sub-item-portrait-box
+						.sub-item-portrait(class="img-ratio ratio:pt-[258_212]")
+							+PugImg("figma/home-team/member-1.png")
+					.sub-item-arrow
+						+MaterialIcon("arrow_forward")

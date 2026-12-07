@@ -18,7 +18,7 @@
 	.software-grid
 		@apply grid grid-cols-1 gap-6 w-full
 	.item-software
-		@apply flex-column rounded-[18px] overflow-hidden
+		@apply flex-column rem:rounded-[18px] overflow-hidden
 		@apply bg-white transition-smooth
 		box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04)
 		&:hover
@@ -35,6 +35,12 @@
 		@apply relative w-full overflow-hidden
 	.sub-item-thumb
 		@apply w-full
+		-webkit-mask-image: url('../img/figma/home-software/software-thumb-mask.svg')
+		mask-image: url('../img/figma/home-software/software-thumb-mask.svg')
+		-webkit-mask-size: 100% 100%
+		mask-size: 100% 100%
+		-webkit-mask-repeat: no-repeat
+		mask-repeat: no-repeat
 	.sub-item-corner
 		@apply absolute bottom-0 right-0 z-2
 		@apply w-[18.93%] pointer-events-none
