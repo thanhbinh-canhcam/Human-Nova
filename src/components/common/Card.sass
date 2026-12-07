@@ -1,0 +1,24 @@
+// =========================================================================
+// Global Card Component Architecture (4-Tier Semantic Standard)
+// =========================================================================
+
+a.card, a.item-card
+	@apply relative flex-column gap-4
+	@apply transition-smooth
+	.sub-item-thumb
+		@apply relative w-full
+	.sub-item-body
+		@apply flex-column gap-2 flex-1
+	.sub-item-title
+		@apply heading-4 font-semibold text-utility-900
+		@apply transition-smooth
+		.group:hover &, &:hover
+			@apply text-primary-1
+	.sub-item-desc
+		@apply body-2 text-utility-600 line-clamp-3
+	.sub-item-action
+		@apply flex-y-center gap-2 mt-auto
+		@apply body-2 font-semibold text-primary-1
+		@apply transition-snappy
+	.sub-item-icon
+		+move-twice-gg('arrow_forward', right, 20, 400, currentColor)

@@ -1,0 +1,76 @@
+@keyframes ring-pulse
+	0%
+		transform: scale(1)
+		opacity: 0.6
+	50%
+		opacity: 0.3
+	100%
+		transform: scale(1.6)
+		opacity: 0
+
+.tool-fixed-cta
+	@apply fixed bottom-15 right-5 z-50 flex-column gap-3 items-end pointer-events-auto
+
+	.btn
+		@apply h-13 flex ease-in-out-300 shadow-md cursor-pointer
+
+		// Chỉ các nút có class .btn-content mới slide out (đẩy ra)
+		&.btn-content
+			max-width: var(--w-icon, calc(52/1920*100rem))
+			transform: translateX(0) translateZ(0)
+			will-change: max-width, transform, border-radius
+			@apply w-fit rounded-full overflow-hidden justify-start
+			transition: max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0.2, 1)
+			&:hover
+				max-width: rr(400px)
+				transform: translateX(0) translateZ(0)
+				@apply rounded-full
+
+		&:not(.btn-content)
+			@apply sq-13 rounded-full flex-center
+			transform: translateX(0) !important
+
+		// 1. Nút Lên đầu trang
+		&.button-to-top
+			@apply bg-utility-white text-primary-1 border border-utility-200
+			transition: all 0.3s ease
+			&:hover
+				@apply bg-primary-2 border-primary-2
+				.btn-iconCTA span
+					@apply -translate-y-0.5
+			.btn-iconCTA
+				@apply sq-13 text-primary-1 relative z-20 flex-center
+				span
+					@apply title-24 transition-300
+
+		// 2. Nút Hotline Phone
+		&.btn-phone
+			@apply bg-primary-1 text-primary-1 border border-utility-200
+			.btn-iconCTA
+				@apply bg-primary-2 text-primary-1
+				.icon i
+					@apply title-20 text-primary-1 animate-phone-ring
+			.content
+				@apply text-primary-1
+
+		// 3. Nút WhatsApp
+		&.btn-whatsapp
+			@apply text-utility-white border border-transparent
+			background: linear-gradient(to right, #82a85d, #aaca07)
+			.btn-iconCTA
+				@apply text-utility-white
+				.icon i
+					@apply title-24 text-utility-white
+			.content
+				@apply text-utility-white
+			&:hover
+				@apply brightness-105 shadow-xl
+
+		// CSS chung cho các nút slide-out
+		.btn-iconCTA
+			@apply h-full flex-center sq-13 shrink-0
+			.icon
+				@apply flex-center leading-none
+		.content
+			@apply h-full flex items-center body-3 font-bold
+			@apply pr-5 pl-1 py-2 whitespace-nowrap select-none

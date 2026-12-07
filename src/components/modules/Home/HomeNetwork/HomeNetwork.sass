@@ -1,0 +1,105 @@
+.section-home-network
+	@apply relative overflow-hidden px-4
+	@apply py-16
+	background: linear-gradient(180deg, #ffffff 0%, #eaf8de 94.53%)
+	.network-bg
+		@apply absolute-full z-0 pointer-events-none
+		opacity: 0.16
+		img
+			@apply w-full h-full object-cover
+	.block-network
+		@apply relative z-2 w-full mx-auto
+	.network-top
+		@apply flex-column gap-10
+	.network-left
+		@apply flex-column gap-12 w-full
+	.network-head
+		@apply flex-column items-start gap-5
+	.network-badge
+		@apply inline-flex items-center rounded-full border
+		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
+		border-color: #eaeaea
+		color: #626364
+	.network-heading
+		@apply heading-1 text-utility-text
+	.network-desc
+		@apply body-2 text-primary-4
+	.network-chart-box
+		@apply flex-column gap-6 w-full
+	.network-chart
+		@apply grid grid-cols-3 items-end gap-4
+	.chart-col
+		@apply flex-column items-start gap-4 w-full
+	.chart-stage
+		@apply flex-column justify-end items-start gap-4 w-full
+		@apply rem:h-[285px]
+	.chart-value
+		@apply heading-4 text-utility-text
+	.chart-bar
+		@apply w-full
+		transform-origin: bottom center
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+	.chart-bar-sm
+		@apply h-1.5 rounded-full
+	.chart-bar-md
+		@apply rem:h-[76px] rounded-2
+	.chart-bar-lg
+		@apply rem:h-[237px] rounded-2
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #233a14 0%, #233a14 100%)
+	.chart-year
+		@apply body-4 font-bold text-utility-text
+	.chart-caption
+		@apply body-4 text-primary-4
+	.network-map-wrap
+		@apply w-full mx-auto rem:max-w-[600px]
+	.network-map
+		img
+			@apply object-contain
+	.network-stats
+		@apply grid grid-cols-1 gap-8 mt-12
+	.item-stat
+		@apply flex-column items-start border-t border-primary-1 pt-6
+	.sub-item-value
+		@apply heading-2
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		-webkit-background-clip: text
+		background-clip: text
+		color: transparent
+	.sub-item-desc
+		@apply body-2 text-primary-4 pt-4
+@screen md
+	.section-home-network
+		.network-stats
+			@apply grid-cols-3 rem:gap-[30px]
+		.network-chart
+			@apply rem:gap-[40px]
+@screen xl
+	.section-home-network
+		@apply rem:px-[30px] py-0
+		.network-bg
+			@apply rem:w-[2702px] rem:h-[1344px]
+			left: #{rr(-939px)}
+			top: #{rr(-1px)}
+		.block-network
+			@apply rem:max-w-[1296px] rem:pt-[120px] rem:pb-[120px]
+		.network-top
+			@apply relative flex-row items-start justify-between gap-0
+		.network-left
+			@apply rem:w-[533px] gap-0 shrink-0
+		.network-chart-box
+			@apply rem:w-[525px] rem:mt-[106px]
+		.network-chart
+			@apply flex items-end rem:gap-[58px] rem:h-[321px]
+		.chart-col
+			@apply rem:w-[137px] shrink-0
+			&:last-child
+				@apply rem:w-[135px]
+		.network-map-wrap
+			@apply rem:w-[800px] max-w-none mx-0 shrink-0
+			@apply rem:mt-[8px] rem:mr-[-112px]
+		.network-stats
+			@apply rem:mt-[98px] rem:gap-[30px]
+		.item-stat
+			@apply rem:pt-[30px]
+		.sub-item-desc
+			@apply rem:pt-[20px]

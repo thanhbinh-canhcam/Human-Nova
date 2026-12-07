@@ -1,0 +1,7 @@
+'Primary/1': '#0b3d34',
+'Primary/2': '#006a51',
+'Primary/4': '#86ffd1',
+'Primary/5': '#f7941d',
+'Secondary/1': '#131d44',
+'Secondary/2': '#ea0d19',
+'Secondary/5': '#f7f6f9',

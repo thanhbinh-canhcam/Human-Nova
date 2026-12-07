@@ -1,0 +1,49 @@
+section.section-home-network#network(data-gsap-layout)
+	.network-bg
+		+PugImg("figma/home-network/network-bg.png")
+	.block-network
+		.network-top
+			.network-left
+				.network-head
+					span.network-badge(data-gsap="fade-up") CHẶNG ĐƯỜNG PHÁT TRIỂN
+					h2.network-heading(data-gsap="split-words")
+						| Cung cấp
+						br
+						| dịch vụ nhân sự
+						br
+						| trên toàn quốc
+					p.network-desc(data-gsap="fade-up" data-gsap-delay="0.1") HumanNova cung cấp dịch vụ nhân sự trên toàn quốc, với đội ngũ đang làm việc tại 6 vùng kinh tế, đáp ứng nhu cầu nhân lực của khách hàng trên nhiều tỉnh thành.
+				.network-chart-box
+					.network-chart
+						.chart-col(data-chart-col data-target="42")
+							.chart-stage
+								.chart-value(data-chart-value) 42
+								.chart-bar.chart-bar-sm(data-chart-bar)
+							.chart-year 2023 - 2024
+						.chart-col(data-chart-col data-target="2914")
+							.chart-stage
+								.chart-value(data-chart-value) 2.914
+								.chart-bar.chart-bar-md(data-chart-bar)
+							.chart-year 2025
+						.chart-col(data-chart-col data-target="9055")
+							.chart-stage
+								.chart-value(data-chart-value) 9.055
+								.chart-bar.chart-bar-lg(data-chart-bar)
+							.chart-year 08.2026
+					p.chart-caption Số nhân viên cung cấp cho khách hàng (2023 – 08.2026). Đơn vị: Người
+			.network-map-wrap
+				.network-map(class="img-ratio ratio:pt-[800_800]")
+					+PugImg("figma/home-network/new-vn-maps.svg")
+		.network-stats(data-gsap-stagger="0.08")
+			.item-stat
+				.sub-item-value 9.055
+				p.sub-item-desc
+					| nhân sự đang cung cấp cho khách hàng tính
+					br
+					| đến 08.2026
+			.item-stat
+				.sub-item-value × 3,1
+				p.sub-item-desc so với cả năm 2025 – chỉ sau 8 tháng
+			.item-stat
+				.sub-item-value 6 vùng
+				p.sub-item-desc kinh tế được phủ nhân sự trên toàn quốc

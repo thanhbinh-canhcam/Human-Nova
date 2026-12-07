@@ -1,0 +1,35 @@
+mixin Sidebar()
+	//- Sidebar Wrapper
+	.sidebar-wrapper
+		//- Mobile Toggle Button (Visible when sidebar is closed on mobile)
+		button.sidebar-toggle(type="button" aria-label="Toggle Sidebar")
+			i.fa-solid.fa-arrow-right
+		//- Sidebar Content
+		.sidebar-inner
+			//- Header (Mobile Only)
+			.sidebar-header
+				h3 Menu
+				button.close-sidebar(type="button" aria-label="Close")
+					i.fa-solid.fa-xmark.text-xl
+			//- Body
+			.sidebar-body
+				//- Title (Desktop)
+				.title-side-bar
+					h3 Danh mục chính
+				//- Menu List
+				.sidebar-menu
+					ul
+						-
+							var items = [
+								{ title: 'Tổng quan', active: true },
+								{ title: 'Chức năng chi tiết', active: false },
+								{ title: 'Hướng dẫn sử dụng', active: false },
+								{ title: 'Câu hỏi thường gặp', active: false },
+								{ title: 'Liên hệ hỗ trợ', active: false }
+							]
+						each item in items
+							li
+								a.nav-link(href="#" class=(item.active ? 'active' : ''))
+									span= item.title
+		//- Overlay (Mobile Only)
+		.sidebar-overlay

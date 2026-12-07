@@ -1,0 +1,327 @@
+/* ==========================================================================
+	WOOCOMMERCE CART PAGE + MINI CART DRAWER
+	Trang giỏ hàng, bảng sản phẩm, tổng đơn, mini-cart sidebar.
+	Chỉ được biên dịch khi config.woocommerce = true
+	========================================================================== */
+
+// ─── CART PAGE ───────────────────────────────────────────────────────────────
+body.woocommerce-cart
+
+	.woocommerce-cart-form
+		@apply my-6
+
+	// Bảng giỏ hàng
+	table.shop_table.cart
+		@apply w-full border-collapse text-sm mb-8
+		border: 1px solid var(--woo-border)
+		border-radius: 0.5rem
+		overflow: hidden
+		thead
+			background-color: var(--woo-bg)
+			border-bottom: 1px solid var(--woo-border)
+			@apply hidden md:table-header-group
+			th
+				@apply p-4 font-semibold text-left
+				color: var(--woo-text)
+		tbody
+			tr
+				border-bottom: 1px solid var(--woo-border)
+				@apply block md:table-row py-4 relative
+				td
+					@apply p-4 block md:table-cell
+					&::before
+						@apply font-bold md:hidden block mb-1 text-xs uppercase opacity-50
+
+			// Xóa sản phẩm
+			.product-remove a.remove
+				@apply w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold border transition-200
+				color: var(--woo-accent)
+				border-color: var(--woo-accent)
+				&:hover
+					@apply text-white
+					background-color: var(--woo-accent)
+					border-color: transparent
+
+			// Ảnh sản phẩm
+			.product-thumbnail img
+				@apply w-20 h-auto object-cover rounded
+				border: 1px solid var(--woo-border)
+
+			// Tên sản phẩm
+			.product-name
+				a
+					@apply font-semibold
+					color: var(--woo-text)
+					&:hover
+						color: var(--woo-primary)
+				.wc-item-meta
+					@apply text-xs list-none p-0 mt-1
+					color: var(--woo-text-muted)
+
+			// Giá & phụ phí
+			.product-price, .product-subtotal
+				@apply font-medium
+				color: var(--woo-text)
+
+			// Số lượng
+			.product-quantity .quantity
+				@apply h-9
+				input.qty
+					@apply h-9 w-12
+
+			// Actions row
+			tr.actions
+				@apply block md:table-row border-b-0
+				background-color: #fff
+				td
+					@apply p-4 block md:table-cell text-right
+				.coupon
+					@apply flex flex-wrap gap-2 float-none md:float-left mb-4 md:mb-0
+					label
+						@apply hidden
+					input.input-text
+						@apply px-3 py-2 text-xs rounded-md focus:outline-none focus:ring-2 w-full sm:w-auto
+						border: 1px solid var(--woo-border)
+						&:focus
+							--tw-ring-color: var(--woo-primary)
+					.button
+						@apply text-white text-xs font-semibold py-2 px-4 rounded-md transition-200
+						background-color: var(--woo-text)
+						&:hover
+							background-color: var(--woo-primary)
+				button[name="update_cart"]
+					@apply px-5 py-2.5 text-xs font-semibold rounded-md transition-200 cursor-pointer
+					background-color: var(--woo-border)
+					color: var(--woo-text)
+					&:hover
+						background-color: #d1d5db
+
+	// Cart Totals
+	.cart-collaterals
+		@apply my-8
+		.cart_totals
+			@apply p-6 rounded-lg md:col-start-7 md:col-span-6
+			background-color: var(--woo-bg)
+			border: 1px solid var(--woo-border)
+			h2
+				@apply text-lg font-bold pb-3 mb-4
+				border-bottom: 1px solid var(--woo-border)
+				color: var(--woo-text)
+			table.shop_table_responsive
+				@apply w-full mb-6 text-sm
+				tr
+					border-bottom: 1px solid var(--woo-border)
+					&:last-child
+						border-bottom: 0
+					th, td
+						@apply py-3 text-left
+					th
+						@apply font-medium w-1/3
+						color: var(--woo-text-muted)
+					td
+						@apply text-right font-semibold
+						color: var(--woo-text)
+			.wc-proceed-to-checkout .checkout-button
+				@apply w-full justify-center py-3 text-base font-bold text-white rounded-md transition-200
+				background-color: var(--woo-primary)
+				&:hover
+					background-color: var(--woo-primary-hover)
+
+// ─── MINI CART DRAWER ─────────────────────────────────────────────────────────
+.mini-cart-wrapper
+	position: fixed
+	top: 0
+	right: 0
+	bottom: 0
+	z-index: 999
+	width: min(420px, 92vw)
+	background: #fff
+	display: flex
+	flex-direction: column
+	transform: translateX(100%)
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+	box-shadow: -2px 0 20px rgba(0,0,0,0.08)
+
+	&.active, &.open
+		transform: translateX(0)
+
+	// ── Loading state: spinner + overlay trên content ──
+	&.loading
+		.woocommerce-mini-cart::after
+			content: ''
+			position: absolute
+			inset: 0
+			z-index: 2
+			background-color: rgba(255,255,255,0.65)
+			animation: wooFadeIn 0.15s ease both
+		.mini-cart-spinner
+			display: flex
+
+	// Spinner element (ẩn mặc định)
+	.mini-cart-spinner
+		display: none
+		position: absolute
+		top: 50%
+		left: 50%
+		z-index: 3
+		width: 2rem
+		height: 2rem
+		border-radius: 50%
+		border: 3px solid var(--woo-border)
+		border-top-color: var(--woo-primary)
+		animation: wooSpin 0.65s linear infinite
+
+	// Header
+	.top-mini-cart
+		@apply flex justify-between items-center px-5 py-4 flex-shrink-0
+		border-bottom: 1px solid var(--woo-border)
+		p.cart-title-text
+			@apply text-sm font-bold uppercase tracking-wide m-0
+			color: var(--woo-text)
+			.count-badge
+				@apply ml-2 inline-flex items-center justify-center w-5 h-5 rem:text-[10px] font-bold rounded-full text-white
+				background-color: var(--woo-primary)
+		button.close
+			@apply w-8 h-8 flex items-center justify-center rounded-full border-0 outline-none cursor-pointer transition-200
+			background-color: var(--woo-bg)
+			color: var(--woo-text-muted)
+			&:hover
+				color: var(--woo-accent)
+				background-color: #fee2e2
+
+	// Scrollable content wrapper
+	.widget_shopping_cart_content
+		@apply flex-1 flex flex-col overflow-hidden
+
+// ─── MINI CART PRODUCT LIST ───────────────────────────────────────────────────
+.woocommerce-mini-cart
+	@apply list-none p-0 m-0 overflow-y-auto
+	flex: 1
+	padding: 1.25rem
+	position: relative
+	+scroll($width: 3px, $thumb: var(--woo-primary), $track: var(--woo-bg))
+
+	.woocommerce-mini-cart-item
+		@apply flex gap-3 items-start pb-4 mb-4 relative
+		border-bottom: 1px solid var(--woo-border)
+		&:last-child
+			@apply mb-0
+			border-bottom: 0
+
+		// Nút xóa
+		a.remove_from_cart_button
+			@apply absolute top-0 right-0 z-10 w-6 h-6 rounded-full flex items-center justify-center text-xs transition-200
+			background-color: var(--woo-bg)
+			color: var(--woo-text-muted)
+			&:hover
+				background-color: #fee2e2
+				color: var(--woo-accent)
+
+		// Ảnh
+		a img, img
+			@apply w-16 h-16 rounded-lg object-cover flex-shrink-0
+			border: 1px solid var(--woo-border)
+
+		// Nội dung
+		.mini-cart-item-info, .wrap
+			@apply flex-1 flex flex-col gap-1 min-w-0
+
+			.title-product, a
+				@apply text-sm font-semibold block truncate
+				color: var(--woo-text)
+				&:hover
+					color: var(--woo-primary)
+
+			dl.variation
+				@apply rem:text-[11px] flex gap-1.5 flex-wrap m-0
+				color: var(--woo-text-muted)
+				dt
+					@apply font-medium
+				dd
+					@apply m-0
+
+			// Hàng số lượng + giá
+			.wrap-quantity-price
+				@apply flex items-center justify-between gap-2 mt-1
+
+				.product-quantity
+					@apply flex items-center rounded-full px-1 py-0.5
+					border: 1px solid var(--woo-border)
+					background-color: var(--woo-bg)
+					input.qty
+						@apply w-6 text-center bg-transparent border-0 font-semibold text-xs outline-none focus:ring-0 p-0
+						-moz-appearance: textfield
+						&::-webkit-outer-spin-button, &::-webkit-inner-spin-button
+							-webkit-appearance: none
+					button.minus, button.plus
+						@apply w-5 h-5 flex items-center justify-center rounded-full text-xs font-bold cursor-pointer select-none transition-200 flex-shrink-0
+						background-color: #fff
+						color: var(--woo-text-muted)
+						border: 1px solid var(--woo-border)
+						&:hover
+							background-color: var(--woo-primary)
+							color: #fff
+							border-color: var(--woo-primary)
+
+				.wrap-price, .quantity
+					@apply text-sm font-bold flex-shrink-0
+					color: var(--woo-primary)
+					del
+						@apply text-xs font-normal line-through mr-1
+						color: var(--woo-text-muted)
+						opacity: 0.7
+					ins
+						@apply no-underline
+
+// ─── MINI CART FOOTER ─────────────────────────────────────────────────────────
+.wrap-button-cart, .woocommerce-mini-cart__buttons
+	@apply p-5 flex-shrink-0 flex flex-col gap-3
+	border-top: 1px solid var(--woo-border)
+	background: #fff
+
+	.total
+		@apply flex justify-between items-center pb-3
+		border-bottom: 1px solid var(--woo-border)
+		.mini_cart_text
+			@apply text-sm font-medium
+			color: var(--woo-text-muted)
+		strong, .woocommerce-Price-amount
+			@apply text-base font-bold
+			color: var(--woo-primary)
+
+	.buttons
+		@apply flex gap-3 w-full m-0
+		a
+			@apply flex-1 py-2.5 text-center text-xs font-bold uppercase rounded-full border transition-200 no-underline
+			&.button:not(.checkout)
+				color: var(--woo-primary)
+				border-color: var(--woo-primary)
+				background: transparent
+				&:hover
+					background-color: var(--woo-primary)
+					color: #fff
+			&.checkout
+				background-color: var(--woo-primary)
+				border-color: var(--woo-primary)
+				color: #fff
+				&:hover
+					background-color: var(--woo-primary-hover)
+					border-color: var(--woo-primary-hover)
+
+// ─── BODY STATE KHI MINI CART MỞ ─────────────────────────────────────────────
+body.show-cart
+	overflow: hidden #{!important}
+	.mini-cart-wrapper
+		transform: translateX(0) #{!important}
+
+// ─── EMPTY CART ───────────────────────────────────────────────────────────────
+.return-to-shop
+	@apply text-center py-10
+	p.cart-empty
+		@apply text-sm mb-4
+		color: var(--woo-text-muted)
+	.button
+		color: #fff #{!important}
+		background-color: var(--woo-primary) !important
+		&:hover
+			background-color: var(--woo-primary-hover) !important

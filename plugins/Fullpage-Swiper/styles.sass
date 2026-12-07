@@ -1,0 +1,21 @@
+.fullpage-swiper
+	&>.swiper
+		@screen xl
+			height: 100vh
+			.section-swiper
+				height: 100vh
+				@apply pt-[calc(120/19.2*1rem)] bg-white
+				@apply opacity-0
+			.swiper-slide
+				.section-swiper
+					@apply opacity-0 transition-all duration-1000
+				&.swiper-slide-active
+					.section-swiper
+						@apply opacity-100
+		&> .swiper-wrapper
+			display: block
+			@screen xl
+				display: flex
+.fullpage-slide-thumb
+.section-home-3 + footer .bg-img-footer
+	@apply mt-base

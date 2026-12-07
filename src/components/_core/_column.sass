@@ -1,0 +1,111 @@
+// ==========================================================================
+// 12-COLUMN GRID SYSTEM & GUTTER ARCHITECTURE
+// ==========================================================================
+// 1. Cơ chế hoạt động:
+//    - Sử dụng biến CSS `--gutter-x` để kiểm soát tổng khoảng cách giữa 2 cột:
+//        + .row áp dụng margin âm: calc(var(--gutter-x) / -2)
+//        + Các cột con áp dụng padding: calc(var(--gutter-x) / 2)
+//    - LƯU Ý QUAN TRỌNG: TUYỆT ĐỐI KHÔNG dùng :first-child { pl-0 } hoặc :last-child { pr-0 }
+//      vì khi các cột rớt dòng (flex-wrap), phần tử đầu dòng 2 trở đi sẽ bị so le,
+//      làm vỡ độ thẳng hàng dọc của grid. Âm lề của .row đã tự động triệt tiêu padding
+//      cột đầu và cột cuối của mọi hàng khi nằm trong container.
+//
+// 2. Giá trị khoảng cách mặc định:
+//    - Mobile: --gutter-x = 16px (mỗi bên padding 8px, row âm lề -8px)
+//    - Desktop (@screen xl): --gutter-x = #{r(40)} (mặc định 40px fluid theo biến $vw dự án)
+//
+// 3. Cách tùy biến khoảng cách giữa các cột:
+//    - Cách 1 (Class có sẵn): Dùng .gutter-{n} hoặc .spacing-{n} (Hỗ trợ: 0, 8, 10, 12, 16, 20, 24, 30, 40, 50, 60, 70, 80, 100)
+//        Ví dụ: .row.gutter-60 (khoảng cách 60px), .row.gutter-80 (khoảng cách 80px)
+//    - Cách 2 (Trong SASS component): Dùng hàm r() hoặc rr() chuẩn của dự án:
+//        .my-section .row
+//            @screen xl
+//                --gutter-x: #{r(45)}
+//    - Cách 3 (Tùy biến nhanh trong Pug qua Tailwind arbitrary):
+//        Ví dụ: .row(class="[--gutter-x:calc(45/1920*100rem)]")
+// ==========================================================================
+
+$colCount: 12 !default
+$grid-breakpoints: (sm: theme('screens.sm'), md: theme('screens.md'), lg: theme('screens.lg'), xl: theme('screens.xl')) !default
+$gutters: 0, 8, 10, 12, 16, 20, 24, 30, 40, 50, 60, 70, 80, 100
+
+.row
+	--gutter-x: 16px
+	display: flex
+	flex-wrap: wrap
+	margin-left: calc(var(--gutter-x) / -2)
+	margin-right: calc(var(--gutter-x) / -2)
+	@apply gap-y-base
+	@screen xl
+		--gutter-x: #{r(40)}
+		&.low-spacing
+			--gutter-x: #{r(16)}
+		&.medium-spacing
+			--gutter-x: #{r(20)}
+		&.lg-spacing
+			--gutter-x: #{r(24)}
+			@apply gap-y-6
+
+	> [class*="col-"], > .col
+		position: static
+		width: 100%
+		padding-right: calc(var(--gutter-x) / 2)
+		padding-left: calc(var(--gutter-x) / 2)
+
+	.col
+		-ms-flex-preferred-size: 0
+		flex-basis: 0
+		-ms-flex-positive: 1
+		flex-grow: 1
+		max-width: 100%
+	&.column-full-no-gutter
+		@screen -sm
+			@apply mx-0
+			> [class*='col-']
+				@apply px-0
+
+.no-gutters, .row.gutter-0, .row.spacing-0
+	--gutter-x: 0px
+	margin-left: 0
+	margin-right: 0
+
+// Tự động sinh các class khoảng cách có sẵn
+@each $g in $gutters
+	.row.gutter-#{$g}, .row.spacing-#{$g}
+		@screen xl
+			--gutter-x: #{if($g == 0, 0px, r($g))}
+
+.p-0
+	padding-left: 0
+	padding-right: 0
+
+.col-auto
+	-ms-flex: 0 0 auto
+	flex: 0 0 auto
+	width: auto
+	max-width: 100%
+
+@for $col from 1 through $colCount
+	.col-#{$col}
+		-ms-flex: 0 0 calc(100%/$colCount*$col)
+		flex: 0 0 calc(100%/$colCount*$col)
+		max-width: calc(100%/$colCount*$col)
+
+@each $bp, $value in $grid-breakpoints
+	@media (min-width: #{$value})
+		.col-#{$bp}
+			-ms-flex-preferred-size: 0
+			flex-basis: 0
+			-ms-flex-positive: 1
+			flex-grow: 1
+			max-width: 100%
+		.col-#{$bp}-auto
+			-ms-flex: 0 0 auto
+			flex: 0 0 auto
+			width: auto
+			max-width: 100%
+		@for $col from 1 through $colCount
+			.col-#{$bp}-#{$col}
+				-ms-flex: 0 0 calc(100%/$colCount*$col)
+				flex: 0 0 calc(100%/$colCount*$col)
+				max-width: calc(100%/$colCount*$col)

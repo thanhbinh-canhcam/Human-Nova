@@ -1,0 +1,66 @@
+footer.footer-global
+	.footer-watermark
+		+PugImg("figma/global-footer/footer-watermark.png")
+	.footer-container
+		.footer-top-block
+			a.footer-logo(href="/")
+				+PugImg("figma/global-footer/footer-logo.png")
+			.footer-brand-info
+				p.footer-desc
+					| Cùng 
+					strong HumanNova
+					|  tối ưu nhân lực cho doanh nghiệp của bạn. Từ nhân sự thuê ngoài, tính lương, tuyển dụng đến đào tạo và phần mềm quản lý, chúng tôi đồng hành để bạn yên tâm tập trung vào mục tiêu kinh doanh.
+				.footer-socials
+					a.social-item(href="#" aria-label="Facebook")
+						.social-icon(class="img-ratio ratio:pt-[16_16]")
+							+PugImg("figma/global-footer/icon-fb.svg")
+					a.social-item(href="#" aria-label="X")
+						.social-icon(class="img-ratio ratio:pt-[16_16]")
+							+PugImg("figma/global-footer/icon-x.svg")
+					a.social-item(href="#" aria-label="LinkedIn")
+						.social-icon(class="img-ratio ratio:pt-[16_16]")
+							+PugImg("figma/global-footer/icon-in.svg")
+					a.social-item(href="#" aria-label="Instagram")
+						.social-icon(class="img-ratio ratio:pt-[16_16]")
+							+PugImg("figma/global-footer/icon-ig.svg")
+		.footer-main-block
+			.footer-col-newsletter
+				.footer-newsletter-head
+					h3.footer-heading Đăng ký nhận bản tin
+					p.footer-intro Đăng ký nhận bản tin của chúng tôi để nhận mẹo, thủ thuật và tin tức sản phẩm mới nhất.
+				form.footer-newsletter(action="#")
+					input.footer-input(type="email" placeholder="Email address" required aria-label="Email address")
+					button.btn-footer-submit(type="submit")
+						span.content-text Gửi ngay
+						+MaterialIcon("arrow_right_alt")
+			.footer-col-nav
+				ul.footer-nav
+					li
+						a(href="#about") Về chúng tôi
+					li
+						a(href="#services") Dịch vụ
+					li
+						a(href="#recruitment") Tuyển dụng
+					li
+						a(href="#news") Tin tức
+					li
+						a(href="#contact") Liên hệ
+			.footer-col-contact
+				h3.footer-heading.footer-company CÔNG TY CỔ PHẦN GIẢI PHÁP NHÂN SỰ HUMANNOVA
+				.footer-addresses
+					p
+						strong Địa chỉ: 
+						| 32A Trương Định, Phường Xuân Hòa, TP. Hồ Chí Minh
+					p
+						strong VPĐD: 
+						| 07 Nguyễn Văn Thủ, Phường Tân Định, TP. Hồ Chí Minh
+				.footer-hotline-box
+					span.hotline-label Hotline
+					a.footer-hotline(href="tel:+480045678900") +4800 45 678 900
+				a.footer-email(href="mailto:support@example.com") support@example.com
+		.footer-bottom-block
+			p.footer-copyright © 2026 HumanNova. All Rights Reserved. Website designed by CanhCam.
+			button.button-to-top.footer-back-top(type="button")
+				+MaterialIcon("vertical_align_top")
+				span Back to top
++CTAHover()

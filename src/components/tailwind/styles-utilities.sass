@@ -1,0 +1,19 @@
+@layer utilities
+	@import 'src/components/common/Title.sass'
+	.section-py
+		@apply section-py-80
+	.section-pt
+		@apply section-pt-80
+	.section-pb
+		@apply section-pb-80
+	.no-gutters
+		@apply mx-0
+		> *
+			@apply px-0
+	.lozad
+		opacity: 0
+		filter: blur(10px)
+		transition: .3s all ease-in-out
+		&[data-loaded="true"]
+			opacity: 1
+			filter: blur(0)

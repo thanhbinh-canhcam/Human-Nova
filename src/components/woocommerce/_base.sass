@@ -1,0 +1,169 @@
+/* ==========================================================================
+	WOOCOMMERCE BASE STYLES
+	Reset, biến màu, nút bấm, thông báo, breadcrumb, price.
+	Chỉ được biên dịch khi config.woocommerce = true
+	========================================================================== */
+
+// ─── CSS Custom Properties ────────────────────────────────────────────────────
+:root
+	--woo-primary:       #008e83
+	--woo-primary-hover: #006860
+	--woo-accent:        #ed1c24
+	--woo-text:          #292929
+	--woo-text-muted:    #818181
+	--woo-border:        #e5e5e5
+	--woo-bg:            #f8f8f8
+	--woo-valid:         #46b450
+
+// ─── Base Wrapper ─────────────────────────────────────────────────────────────
+.woocommerce, .woocommerce-page
+	color: var(--woo-text)
+	a
+		@apply transition-200
+		&:hover
+			color: var(--woo-primary)
+
+// ─── On Sale Badge ────────────────────────────────────────────────────────────
+.woocommerce, .woocommerce-page
+	span.onsale
+		@apply absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-white rem:text-[11px] font-bold uppercase leading-none
+		background-color: var(--woo-accent)
+
+// ─── Quantity Input ───────────────────────────────────────────────────────────
+.woocommerce, .woocommerce-page
+	.quantity
+		@apply inline-flex items-center rounded-md overflow-hidden bg-white
+		border: 1px solid var(--woo-border)
+		input.qty
+			@apply w-12 h-10 text-center text-sm font-semibold border-0 focus:ring-0 focus:outline-none
+			color: var(--woo-text)
+			-moz-appearance: textfield
+			&::-webkit-outer-spin-button, &::-webkit-inner-spin-button
+				-webkit-appearance: none
+				margin: 0
+
+// ─── Buttons ──────────────────────────────────────────────────────────────────
+.woocommerce, .woocommerce-page
+	a.button, button.button, input.button, #respond input#submit
+		@apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white rounded-md border-0 cursor-pointer transition-200
+		background-color: var(--woo-primary)
+		&:hover
+			background-color: var(--woo-primary-hover)
+			@apply text-white
+		&.alt
+			background-color: var(--woo-text)
+			&:hover
+				background-color: var(--woo-primary)
+		&.disabled, &:disabled, &[disabled]
+			@apply cursor-not-allowed opacity-60
+			background-color: var(--woo-border)
+			color: var(--woo-text-muted)
+			&:hover
+				background-color: var(--woo-border)
+
+// ─── Price ────────────────────────────────────────────────────────────────────
+.woocommerce, .woocommerce-page
+	.price
+		@apply font-bold
+		color: var(--woo-text)
+		del
+			@apply font-normal text-sm opacity-60 mr-1.5
+		ins
+			@apply no-underline
+			color: var(--woo-primary)
+
+// ─── Notices ──────────────────────────────────────────────────────────────────
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error,
+.woocommerce-NoticeGroup
+	@apply my-5 p-4 rounded-lg border-l-4 text-sm list-none flex items-center gap-3
+	background-color: var(--woo-bg)
+	color: var(--woo-text)
+	.button
+		@apply ml-auto text-white text-xs py-1.5 px-4 rounded-md whitespace-nowrap
+		background-color: var(--woo-primary)
+		&:hover
+			background-color: var(--woo-primary-hover)
+
+.woocommerce-message
+	border-color: var(--woo-primary)
+
+.woocommerce-info
+	border-color: var(--woo-primary-hover)
+
+.woocommerce-error
+	border-color: var(--woo-accent)
+	@apply flex-col items-start gap-1
+	li
+		@apply list-disc list-inside
+
+// ─── Breadcrumb ───────────────────────────────────────────────────────────────
+.woocommerce-breadcrumb
+	@apply py-3 text-sm flex items-center gap-1.5 flex-wrap text-utility-500
+	a
+		@apply no-underline text-utility-700 hover:text-primary-1 transition-200
+
+// ─── Loading Bar (NProgress-style, kích hoạt từ CC WooCommerce JS) ────────────
+.woo-loading-bar
+	position: fixed
+	top: 0
+	left: 0
+	z-index: 9999
+	height: 3px
+	width: 0%
+	background: var(--woo-primary)
+	border-radius: 0 2px 2px 0
+	box-shadow: 0 0 8px rgba(0, 142, 131, 0.45)
+	opacity: 0
+	transition: width 0.25s ease, opacity 0.4s ease
+	pointer-events: none
+	&.is-active
+		opacity: 1
+		width: 40%
+	&.is-complete
+		width: 100%
+		opacity: 0
+		transition: width 0.1s ease, opacity 0.5s ease 0.1s
+	&::after
+		content: ''
+		position: absolute
+		top: 0
+		right: 0
+		width: 80px
+		height: 100%
+		background: linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent)
+		animation: wooBarShimmer 0.9s ease infinite
+
+// ─── Cart Overlay ─────────────────────────────────────────────────────────────
+.cart-overlay
+	position: fixed
+	inset: 0
+	z-index: 998
+	background-color: rgba(0, 0, 0, 0)
+	pointer-events: none
+	transition: background-color 0.3s ease
+	&.active
+		background-color: rgba(0, 0, 0, 0.45)
+		pointer-events: auto
+
+// ─── Keyframe Animations ──────────────────────────────────────────────────────
+@keyframes wooSpin
+	to
+		transform: rotate(360deg)
+
+@keyframes wooSpinCenter
+	to
+		transform: translate(-50%, -50%) rotate(360deg)
+
+@keyframes wooFadeIn
+	from
+		opacity: 0
+	to
+		opacity: 1
+
+@keyframes wooBarShimmer
+	0%
+		transform: translateX(-100%)
+	100%
+		transform: translateX(200%)

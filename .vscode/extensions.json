@@ -1,0 +1,57 @@
+{
+	// ====================================================================================
+	// HƯỚNG DẪN CHI TIẾT CÁCH TỰ ĐỘNG CÀI ĐẶT TOÀN BỘ DANH SÁCH EXTENSION:
+	//
+	// CÁCH 1: Sử dụng Bảng lệnh của VS Code (Nhanh nhất & Khuyên dùng)
+	//   1. Nhấn tổ hợp phím Ctrl + Shift + P (hoặc phím F1) để mở Bảng lệnh (Command Palette).
+	//   2. Gõ và tìm từ khóa: Extensions: Install Workspace Recommended Extensions
+	//   3. Nhấn Enter. VS Code sẽ tự động đọc tệp này và tải/cài đặt tất cả extensions cho bạn.
+	//
+	// CÁCH 2: Sử dụng dòng lệnh trong Terminal (PowerShell)
+	//   1. Mở Terminal trong VS Code bằng phím tắt Ctrl + ` (hoặc vào menu Terminal -> New Terminal).
+	//   2. Đảm bảo Terminal đang chạy PowerShell tại đúng thư mục gốc của dự án.
+	//   3. Sao chép toàn bộ dòng lệnh bên dưới, dán vào Terminal và nhấn Enter:
+	//      (Get-Content .\.vscode\extensions.json | ConvertFrom-Json).recommendations | ForEach-Object { code --install-extension $_ }
+	// ====================================================================================
+	"recommendations": [
+		"bmewburn.vscode-intelephense-client",
+		"bradgashler.htmltagwrap",
+		"bradlc.vscode-tailwindcss",
+		"christian-kohler.npm-intellisense",
+		"christian-kohler.path-intellisense",
+		"davidanson.vscode-markdownlint",
+		"dbaeumer.vscode-eslint",
+		"devsense.composer-php-vscode",
+		"devsense.intelli-php-vscode",
+		"devsense.phptools-vscode",
+		"devsense.profiler-php-vscode",
+		"dracula-theme.theme-dracula",
+		"eamodio.gitlens",
+		"ecmel.vscode-html-css",
+		"esbenp.prettier-vscode",
+		"formulahendry.auto-close-tag",
+		"formulahendry.auto-rename-tag",
+		"golang.go",
+		"llvm-vs-code-extensions.vscode-clangd",
+		"meta.pyrefly",
+		"ms-azuretools.vscode-containers",
+		"ms-azuretools.vscode-docker",
+		"ms-python.debugpy",
+		"ms-python.python",
+		"ms-python.vscode-python-envs",
+		"ms-vscode.powershell",
+		"naumovs.color-highlight",
+		"oderwat.indent-rainbow",
+		"pkief.material-icon-theme",
+		"pranaygp.vscode-css-peek",
+		"ritwickdey.liveserver",
+		"shopify.ruby-lsp",
+		"steoates.autoimport",
+		"streetsidesoftware.code-spell-checker",
+		"streetsidesoftware.code-spell-checker-vietnamese",
+		"syler.sass-indented",
+		"vunguyentuan.vscode-css-variables",
+		"xabikos.javascriptsnippets",
+		"zignd.html-css-class-completion"
+	]
+}

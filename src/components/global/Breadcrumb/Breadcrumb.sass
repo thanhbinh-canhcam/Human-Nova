@@ -1,0 +1,16 @@
+.global-breadcrumb
+	@apply   bg-utility-50
+	nav
+		@apply overflow-x-auto
+	p
+		@apply h-[calc(48/1920*100rem)] flex items-center
+		a
+			&:first-child
+				@apply body-2 text-utility-500
+		a,span
+			@apply body-2 whitespace-nowrap text-utility-500
+		span.separator
+			@apply text-0 inline-flex
+			&::before
+				content: "\f054"
+				@apply font-awesome font-normal text-sm mx-3

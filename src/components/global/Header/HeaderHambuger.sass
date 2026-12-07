@@ -1,0 +1,165 @@
+.menu-overlay
+	@apply fixed inset-0 bg-black/50 z-40
+	@apply opacity-0 invisible translate-x-full
+	transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1)
+	transition-property: transform, opacity, visibility
+	&.active
+		@apply opacity-100 visible translate-x-0 top-[calc(var(--header-height)_+_0px)]
+.header-hamburger
+	@apply flex flex-col xl:ml-[calc(58/19.2*1rem)] cursor-pointer z-10 relative items-center justify-center
+	@apply sq-11.25 bg-primary-1 rounded-3
+	.wrap
+		@apply relative w-full h-full flex-center
+		span
+			transform-origin: center center
+			will-change: transform
+			transition-timing-function: cubic-bezier(1,0,0,1)
+			@apply transition-300 pointer-events-none
+			@apply w-5.5 h-0.5 bg-white absolute
+			&:nth-child(1)
+				top: calc((50% - 1px) - 6px)
+			&:nth-child(3)
+				top: calc((50% - 1px) + 6px)
+			&:nth-child(2)
+				@apply opacity-100
+body.isOpenMenu
+	header
+		.header-hamburger
+			.wrap
+				span
+					&:nth-child(1)
+						transform: rotate(45deg)
+						top: calc((50% - 1px))
+					&:nth-child(2)
+						@apply opacity-0
+					&:nth-child(3)
+						top: calc((50% - 1px))
+						transform: rotate(-45deg)
+@keyframes leftBar
+	0%
+		height: 0
+		left: 0
+		top: 100%
+	20%
+		height: 100%
+		left: 0
+		top: 0
+	40%
+		height: 0
+		left: 0
+		top: 0
+@keyframes topBar
+	0%, 20%
+		left: 0
+		top: 0
+		width: 0
+	40%
+		left: 0
+		top: 0
+		width: 100%
+	60%
+		left: calc(100% - 1px)
+		top: 0
+		width: 0
+@keyframes rightBar
+	0%, 40%
+		height: 0
+		left: calc(100% - 1px)
+		top: 0
+	60%
+		height: 100%
+		left: calc(100% - 1px)
+		top: 0
+	80%
+		height: 0
+		left: calc(100% - 1px)
+		top: 100%
+@keyframes bottomBar
+	0%, 60%
+		left: 100%
+		top: 100%
+		width: 0
+	80%
+		left: 0
+		top: 100%
+		width: 100%
+	100%
+		left: 0
+		top: 100%
+		width: 0
+
+.navbar-mobile
+	transition: all .3s ease-in-out
+	@apply left-0 w-full z-50
+	@apply fixed p-0
+	top: var(--header-height)
+	@apply shadow-md
+	@apply h-[calc(100dvh-(var(--header-height)))]
+	@apply border-t border-t-primary-1 flex flex-col
+	@apply invisible
+	.mobi-bg
+		transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+		@apply w-full md:w-1/2 xl:rem:w-[450px] max-w-full h-full bg-white z-50 p-5 relative
+		@apply -translate-x-full
+
+.header-search-form-mobile
+	@apply relative flex w-full overflow-hidden rounded-xl bg-gray-50 border border-gray-100 shadow-sm transition-300
+	@apply focus-within:bg-white focus-within:border-primary-1 focus-within:shadow-md
+	&::before
+		content: "\f002"
+		@apply font-awesome absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-base z-10 pointer-events-none
+	input
+		@apply w-full h-13 bg-transparent border-none pl-12 pr-4
+		@apply text-sm text-gray-800 placeholder:text-gray-400 font-medium
+		@apply focus:outline-none focus:ring-0
+	.btn-search
+		@apply h-10 px-5 m-1.5 flex-center bg-primary-1 text-white rounded-lg transition-300 whitespace-nowrap
+		@apply font-bold shadow-sm hover:opacity-90 active:scale-95
+		font-size: setVw(12, 14)
+		&::before
+			content: "\f002"
+			@apply font-awesome mr-2 text-xs
+.header-user-mobile
+	@apply xl:block
+	ul
+		@apply flex
+		li
+			@apply border-b-primary-1
+			@apply flex-1 border first:border-r-0
+			&.login
+				a
+					@apply bg-primary-1 text-white
+			a
+				@apply w-full flex-center rem:h-[48px] font-semibold text-lg
+.menu-list
+	@apply mt-4 flex-1 overflow-y-auto
+	& > ul
+		@apply flex flex-col
+		& > li
+			@apply border-b border-gray-200
+			& > a,.nav-link-parent
+				@apply block py-4 text-lg font-medium text-gray-800
+			&[class*='current']
+				@apply text-primary-1
+			&.menu-item-has-children
+				.nav-link-parent, > a
+					@apply relative duration-500
+					&::after
+						content: '\f078'
+						font-family: 'Font Awesome 6 Pro'
+						font-weight: 300
+						transition: transform .3s
+						@apply absolute right-2 top-1/2 -translate-y-1/2
+			&.menu-item-has-children
+				.nav-link-parent.active, > a.active
+					&::after
+						transform: translateY(-50%) rotate(180deg)
+			ul
+				transition: height 0.4s ease-in-out
+				@apply overflow-hidden pl-4 block h-0
+				a
+					@apply text-base py-3 block
+body.isOpenMenu .navbar-mobile
+	@apply visible
+	.mobi-bg
+		@apply translate-x-0

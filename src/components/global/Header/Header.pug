@@ -1,0 +1,31 @@
+.header-container
+	.header-left
+		a.header-logo(href="/")
+			+PugImg("figma/global-header/logo.png")
+		nav.header-menu(aria-label="Main navigation")
+			ul
+				li.active
+					a(href="/") Trang chủ
+				li
+					a(href="#about") Về chúng tôi
+				li
+					a(href="#services") Dịch vụ
+				li
+					a(href="#recruitment") Tuyển dụng
+				li
+					a(href="#news") Tin tức
+				li
+					a(href="#contact") Liên hệ
+	.header-right
+		.header-lang
+			+MaterialIcon("language")
+			.header-lang-links
+				a.lang-item.active(href="#") VN
+				span.lang-sep |
+				a.lang-item(href="#") EN
+		a.header-search(href="javascript:void(0)" aria-label="Tìm kiếm")
+			+MaterialIcon("search")
+		a.header-hotline(href="tel:+480045678900")
+			+MaterialIcon("phone")
+			span +4800 45 678 900
+		+Hamburger()

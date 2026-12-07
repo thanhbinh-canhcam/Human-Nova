@@ -1,0 +1,25 @@
+.dropfilter-basic
+	@apply relative inline-block text-left
+	.dropfilter-toggle
+		@apply inline-flex justify-between items-center w-full min-w-50 px-4 py-2 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none transition-300 cursor-pointer
+		.selected-text
+			@apply truncate mr-2
+		i
+			@apply ml-2 text-sm transition-200 text-gray-500
+	.dropfilter-menu
+		@apply absolute right-0 mt-2 w-full min-w-50 bg-white border border-gray-100 rounded-md shadow-lg opacity-0 invisible transform scale-95 transition-200 origin-top-right z-50
+		ul
+			@apply py-1
+			li
+				a
+					@apply block px-4 py-2 text-sm text-gray-700 transition-300
+					&:hover, &.active
+						@apply bg-primary-1/10 text-primary-1 font-semibold
+	// Active State (handled by JS toggling .active class on parent)
+	&.active
+		.dropfilter-toggle
+			@apply border-primary-1 ring-1 ring-primary-1
+			i
+				@apply rotate-180 text-primary-1
+		.dropfilter-menu
+			@apply opacity-100 visible scale-100

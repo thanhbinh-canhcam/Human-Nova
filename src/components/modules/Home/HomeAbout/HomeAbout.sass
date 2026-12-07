@@ -1,0 +1,32 @@
+.section-home-about
+	@apply relative bg-white px-4
+	@apply pt-16 pb-10
+	.block-about
+		@apply w-full mx-auto rem:max-w-[919px]
+		@apply flex-column items-start gap-8
+	.about-head
+		@apply flex-column items-start gap-5
+	.about-badge
+		@apply inline-flex items-center rounded-full border
+		@apply rem:px-[18px] rem:py-[6px] body-5 font-bold uppercase
+		@apply border-utility-100 text-primary-4
+	.about-heading
+		@apply heading-1 text-utility-text
+	.about-desc
+		@apply body-2 text-primary-4
+	.about-actions
+		@apply flex items-center
+	.btn-about-primary
+		@apply inline-flex flex-center gap-2 rounded-full
+		@apply rem:h-[48px] px-6 text-white heading-7
+		@apply transition-snappy
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		.material-symbols-outlined
+			@apply title-20 leading-none
+		&:hover
+			filter: brightness(1.08)
+@screen xl
+	.section-home-about
+		@apply rem:pt-[120px] rem:pb-[80px] rem:px-[30px]
+		.block-about
+			@apply gap-10

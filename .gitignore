@@ -1,0 +1,39 @@
+/dist
+/node_modules
+/prompts
+/docs
+
+# UI Diff Folder and Artifacts
+/diff
+diff/
+*.diff.png
+figma-mockup.png
+browser-screenshot.png
+diff.png
+comparison.png
+diff-preview.html
+
+# CLI Temporary Figma Extracts
+cli/developer-*
+cli/inputs/developer-*
+cli/inputs/figma-spec.md
+cli/inputs/figma-spec.md
+UNIVERSAL-AGENTS.md
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# AI Tooling & Context Caches
+.DS_Store
+**/.DS_Store
+.agents/
+.agent/cache/
+.cache/
+plan.md
+graphify-out/
+repomix.config.json
+repomix-output.*
+__pycache__/
+*.pyc

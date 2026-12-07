@@ -1,0 +1,24 @@
+section.section-home-clients#clients(data-gsap-layout)
+	.block-clients
+		.clients-header
+			span.clients-badge(data-gsap="fade-up") KHÁCH HÀNG TIÊU BIỂU
+			h2.clients-heading(data-gsap="split-words") Khách hàng của HumanNova
+		.clients-marquees
+			.marquee(data-marquee-options='{"speed": 1.2, "direction": "forward", "stopOnMouseEnter": true}')
+				.marquee-viewport
+					.marquee-container
+						- for (let i = 1; i <= 16; i++)
+							- const idx = String(i).padStart(2, '0')
+							.marquee-slide
+								.item-client
+									.client-logo(class="img-ratio ratio:pt-[160_240]")
+										+PugImg(`figma/home-clients/client-1-${idx}.png`)
+			.marquee(data-marquee-options='{"speed": 1.2, "direction": "backward", "stopOnMouseEnter": true}')
+				.marquee-viewport
+					.marquee-container
+						- for (let i = 1; i <= 16; i++)
+							- const idx = String(i).padStart(2, '0')
+							.marquee-slide
+								.item-client
+									.client-logo(class="img-ratio ratio:pt-[160_240]")
+										+PugImg(`figma/home-clients/client-2-${idx}.png`)

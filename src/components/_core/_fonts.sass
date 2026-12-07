@@ -1,0 +1,20 @@
+=font-face($family, $filename, $weight: normal, $style: normal)
+	@font-face
+		font-family: $family
+		src: url('../fonts/' + $filename + '.woff2') format('woff2'), url('../fonts/' + $filename + '.woff') format('woff')
+		font-weight: $weight
+		font-style: $style
+		font-display: swap
+
++font-face('Source Sans Pro', 'SourceSansPro-BlackIt', 900, italic)
++font-face('Source Sans Pro', 'SourceSansPro-Black', 900, normal)
++font-face('Source Sans Pro', 'SourceSansPro-BoldIt', bold, italic)
++font-face('Source Sans Pro', 'SourceSansPro-Bold', bold, normal)
++font-face('Source Sans Pro', 'SourceSansPro-ExtraLightIt', 200, italic)
++font-face('Source Sans Pro', 'SourceSansPro-It', normal, italic)
++font-face('Source Sans Pro', 'SourceSansPro-Light', 300, normal)
++font-face('Source Sans Pro', 'SourceSansPro-LightIt', 300, italic)
++font-face('Source Sans Pro', 'SourceSansPro-Regular', normal, normal)
++font-face('Source Sans Pro', 'SourceSansPro-SemiboldIt', 600, italic)
++font-face('Source Sans Pro', 'SourceSansPro-ExtraLight', 200, normal)
++font-face('Source Sans Pro', 'SourceSansPro-Semibold', 600, normal)

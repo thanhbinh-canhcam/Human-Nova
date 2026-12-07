@@ -1,0 +1,258 @@
+{
+	// ====================================================
+	// 1. CẤU HÌNH CỐT LÕI (CORE)
+	// ====================================================
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
+	"files.trimTrailingWhitespace": true,
+	"files.autoSave": "onFocusChange",
+	"files.trimFinalNewlines": true,
+	"files.insertFinalNewline": true,
+	"workbench.editor.enablePreview": false,
+	// ====================================================
+	// WORKBENCH UI
+	// ====================================================
+	"workbench.colorTheme": "Dracula Theme",
+	"workbench.iconTheme": "material-icon-theme",
+	"workbench.editor.enablePreview": false,
+	"editor.minimap.enabled": true,
+	"editor.minimap.renderCharacters": false,
+	"editor.bracketPairColorization.enabled": true,
+	"editor.guides.bracketPairs": "active",
+	"editor.renderWhitespace": "none",
+	"editor.cursorBlinking": "blink",
+	"editor.cursorSmoothCaretAnimation": "off",
+	"editor.smoothScrolling": false,
+	// ====================================================
+	// CSS VARIABLE AUTOCOMPLETE CONFIGURATION
+	// ====================================================
+	"css.customData": [
+		".vscode/css-custom-data.json"
+	],
+	"scss.customData": [
+		".vscode/css-custom-data.json"
+	],
+	"cssVariables.lookupFiles": [
+		".vscode/css-variables.css",
+		"src/components/tailwind/styles-variants.sass",
+		"dist/css/main.min.css",
+		"**/*.css",
+		"**/*.sass",
+		"**/*.scss"
+	],
+	// ====================================================
+	// 2. GỢI Ý MÃ VÀ SNIPPET
+	// ====================================================
+	"typescript.autoClosingTags": false,
+	"javascript.autoClosingTags": false,
+	"editor.snippetSuggestions": "top",
+	"editor.suggestSelection": "first",
+	"editor.quickSuggestions": {
+		"other": true,
+		"comments": false,
+		"strings": false
+	},
+	"editor.suggest.snippetsPreventQuickSuggestions": false,
+	"editor.wordBasedSuggestions": "currentDocument",
+	"editor.acceptSuggestionOnEnter": "smart",
+	"editor.tabCompletion": "on",
+	// ====================================================
+	// 3. TRẢI NGHIỆM ĐỌC & FONT
+	// ====================================================
+	"editor.fontFamily": "Consolas, 'Courier New', monospace",
+	"editor.fontSize": 13,
+	"editor.lineHeight": 20,
+	"editor.letterSpacing": 0,
+	"editor.fontLigatures": false,
+	"editor.fontWeight": "400",
+	"editor.stickyScroll.enabled": true,
+	"editor.stickyScroll.maxLineCount": 3,
+	"editor.cursorBlinking": "phase",
+	"editor.cursorSmoothCaretAnimation": "on",
+	"editor.cursorStyle": "line",
+	"editor.cursorWidth": 2,
+	"editor.smoothScrolling": true,
+	"editor.inlayHints.enabled": "on",
+	// ====================================================
+	// 4. TAB VÀ THỤT ĐẦU DÒNG (TAB / INDENT)
+	// ====================================================
+	"editor.insertSpaces": false,
+	"editor.tabSize": 4,
+	"editor.detectIndentation": true,
+	"editor.autoIndent": "full",
+	// ====================================================
+	// 5. GIAO DIỆN & TIỆN ÍCH (UI & GUIDES)
+	// ====================================================
+	"editor.renderWhitespace": "boundary",
+	"editor.bracketPairColorization.enabled": true,
+	"editor.guides.bracketPairs": "active",
+	"editor.guides.highlightActiveIndentation": true,
+	"editor.minimap.enabled": true,
+	"editor.minimap.renderCharacters": false,
+	// ====================================================
+	// 6. EMMET & PRETTIER
+	// ====================================================
+	"emmet.triggerExpansionOnTab": true,
+	"emmet.showExpandedAbbreviation": "always",
+	"emmet.includeLanguages": {
+		"javascript": "javascriptreact",
+		"php": "html",
+		"postcss": "css"
+	},
+	"prettier.useTabs": true,
+	"prettier.tabWidth": 4,
+	"prettier.semi": true,
+	"prettier.singleQuote": true,
+	"prettier.printWidth": 120,
+	"prettier.trailingComma": "es5",
+	"prettier.bracketSpacing": true,
+	"prettier.arrowParens": "always",
+	"prettier.endOfLine": "lf",
+	// ====================================================
+	// 7. FILE ASSOCIATIONS
+	// ====================================================
+	"files.associations": {
+		"*.css": "tailwindcss",
+		"*.html": "html",
+		"*.scss": "scss",
+		"*.js": "javascript",
+		"*.php": "php"
+	},
+	// ====================================================
+	// 8. FORMATTER & SỬA LỖI NHẢY TAB KHI SAVE
+	// ====================================================
+	"css.validate": false,
+	"scss.validate": false,
+	"less.validate": false,
+	"[postcss]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.formatOnSave": true,
+		"editor.autoIndent": "advanced",
+		"editor.suggest.insertMode": "replace",
+		"editor.tabSize": 4,
+		"editor.insertSpaces": true
+	},
+	"[css]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.formatOnSave": true,
+		"editor.autoIndent": "full",
+		"editor.tabSize": 4,
+		"editor.insertSpaces": false
+	},
+	"[scss]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.autoIndent": "full"
+	},
+	"[sass]": {
+		"editor.defaultFormatter": "syler.sass-indented",
+		"editor.formatOnSave": false,
+		"editor.autoIndent": "full"
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[javascriptreact]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[typescriptreact]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "vscode.typescript-language-features"
+	},
+	"[php]": {
+		"editor.defaultFormatter": "DEVSENSE.phptools-vscode",
+		"editor.formatOnSave": true
+	},
+	"php.format.rules.openBraceOnNextLine": false,
+	"intelephense.format.braces": "k&r",
+	"[jsonc]": {
+		"editor.defaultFormatter": "vscode.json-language-features"
+	},
+	"[markdown]": {
+		"editor.defaultFormatter": "davidanson.vscode-markdownlint",
+		"editor.formatOnSave": true,
+		"editor.wordWrap": "on"
+	},
+	// ====================================================
+	// 9. TÙY CHỈNH MÀU SẮC GIAO DIỆN
+	// ====================================================
+	"workbench.colorCustomizations": {
+		"editorIndentGuide.background1": "#44475a",
+		"editorIndentGuide.activeBackground1": "#ff79c6",
+		"editorBracketHighlight.foreground1": "#50fa7b",
+		"editorBracketHighlight.foreground2": "#ffb86c",
+		"editorBracketHighlight.foreground3": "#8be9fd",
+		"editorBracketHighlight.unexpectedBracket.foreground": "#ff5555",
+		"editorBracketPairGuide.activeBackground1": "#ff79c6",
+		"editorBracketPairGuide.background1": "#6272a4"
+	},
+	"editor.tokenColorCustomizations": {
+		"[Dracula Theme]": {
+			"keywords": "#8BE9FD",
+			"functions": "#FFB86C",
+			"comments": "#6272A4",
+			"variables": "#F8F8F2",
+			"numbers": "#BD93F9",
+			"types": "#8BE9FD",
+			"textMateRules": [
+				{
+					"scope": [
+						"entity.name.function",
+						"support.function",
+						"meta.function-call"
+					],
+					"settings": {
+						"foreground": "#FFB86C"
+					}
+				},
+				{
+					"scope": "entity.other.attribute-name",
+					"settings": {
+						"foreground": "#50FA7B"
+					}
+				}
+			]
+		}
+	},
+	// ====================================================
+	// 10. AI, GIT & KHÁC
+	// ====================================================
+	"geminicodeassist.project": "pacific-ripsaw-pq476",
+	"cSpell.language": "en,vi",
+	"cSpell.enabled": true,
+	"github.copilot.enable": {
+		"*": false
+	},
+	"github.copilot.nextEditSuggestions.enabled": false,
+	"editor.inlineSuggest.enabled": false,
+	"git.autofetch": true,
+	"json.schemaDownload.enable": false,
+	// ====================================================
+	// 11. LOẠI TRỪ FILE & TÌM KIẾM
+	// ====================================================
+	"search.exclude": {
+		"**/node_modules": true,
+		"**/dist": true,
+		"**/.vscode": true,
+		"**/.agent": true,
+		"**/package-lock.json": true,
+		"**/package.json": true,
+		"**/esbuild.js": true
+	},
+	"files.exclude": {
+		"**/.agent": false,
+		"**/.vscode": false,
+		"**/.cache": true,
+		"**/graphify-out": true,
+		"**/diff": true,
+		"**/dist": true,
+		"**/node_modules": true,
+		"**/repomix.config.json": true,
+		"**/.markdownlint.json": true
+	},
+	"[html]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
+	},
+	"liveServer.settings.donotShowInfoMsg": true
+}

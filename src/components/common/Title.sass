@@ -1,0 +1,46 @@
+// =========================================================================
+// Global Typography & Content Block Header (Single Source of Truth)
+// =========================================================================
+
+// Khối tiêu đề dùng chung cho toàn bộ các Section
+.block-header, .block-title
+	@apply flex-column gap-2 mb-base relative z-1
+	@screen md
+		@apply gap-3
+	&.text-center, &.is-center
+		@apply items-center
+	&.text-right, &.is-right
+		@apply items-end
+	&.is-light
+		.title-heading
+			@apply text-white
+		.subtitle
+			@apply text-white/90
+		.desc
+			@apply text-white/80
+
+// Tiêu đề chính (Section Title / Heading)
+.title-heading
+	@apply heading-2 text-primary-1 font-semibold
+	&.title-lg
+		@apply heading-1
+	&.title-sm
+		@apply heading-3
+	&.title-xs
+		@apply heading-4
+
+// Tiêu đề phụ (Subtitle / Tagline / Pre-title)
+.subtitle
+	@apply body-1 text-primary-2 font-medium uppercase tracking-wider block
+	&.subtitle-sm
+		@apply body-3
+	&.subtitle-normal
+		@apply normal-case tracking-normal
+
+// Đoạn văn mô tả (Description / Body Text)
+.desc
+	@apply body-2 text-utility-600 font-normal
+	&.desc-lg
+		@apply body-1
+	&.desc-sm
+		@apply body-3

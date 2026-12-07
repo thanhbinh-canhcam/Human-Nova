@@ -1,0 +1,16 @@
+section.page-banner-main.section-home-banner
+	.swiper
+		.swiper-wrapper
+			each slide in slides
+				.swiper-slide
+					div(class="img-banner img-ratio xl:ratio:pt-[960_1920] md:ratio:pt-[1_1] ratio:pt-[15_10]")
+						if slide.type === 'video'
+							video.page-banner-video(src=slide.path, muted, playsinline, preload="metadata")
+						else
+							+PugImg(slide.path)
+					.bg-page-banner
+						.body-4.font-bold
+							p Dự án
+						.heading-1
+							h1 Bệnh viện - BV Tâm Anh Phú Mỹ Hưng
+		.swiper-pagination

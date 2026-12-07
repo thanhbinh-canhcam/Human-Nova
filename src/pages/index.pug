@@ -1,0 +1,10 @@
+extends ./_layout/_default.pug
+
+block var
+	- var title = 'Home'
+	- var bodyClass = 'homepage'
+block main
+	include ../components/modules/Home/HomeBanner/HomeBanner
+	include ../components/modules/Home/HomeNetwork/HomeNetwork
+	include ../components/modules/Home/HomeClients/HomeClients
+	include ../components/modules/Home/HomeAbout/HomeAbout

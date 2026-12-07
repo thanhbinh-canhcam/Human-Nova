@@ -1,0 +1,625 @@
+{
+	"GSAP Options Short": {
+		"scope": "jade,pug",
+		"prefix": "gsap-opt",
+		"body": [
+			"data-gsap-options='{\"type\": \"${1|fade-up,fade-down,fade-left,fade-right,fade-up-left,fade-up-right,fade-down-left,fade-down-right,zoom-in,zoom-in-up,zoom-in-down,zoom-in-left,zoom-in-right,zoom-out,zoom-out-up,zoom-out-down,zoom-out-left,zoom-out-right,flip-up,flip-down,flip-left,flip-right,slide-up,slide-down,slide-left,slide-right,split-chars,split-chars-3d,text-reveal,text-ripple,blur-reveal,elastic-drop,skew-up,flip-chars,squeeze-in,img-parallax,img-parallax-deep,img-parallax-box,img-parallax-full|}\"}'$0"
+		],
+		"description": "Gõ nhanh và chọn loại hiệu ứng GSAP rút gọn"
+	},
+	"GSAP Img Parallax": {
+		"scope": "jade,pug",
+		"prefix": ["gsap-img-parallax", "gsap-parallax"],
+		"body": [
+			"data-gsap=\"${1|img-parallax,img-parallax-deep,img-parallax-box,img-parallax-full|}\""
+		],
+		"description": "Chọn preset Parallax ảnh: img-parallax (1.125), deep (1.25), box (giữ nguyên kích thước ảnh), full (Cinema)"
+	},
+	"GSAP Img Parallax Override": {
+		"scope": "jade,pug",
+		"prefix": "gsap-parallax-opt",
+		"body": [
+			"data-gsap=\"${1|img-parallax,img-parallax-deep,img-parallax-box,img-parallax-full|}\" data-gsap-options='{\"scale\": ${2:1.2}, \"move\": ${3:20}}'"
+		],
+		"description": "Preset Parallax kèm ghi đè scale/move khi cần tinh chỉnh"
+	},
+	"Lenis Prevent Scroll": {
+		"scope": "jade,pug",
+		"prefix": "lenis-prevent",
+		"body": [
+			"data-lenis-prevent"
+		],
+		"description": "Cô lập phần tử khỏi sự can thiệp của Lenis Smooth Scroll"
+	},
+	"Sticky": {
+		"scope": "jade,pug",
+		"prefix": "sticky-layout",
+		"body": [
+			"data-sticky-layout"
+		],
+		"description": "Hiệu ứng lệch cột"
+	},
+	"Gsap-layout": {
+		"scope": "jade,pug",
+		"prefix": "gsap-layout",
+		"body": [
+			"data-gsap-layout"
+		],
+		"description": "Hiệu ứng gsap"
+	},
+	"Btn Swiper Empty": {
+		"scope": "jade,pug",
+		"prefix": "btnSwiper",
+		"body": [
+			"+BtnSwiper({ direction: \"$1\", variant: \"$2\", idSwiper: \"$3\", iconClass: \"$4\" })"
+		],
+		"description": "Tạo nút Swiper với các trường nội dung trống (Cú pháp Object)"
+	},
+	"Btn Option Empty": {
+		"scope": "jade,pug",
+		"prefix": "btnOption",
+		"body": [
+			"+BtnOption({ text: \"$1\", option: \"${2:primary}\", tag: \"${3:a}\", typeBtn: \"${4:}\", icon: ${5:true}, iconColor: \"$6\", href: \"${7:javascript:void(0)}\" })"
+		],
+		"description": "Tạo nút Option với icon tùy chọn (Cú pháp Object)"
+	},
+	"Icon Empty": {
+		"scope": "jade,pug",
+		"prefix": "MaterialIcon",
+		"body": [
+			"+MaterialIcon({ name: \"$1\", type: \"outlined\" })"
+		],
+		"description": "Tạo Icon Material (Cú pháp Object)"
+	},
+	"Img Mixin": {
+		"scope": "jade,pug",
+		"prefix": "mixinImg",
+		"body": [
+			"+Img(\"https://picsum.photos/1920/1080?random=$1\")"
+		],
+		"description": "Tạo mixin Img với ảnh random Picsum"
+	},
+	"Mixin: Hover Line": {
+		"scope": "sass,scss",
+		"prefix": "+hover-line",
+		"body": [
+			"+hover-line(${1:white}, ${2:1px}, ${3:500ms})"
+		],
+		"description": "Tạo hiệu ứng gạch chân khi hover"
+	},
+	"Mixin: Menu Underline": {
+		"scope": "sass,scss",
+		"prefix": "+menuUnderLine",
+		"body": [
+			"+menuUnderLine(${1:white}, ${2:1px}, ${3:500ms})"
+		],
+		"description": "Tạo hiệu ứng gạch chân cho menu khi hover hoặc active"
+	},
+	"Mixin: Move Twice Icon (FontAwesome)": {
+		"scope": "sass,scss",
+		"prefix": "+move-twice-icon",
+		"body": [
+			"+move-twice-icon(\\$content: '${1:\\\\f061}', \\$dir: ${2:right}, \\$size: ${3:20}, \\$weight: ${4:400}, \\$color: ${5:currentColor}, \\$sq: ${6:null}, \\$hoverColor: ${7:null})"
+		],
+		"description": "Hiệu ứng chuyển động 2 lần cho FontAwesome icon"
+	},
+	"Mixin: Move Twice Icon (Google)": {
+		"scope": "sass,scss",
+		"prefix": "+move-twice-gg",
+		"body": [
+			"+move-twice-gg(\\$content: '${1:arrow_forward}', \\$dir: ${2:right}, \\$size: ${3:20}, \\$weight: ${4:400}, \\$color: ${5:currentColor}, \\$sq: ${6:null}, \\$hoverColor: ${7:null})"
+		],
+		"description": "Hiệu ứng chuyển động 2 lần cho Google icon"
+	},
+	"Mixin: Move Twice Icon (SVG)": {
+		"scope": "sass,scss",
+		"prefix": "+move-twice-svg",
+		"body": [
+			"+move-twice-svg(\\$url: '${1:url_toi_file.svg}', \\$size: ${2:20}, \\$dir: ${3:right})"
+		],
+		"description": "Hiệu ứng chuyển động 2 lần cho SVG icon"
+	},
+	"Mixin: Make Columns Responsive": {
+		"scope": "sass,scss",
+		"prefix": "+make-columns-res",
+		"body": [
+			"+make-columns-res(${1:\\$gap}, ${2:\\$cols-default}, ${3:null}, ${4:null}, ${5:null}, ${6:null}, ${7:null})"
+		],
+		"description": "Tạo cột responsive tuỳ chỉnh"
+	},
+	"PugImg Mixin": {
+		"scope": "jade,pug",
+		"prefix": "mixinPugImg",
+		"body": [
+			"+PugImg(\"https://picsum.photos/1920/1080?random=$1\")"
+		],
+		"description": "Tạo mixin PugImg với ảnh random Picsum"
+	},
+	"Image Parallax Full": {
+		"scope": "jade,pug",
+		"prefix": "parallaxfull",
+		"body": [
+			".sub-item-thumb.img-parallax(class=\"ratio:pt-[${1:1_1}]\" data-gsap=\"${2|img-parallax-full,img-parallax-deep,img-parallax-box,img-parallax|}\")",
+			"\t+PugImg($3)"
+		],
+		"description": "Ảnh Parallax có chọn preset (full, deep, box, mặc định) + PugImg"
+	},
+	"swiper-col-auto-for": {
+		"scope": "jade,pug",
+		"prefix": "swiper-col-auto-for",
+		"body": [
+			".swiper-column-auto.auto-1-column(data-id-swiper=\"$1\" data-swiper-options='{\"slidesPerView\": \"auto\", \"spaceBetween\": 0, \"loop\": false, \"effect\": \"fade\", \"fadeEffect\": { \"crossFade\": true }}')",
+			"\t.swiper",
+			"\t\t.swiper-wrapper",
+			"\t\t\t-for(let i = 0; i < ${2:4}; i++)",
+			"\t\t\t\t.swiper-slide"
+		],
+		"description": "Swiper column auto structure with for loop (Supported Data Options)"
+	},
+	"swiper-col-auto-each": {
+		"scope": "jade,pug",
+		"prefix": "swiper-col-auto-each",
+		"body": [
+			".swiper-column-auto.auto-1-column(data-id-swiper=\"$1\" data-swiper-options='{\"slidesPerView\": \"auto\", \"spaceBetween\": 0, \"loop\": false, \"effect\": \"fade\", \"fadeEffect\": { \"crossFade\": true }}')",
+			"\t.swiper",
+			"\t\t.swiper-wrapper",
+			"\t\t\t-const ${2} = []",
+			"\t\t\teach item in ${2}",
+			"\t\t\t\t.swiper-slide"
+		],
+		"description": "Swiper column auto structure with each loop (Supported Data Options)"
+	},
+	"Tabslet Optimized Click": {
+		"scope": "jade,pug",
+		"prefix": "tabslet",
+		"body": [
+			".tabslet-wrapper(data-toggle=\"tabslet\")",
+			"    ul.tabslet-tab",
+			"        li.active",
+			"            a(href=\"\" data-href=\"#tab-1\") ${1:Tab 1}",
+			"        li",
+			"            a(href=\"\" data-href=\"#tab-2\") ${2:Tab 2}",
+			"        li",
+			"            a(href=\"\" data-href=\"#tab-3\") ${3:Tab 3}",
+			"",
+			"    .tabslet-content.active#tab-1",
+			"        p ${4:Nội dung Tab 1}",
+			"    .tabslet-content#tab-2",
+			"        p ${5:Nội dung Tab 2}",
+			"    .tabslet-content#tab-3",
+			"        p ${6:Nội dung Tab 3}"
+		],
+		"description": "Cấu trúc Tabslet Click đã tối ưu"
+	},
+	"Tabslet Optimized Hover": {
+		"scope": "jade,pug",
+		"prefix": "tabslethover",
+		"body": [
+			".tabslet-wrapper(data-toggle=\"tabslet-hover\" data-resetonleave=\"true\")",
+			"    ul.tabslet-tab",
+			"        li.active",
+			"            a(href=\"\" data-href=\"#tab-1\") ${1:Tab 1}",
+			"        li",
+			"            a(href=\"\" data-href=\"#tab-2\") ${2:Tab 2}",
+			"        li",
+			"            a(href=\"\" data-href=\"#tab-3\") ${3:Tab 3}",
+			"",
+			"    .tabslet-content.active#tab-1",
+			"        p ${4:Nội dung Tab 1}",
+			"    .tabslet-content#tab-2",
+			"        p ${5:Nội dung Tab 2}",
+			"    .tabslet-content#tab-3",
+			"        p ${6:Nội dung Tab 3}"
+		],
+		"description": "Cấu trúc Tabslet Hover - Tự động quay về Tab 1"
+	},
+	"Tabslet Filter Mixin": {
+		"scope": "jade,pug",
+		"prefix": "tabsletfilter",
+		"body": [
+			".tabslet-wrapper(data-toggle=\"tabslet\")",
+			"    +TabsletFilter([",
+			"        { text: \"${1:Tab 1}\", href: \"#tab-1\" },",
+			"        { text: \"${2:Tab 2}\", href: \"#tab-2\" },",
+			"        { text: \"${3:Tab 3}\", href: \"#tab-3\" }",
+			"    ], \"${1:Tab 1}\")",
+			"",
+			"    .tabslet-content.active#tab-1",
+			"        p ${4:Nội dung Tab 1}",
+			"    .tabslet-content#tab-2",
+			"        p ${5:Nội dung Tab 2}",
+			"    .tabslet-content#tab-3",
+			"        p ${6:Nội dung Tab 3}"
+		],
+		"description": "Cấu trúc Tabslet sử dụng Mixin - Tự động đổi Dropdown trên Mobile"
+	},
+	"Tabslet Filter Raw": {
+		"scope": "jade,pug",
+		"prefix": "tabsletfilter-raw",
+		"body": [
+			".tabslet-wrapper(data-toggle=\"tabslet\")",
+			"    .filter-dropdown",
+			"        .filter-toggle",
+			"            span.selected-text ${1:Tab 1}",
+			"            i.fa-regular.fa-chevron-down",
+			"        ul.tabslet-tab.filter-menu",
+			"            li.active",
+			"                a(href=\"\" data-href=\"#tab-1\")",
+			"                    span ${1:Tab 1}",
+			"            li",
+			"                a(href=\"\" data-href=\"#tab-2\")",
+			"                    span ${2:Tab 2}",
+			"            li",
+			"                a(href=\"\" data-href=\"#tab-3\")",
+			"                    span ${3:Tab 3}",
+			"",
+			"    .tabslet-content.active#tab-1",
+			"        p ${4:Nội dung Tab 1}",
+			"    .tabslet-content#tab-2",
+			"        p ${5:Nội dung Tab 2}",
+			"    .tabslet-content#tab-3",
+			"        p ${6:Nội dung Tab 3}"
+		],
+		"description": "Cấu trúc Tabslet (Raw Pug) - Có đầy đủ Filter Dropdown cho Mobile"
+	},
+	"Item Toggle Block": {
+		"scope": "jade,pug",
+		"prefix": "toggle-item",
+		"body": [
+			".wrap-item-toggle(class=\"${1:auto-active-first}\")",
+			"\t.item-toggle",
+			"\t\t.title",
+			"\t\t\t${2:Tiêu đề Toggle}",
+			"\t\t.content",
+			"\t\t\t${3:Nội dung Toggle}"
+		],
+		"description": "Tạo cấu trúc Item Toggle (FAQ/Accordion) nhanh chóng"
+	},
+	"Embla Carousel Structure": {
+		"scope": "jade,pug",
+		"prefix": "embla",
+		"body": [
+			".embla(data-id-embla=\"$1\" data-embla-items=\"${2:1}\" data-embla-max-items=\"${3:4}\" data-speed=\"${4:1}\" data-embla-options='{\"align\": \"start\", \"loop\": ${5:true}, \"speed\": ${4:1}, \"autoplay\": false, \"autoScroll\": false, \"enableFastClick\": true, \"clickTimeout\": 1000}')",
+			"\t.embla__viewport",
+			"\t\t.embla__container",
+			"\t\t\t-for(let i = 0 ; i < ${6:6} ; i++)",
+			"\t\t\t\t.embla__slide"
+		],
+		"description": "Embla structure chuẩn (hỗ trợ data-speed, loop, items/maxItems)"
+	},
+	"Embla AutoScroll Speed (Marquee / Infinite)": {
+		"scope": "jade,pug",
+		"prefix": ["embla-speed", "embla-autoscroll", "embla-marquee"],
+		"body": [
+			".embla.autoScroll(data-id-embla=\"$1\" data-embla-items=\"${2:1}\" data-embla-max-items=\"${3:5}\" data-speed=\"${4:1}\" data-embla-options='{\"autoScroll\": true, \"speed\": ${4:1}, \"loop\": true, \"stopOnHover\": true, \"direction\": \"${5|forward,backward|}\"}')",
+			"\t.embla__viewport",
+			"\t\t.embla__container",
+			"\t\t\t-for(let i = 0 ; i < ${6:8} ; i++)",
+			"\t\t\t\t.embla__slide"
+		],
+		"description": "Embla AutoScroll chạy vô cực theo tốc độ speed (mượt mà, không khựng)"
+	},
+	"Embla Each Loop (Speed)": {
+		"scope": "jade,pug",
+		"prefix": "embla-each",
+		"body": [
+			".embla(data-id-embla=\"$1\" data-embla-items=\"${2:1}\" data-embla-max-items=\"${3:4}\" data-speed=\"${4:1}\" data-embla-options='{\"align\": \"start\", \"loop\": ${5:true}, \"speed\": ${4:1}}')",
+			"\t.embla__viewport",
+			"\t\t.embla__container",
+			"\t\t\t-const ${6:items} = []",
+			"\t\t\teach item in ${6:items}",
+			"\t\t\t\t.embla__slide"
+		],
+		"description": "Embla structure duyệt mảng each có cấu hình speed"
+	},
+	"GSAP Tabs Is Scroll": {
+		"scope": "jade,pug",
+		"prefix": [
+			"gsap-tabs-scroll",
+			"gsap-tabs"
+		],
+		"body": [
+			".gsap-tabs-wrapper(data-gsap-tabs-options=\"{'effect': 'fade-up', 'event': 'hover', 'mobileEvent': 'click', 'triggerScale': 1}\")",
+			"\tul.tab-triggers",
+			"\t\tli(data-tab-trigger=\"0\").active",
+			"\t\t\ta.nav-link(href=\"javascript:void(0)\") ${1:Tab 1}",
+			"\t\tli(data-tab-trigger=\"1\")",
+			"\t\t\ta.nav-link(href=\"javascript:void(0)\") ${2:Tab 2}",
+			"\t.tab-contents.relative",
+			"\t\t.tab-pane(data-tab-content=\"0\").w-full",
+			"\t\t\tp ${3:Nội dung Tab 1}",
+			"\t\t.tab-pane(data-tab-content=\"1\").w-full",
+			"\t\t\tp ${4:Nội dung Tab 2}"
+		],
+		"description": "Cấu trúc GSAP Tabs Is Scroll (Header.pug:L7-L18) - Cuộn ngang trên Mobile, không dùng Dropdown"
+	},
+	"GSAP Tabs Dropdown Filter": {
+		"scope": "jade,pug",
+		"prefix": "gsap-tabs-filter",
+		"body": [
+			".gsap-tabs-wrapper(data-gsap-tabs-options=\"{'effect': 'fade-up', 'event': 'hover', 'mobileEvent': 'click', 'triggerScale': 1}\")",
+			"\t.filter-dropdown",
+			"\t\t.filter-toggle",
+			"\t\t\tspan.selected-text ${1:Tab 1}",
+			"\t\t\ti.fa-regular.fa-chevron-down",
+			"\t\tul.tab-triggers.filter-menu",
+			"\t\t\tli(data-tab-trigger=\"0\").active",
+			"\t\t\t\ta.nav-link(href=\"javascript:void(0)\")",
+			"\t\t\t\t\tspan ${1:Tab 1}",
+			"\t\t\tli(data-tab-trigger=\"1\")",
+			"\t\t\t\ta.nav-link(href=\"javascript:void(0)\")",
+			"\t\t\t\t\tspan ${2:Tab 2}",
+			"\t.tab-contents.relative",
+			"\t\t.tab-pane(data-tab-content=\"0\").w-full",
+			"\t\t\tp ${3:Nội dung Tab 1}",
+			"\t\t.tab-pane(data-tab-content=\"1\").w-full",
+			"\t\t\tp ${4:Nội dung Tab 2}"
+		],
+		"description": "Cấu trúc GSAP Tabs Dropdown Filter (Header.pug:L18-L34) - Tự chuyển đổi thành Dropdown menu trên Mobile"
+	},
+	"Image Ratio Structure": {
+		"scope": "jade,pug",
+		"prefix": "ratioimg",
+		"body": [
+			".img(class=\"img-ratio ratio:pt-[${1:1_1}] zoom-img\")",
+			"\t+PugImg()"
+		],
+		"description": "Tạo nhanh cấu trúc ảnh tĩnh có tỉ lệ khung hình (Sử dụng PugImg để Lazy load)"
+	},
+	"Image Parallax Percent Structure": {
+		"scope": "jade,pug",
+		"prefix": "parallaximg",
+		"body": [
+			".sub-item-thumb.img-parallax(class=\"ratio:pt-[${1:1_1}]\")",
+			"\t+PugImg($2)"
+		],
+		"description": "Ảnh Parallax mặc định: chỉ cần class img-parallax, tự chạy translate3d + scale 1.125"
+	},
+	"Helper Stick Options": {
+		"scope": "jade,pug",
+		"prefix": "data-stick",
+		"body": [
+			"data-stick-options='{\"position\": \"${1:left}\", \"placement\": \"${2:outer}\", \"unstick\": ${3:1199}, \"gutter\": ${4:0}, \"container\": \"${5:.default-container-js}\"}'"
+		],
+		"description": "Stick to edge theo cấu hình mới (placement/unstick)"
+	},
+	"Helper CountUp Options": {
+		"scope": "jade,pug",
+		"prefix": "data-countup",
+		"body": [
+			"data-countup-options='{\"number\": ${1:100}, \"duration\": ${2:3}, \"padZero\": ${3:false}}'"
+		],
+		"description": "Cấu hình hiệu ứng số chạy (CountUp)"
+	},
+	"AOS Options (String)": {
+		"scope": "jade,pug",
+		"prefix": "aos",
+		"body": [
+			"data-aos-options=\"${1|fade-up,fade-down,zoom-in,slide-up|}\""
+		],
+		"description": "AOS cấu hình nhanh (String / Preset)"
+	},
+	"AOS Options (JSON)": {
+		"scope": "jade,pug",
+		"prefix": "aosj",
+		"body": [
+			"data-aos-options='{\"name\": \"${1:fade-up}\", \"delay\": ${2:200}}'"
+		],
+		"description": "AOS cấu hình chi tiết (JSON)"
+	},
+	"AOS Options (Stagger)": {
+		"scope": "jade,pug",
+		"prefix": "aoss",
+		"body": [
+			"data-aos-options='{\"stagger\": ${1:150}}'"
+		],
+		"description": "AOS tự động chạy lần lượt các thẻ con"
+	},
+	"Fancybox Options": {
+		"scope": "jade,pug",
+		"prefix": "fancybox",
+		"body": [
+			"data-fancybox=\"${1:gallery}\"${2: data-fancybox-options='{\"infinite\":true}}'"
+		],
+		"description": "Fancybox (Gọi ra là dùng, có option khi cần)"
+	},
+	"SASS Group and Self Hover": {
+		"scope": "sass",
+		"prefix": "ghv",
+		"body": [
+			".group:hover &, &:hover",
+			"\t${0}"
+		],
+		"description": "Selector cho hover vào group cha hoặc chính nó (SASS)"
+	},
+	"Grid Responsive (SASS)": {
+		"scope": "sass",
+		"prefix": "gridres",
+		"body": [
+			"+grid-res(${1:1}, ${2:2}, ${3:3}, ${4:null})$0"
+		],
+		"description": "Chèn nhanh Mixin Grid Responsive (Mobile, Tablet, Desktop, Wide)"
+	},
+	"current(SASS)": {
+		"scope": "sass",
+		"prefix": "activeCurrent",
+		"body": [
+			"&[class*='current']"
+		],
+		"description": "Active current"
+	},
+	"Pseudo Before (SASS)": {
+		"scope": "sass",
+		"prefix": "before",
+		"body": [
+			"&::before",
+			"\t@apply content-['']"
+		],
+		"description": "Pseudo element before with content empty"
+	},
+	"Pseudo After (SASS)": {
+		"scope": "sass",
+		"prefix": "after",
+		"body": [
+			"&::after",
+			"\t@apply content-['']"
+		],
+		"description": "Pseudo element after with content empty"
+	},
+	"Apply (SASS)": {
+		"scope": "sass",
+		"prefix": "apply",
+		"body": [
+			"@apply "
+		],
+		"description": "Apply sass"
+	},
+	"Screen (SASS)": {
+		"scope": "sass",
+		"prefix": "screen",
+		"body": [
+			"@screen",
+			"\t@apply "
+		],
+		"description": "Screen sass"
+	},
+	"For Loop (Pug)": {
+		"scope": "jade,pug",
+		"prefix": "for",
+		"body": [
+			"-for(let i = 0; i < ${1:4}; i++)"
+		],
+		"description": "Vòng lặp for số trong Pug"
+	},
+	"Each Loop (Pug)": {
+		"scope": "jade,pug",
+		"prefix": "each",
+		"body": [
+			"each ${1:item}, ${2:index} in ${3:items}",
+			"\t$0"
+		],
+		"description": "Vòng lặp each duyệt mảng trong Pug"
+	},
+	"Each List (Pug)": {
+		"scope": "jade,pug",
+		"prefix": "each-list",
+		"body": [
+			"each ${1:item} in [",
+			"\t{",
+			"\t\t${2:img}: '${3}',",
+			"\t\t${4:title}: '${5}',",
+			"\t},",
+			"\t{",
+			"\t\t${2:img}: '${3}',",
+			"\t\t${4:title}: '${5}',",
+			"\t}",
+			"]",
+			"\t$0"
+		],
+		"description": "Vòng lặp each với mảng đối tượng viết xuống dòng"
+	},
+	"AOS Mixin Shorthand": {
+		"scope": "jade,pug",
+		"prefix": "aos-mix",
+		"body": [
+			"&attributes(aos('${1:fade-up}', ${2:0}))"
+		],
+		"description": "Gõ nhanh AOS qua hàm aos() (Yêu cầu mixin.pug)"
+	},
+	"AOS List Item Stagger": {
+		"scope": "jade,pug",
+		"prefix": "aos-li",
+		"body": [
+			"li&attributes(aos('${1:fade-left}', i * ${2:200}))"
+		],
+		"description": "Tạo thẻ li có AOS stagger trong vòng lặp"
+	},
+	"Sticky Desktop Only": {
+		"scope": "jade,pug",
+		"prefix": "stick-desktop-only",
+		"body": [
+			"data-stick-options='{\"position\": \"${1:left}\", \"stickAbove\": ${2:1200}}'"
+		],
+		"description": "Trường hợp 1: Desktop dính, Mobile bình thường"
+	},
+	"Sticky Mobile Only": {
+		"scope": "jade,pug",
+		"prefix": "stick-mobile-only",
+		"body": [
+			"data-stick-options='{\"position\": \"${1:both}\", \"stickBelow\": ${2:1200}}'"
+		],
+		"description": "Trường hợp 2: Mobile dính (Full Screen), Desktop bình thường"
+	},
+	"Sticky Change Direction": {
+		"scope": "jade,pug",
+		"prefix": "stick-change-direction",
+		"body": [
+			"data-stick-options='{\"position\": \"${1:left}\", \"positionBelow\": \"${2:right}\", \"breakpoint\": ${3:1024}}'"
+		],
+		"description": "Trường hợp 3: Luôn dính nhưng đổi hướng trên Tablet/Mobile"
+	},
+	"Sticky Bottom Bar": {
+		"scope": "jade,pug",
+		"prefix": "stick-bottom-bar",
+		"body": [
+			"data-stick-options='{\"position\": \"bottom\", \"useInnerWidth\": true, \"gutter\": ${1:10}}'"
+		],
+		"description": "Trường hợp 4: Dính sát đáy màn hình (Sticky Bottom Bar)"
+	},
+	"Input Placeholder": {
+		"scope": "jade,pug",
+		"prefix": ["input-ph", "inp-ph", "input-placeholder"],
+		"body": [
+			"input(type=\"${1|text,email,tel,password,number|}\" placeholder=\"${2:Nhập...}\")"
+		],
+		"description": "Tạo thẻ input có placeholder trong Pug"
+	},
+	"Input Full Placeholder": {
+		"scope": "jade,pug",
+		"prefix": ["input-full", "inp-full"],
+		"body": [
+			"input.${1:form-control}(type=\"${2|text,email,tel,password,number|}\" name=\"${3:name}\" placeholder=\"${4:Nhập...}\")"
+		],
+		"description": "Tạo thẻ input đầy đủ class, type, name, placeholder trong Pug"
+	},
+	"Textarea Placeholder": {
+		"scope": "jade,pug",
+		"prefix": ["textarea-ph", "tarea-ph", "terabox-ph", "textarea-placeholder"],
+		"body": [
+			"textarea(rows=\"${1:4}\" placeholder=\"${2:Nhập nội dung...}\")"
+		],
+		"description": "Tạo thẻ textarea có placeholder trong Pug"
+	},
+	"Textarea Full Placeholder": {
+		"scope": "jade,pug",
+		"prefix": ["textarea-full", "tarea-full", "terabox-full"],
+		"body": [
+			"textarea.${1:form-control}(name=\"${2:message}\" rows=\"${3:4}\" placeholder=\"${4:Nhập nội dung...}\")"
+		],
+		"description": "Tạo thẻ textarea đầy đủ class, name, rows, placeholder trong Pug"
+	},
+	"FormGroup Mixin": {
+		"scope": "jade,pug",
+		"prefix": ["form-group", "fg-input", "fg-textarea"],
+		"body": [
+			"+FormGroup(\"${1:Họ và tên}\", \"${2|text,email,tel,password,number,textarea|}\", \"${3: }\")"
+		],
+		"description": "Gọi mixin FormGroup có sẵn trong mixin.pug"
+	},
+	"SASS Scrollbar Mixin Full": {
+		"scope": "sass,scss",
+		"prefix": ["+scroll", "scroll-custom", "scrollbar"],
+		"body": [
+			"+scroll(\\$width: ${1:6px}, \\$height: ${2:6px}, \\$thumb: ${3:var(--primary-1)}, \\$hover: ${4:var(--primary-2)}, \\$track: ${5:theme('colors.utility.100')})$0"
+		],
+		"description": "Chèn mixin +scroll tùy chỉnh thanh cuộn giữ nguyên các biến mặc định (Tab để sửa nhanh từng giá trị)"
+	},
+	"SASS Scrollbar Mixin Default": {
+		"scope": "sass,scss",
+		"prefix": ["+scroll-def", "scroll-default"],
+		"body": [
+			"+scroll"
+		],
+		"description": "Gọi nhanh mixin +scroll mặc định không tham số"
+	}
+}

@@ -1,0 +1,92 @@
+@layer components
+	// File này dùng để style cho các khối (blocks) nằm trong mixins
+	// Bạn có thể sử dụng @apply để áp dụng tailwind classes
+	.subscribe
+		@apply bg-gray-100 p-8 rounded-lg
+		.subscribefrm
+			@apply flex gap-4
+			input
+				@apply flex-1 p-3 border border-gray-300 rounded-lg outline-none focus:border-primary-1
+			button
+				@apply px-6 py-3 bg-primary-1 text-white font-bold rounded-lg transition-colors hover:bg-primary-1/90
+	.table-component
+		@apply w-full border-collapse
+		thead
+			@apply -lg:hidden
+			tr
+				@apply uppercase body-1 text-white bg-primary-1
+				th
+					@apply font-bold border border-utility-200 py-4 px-4
+					&:nth-of-type(1)
+						@apply w-[calc(70/1600*100%)]
+					&:nth-of-type(2)
+						@apply w-[calc(676/1600*100%)] text-left
+					&:nth-of-type(3)
+						@apply w-[calc(285/1600*100%)] text-center
+					&:nth-of-type(4)
+						@apply w-[calc(300/1600*100%)] text-center
+					&:nth-of-type(5)
+						@apply w-[calc(269/1600*100%)] text-center
+		tbody
+			@apply -lg:flex -lg:flex-col -lg:gap-y-3
+			tr
+				@apply ease-in-out-300
+				@apply -lg:grid -lg:grid-cols-1 -lg:p-4 body-1 -lg:rounded-1 border border-utility-200 bg-white
+				// Hiệu ứng Hover cho cả hàng
+				&:hover
+					@apply bg-primary-1 bg-opacity-[0.05] border-primary-1
+					td
+						@apply border-primary-1 border-opacity-20
+						&:nth-of-type(2)
+							@apply text-primary-1
+				td
+					@apply border border-utility-200 py-4 px-4 transition-300
+					&:nth-of-type(1)
+						@apply text-center -lg:hidden font-bold
+					&:nth-of-type(2)
+						@apply -lg:font-semibold -lg:text-center
+					&:nth-of-type(3)
+						@apply text-center
+					&:nth-of-type(4)
+						@apply -lg:order-3 text-center
+					&:nth-of-type(5)
+						@apply -lg:order-4
+						.btn-table
+							@apply flex-center
+	.indicator-swipe
+		@apply z-30 px-3 bg-utility-50
+		@apply w-[calc(144/19.2*1rem)] h-14 rounded-full
+		@apply flex justify-between items-center
+		@apply transition-all pointer-events-none
+		&:not(.active)
+			@apply opacity-0
+		svg, .img-svg
+			@apply stroke-gray-300 w-6 h-6
+		.hand
+			@apply md:w-16 md:h-12 w-10 h-10 animate-moveSwipeGesture
+		.arrow
+			i
+				@apply text-primary-1 title-32
+	.block-input
+		@apply relative py-3 px-5 bg-white border border-utility-200 transition-300 rounded-lg
+		.wpcf7-form-control-wrap
+			@apply w-full block
+			input, textarea
+				@apply focus:outline-none w-full bg-transparent resize-none
+		.custom-label
+			@apply absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-400
+			transition: opacity 0.3s cubic-bezier(0.25, 1, 0.2, 1), left 0.3s cubic-bezier(0.25, 1, 0.2, 1)
+			span
+				@apply text-red-500 ml-1
+		&:has(input:focus), &:has(textarea:focus)
+			@apply border-primary-1
+			.custom-label
+				left: 1.75rem
+				@apply opacity-0
+		&:has(input:not(:placeholder-shown)), &:has(textarea:not(:placeholder-shown))
+			.custom-label
+				left: 1.75rem
+				@apply opacity-0
+	.block-textarea
+		.custom-label
+			@apply top-4 translate-y-0

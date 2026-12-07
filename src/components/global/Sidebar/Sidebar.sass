@@ -1,0 +1,52 @@
+// Sidebar Styles
+.sidebar-wrapper
+	@apply md:col-span-4 lg:col-span-3 ease-in-out-500 z-40
+
+	&.active
+		//- Active state for Mobile
+		.sidebar-inner
+			@apply translate-x-0
+		.sidebar-overlay
+			@apply opacity-100 visible
+		.sidebar-toggle
+			@apply -translate-x-full
+
+	//- Desktop Sticky behavior
+	@screen md
+		@apply sticky top-25 self-start
+
+	.sidebar-toggle
+		@apply md:hidden fixed top-[30%] left-0 w-10 h-10 bg-white shadow-md flex items-center justify-center rounded-r-lg text-primary-1 z-50 transition-300
+
+	.sidebar-inner
+		@apply fixed top-0 left-0 h-full w-[280px] bg-white shadow-2xl z-50 transform -translate-x-full transition-500
+		@apply flex flex-col
+		@apply md:translate-x-0 md:static md:w-full md:shadow-none md:bg-transparent md:h-auto md:z-auto
+
+	.sidebar-header
+		@apply flex items-center justify-between p-4 border-b md:hidden
+		h3
+			@apply font-bold text-lg
+	.close-sidebar
+		@apply text-gray-500 hover:text-primary-1 transition-300
+
+	.sidebar-body
+		@apply p-4 md:p-0
+
+	.title-side-bar
+		@apply hidden md:block mb-8 pb-4 border-b border-gray-200
+		h3
+			@apply text-xl font-bold text-primary-2 uppercase
+
+	.sidebar-menu
+		@apply overflow-y-auto flex-1 md:overflow-visible
+		ul
+			@apply flex flex-col gap-2
+
+		.nav-link
+			@apply block px-4 py-3 rounded-lg transition-300 hover:bg-primary-1/10 hover:text-primary-1 text-gray-600 border-l-4 border-transparent
+			&.active
+				@apply bg-primary-1/10 text-primary-1 font-semibold pl-6 border-primary-1
+
+	.sidebar-overlay
+		@apply fixed inset-0 bg-black/50 z-40 opacity-0 invisible transition-300 md:hidden

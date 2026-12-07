@@ -1,0 +1,38 @@
+{
+	"suocer-pug-guard": {
+		"enabled": true,
+		"SessionStart": [
+			{
+				"type": "command",
+				"command": "python .agent/scripts/hook_lint_runner.py",
+				"timeout": 15
+			}
+		],
+		"PreInvocation": [
+			{
+				"type": "command",
+				"command": "python .agent/scripts/hook_lint_runner.py",
+				"timeout": 15
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "edit_file|write_file",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "python .agent/scripts/hook_lint_runner.py",
+						"timeout": 15
+					}
+				]
+			}
+		],
+		"Stop": [
+			{
+				"type": "command",
+				"command": "python .agent/scripts/hook_lint_runner.py",
+				"timeout": 15
+			}
+		]
+	}
+}

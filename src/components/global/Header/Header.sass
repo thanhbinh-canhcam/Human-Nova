@@ -1,0 +1,97 @@
+header
+	@apply fixed top-0 left-0 w-full z-50
+	@apply flex-center px-4 transition-smooth
+	@apply h-20 bg-transparent
+	&.active
+		@apply bg-utility-text/95 backdrop-blur-md shadow-md
+	.header-container
+		@apply flex-between-center-row w-full mx-auto
+	.header-left
+		@apply flex items-center
+	.header-logo
+		@apply block shrink-0
+		img
+			@apply w-auto h-14 object-contain
+	.header-menu
+		@apply hidden
+	.header-right
+		@apply flex items-center gap-3
+	.header-lang
+		@apply hidden items-center
+		.material-symbols-outlined
+			@apply title-20 leading-none
+			background: linear-gradient(90deg, #80e356 0%, #c6fd9c 51%, #80e356 100%)
+			-webkit-background-clip: text
+			background-clip: text
+			color: transparent
+	.header-lang-links
+		@apply flex items-center gap-1.5
+	.lang-item
+		@apply heading-6 font-normal text-white/40 transition-snappy
+		&.active, &:hover
+			@apply text-white font-bold
+	.lang-sep
+		@apply heading-6 font-normal text-white/40
+	.header-search
+		@apply flex-center rounded-full sq-10 text-white
+		@apply transition-snappy cursor-pointer
+		background-color: rgba(255, 255, 255, 0.11)
+		.material-symbols-outlined
+			@apply title-20 leading-none
+		&:hover
+			@apply bg-primary-1
+	.header-hotline
+		@apply hidden items-center justify-center gap-2
+		@apply rounded-full px-6 text-white heading-7
+		@apply transition-snappy whitespace-nowrap
+		height: rr(48px)
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		.material-symbols-outlined
+			@apply title-20 leading-none
+		&:hover
+			filter: brightness(1.08)
+body:not(.homepage)
+	header
+		@apply bg-utility-text
+@screen sm
+	header
+		.header-lang
+			@apply flex gap-3.5
+@screen md
+	header
+		.header-hotline
+			@apply inline-flex
+@screen xl
+	header
+		@apply rem:h-[120px] rem:px-[30px]
+		&.active
+			@apply rem:h-[90px]
+		.header-container
+			@apply rem:max-w-[1828px]
+		.header-logo
+			@apply rem:w-[228px] rem:pr-[60px]
+			img
+				@apply rem:w-[127px] rem:h-[89px]
+		.header-menu
+			@apply block
+			ul
+				@apply flex items-center
+			li
+				a
+					@apply block relative rem:px-[16px] rem:py-[34px]
+					@apply heading-7 text-white whitespace-nowrap transition-snappy
+					&::after
+						content: ""
+						@apply absolute rem:left-[16px] rem:right-[16px] rem:bottom-[33px]
+						@apply h-[1px] bg-white scale-x-0 transition-snappy
+				&.active > a, &:hover > a
+					&::after
+						@apply scale-x-100
+		.header-right
+			@apply gap-0
+		.header-lang
+			@apply rem:pr-[20px] rem:gap-[15px]
+		.header-search
+			@apply sq-12 rem:mr-[20px]
+		.header-hamburger
+			@apply hidden

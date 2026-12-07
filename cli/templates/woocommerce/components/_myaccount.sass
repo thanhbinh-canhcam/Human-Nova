@@ -1,0 +1,88 @@
+/* ==========================================================================
+	WOOCOMMERCE MY ACCOUNT PAGE
+	Quản lý tài khoản, lịch sử đơn hàng, Đăng nhập / Đăng ký.
+	Chỉ được biên dịch khi config.woocommerce = true
+	========================================================================== */
+
+body.woocommerce-account
+	// Form Đăng nhập / Đăng ký
+	.u-columns.col2-set
+		@apply grid grid-cols-1 md:grid-cols-2 gap-8 my-8
+
+	.woocommerce-form-login, .woocommerce-form-register
+		@apply bg-white p-6 rounded-lg border flex flex-col gap-4
+		border-color: var(--woo-border)
+
+		h2
+			@apply text-lg font-bold pb-3 mb-4 border-b
+			color: var(--woo-text)
+			border-color: var(--woo-border)
+
+		.form-row
+			@apply flex flex-col mb-3
+			label
+				@apply text-xs font-semibold mb-1.5
+				color: var(--woo-text)
+				.required
+					@apply ml-0.5 no-underline font-bold
+					color: var(--woo-accent)
+			input.input-text
+				@apply w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 bg-white
+				border-color: var(--woo-border)
+				&:focus
+					--tw-ring-color: var(--woo-primary)
+
+		.woocommerce-form-login__rememberme
+			@apply flex items-center gap-2 text-sm cursor-pointer
+			color: var(--woo-text-muted)
+			input[type="checkbox"]
+				@apply w-4 h-4 rounded cursor-pointer
+				border-color: var(--woo-border)
+				color: var(--woo-primary)
+				&:focus
+					--tw-ring-color: var(--woo-primary)
+
+		.woocommerce-LostPassword
+			@apply text-xs hover:underline mt-2
+			color: var(--woo-primary)
+
+		.button[name="login"], .button[name="register"]
+			@apply mt-2 w-full justify-center py-2.5 text-sm font-semibold text-white rounded-md
+			background-color: var(--woo-primary)
+			&:hover
+				background-color: var(--woo-primary-hover)
+
+	// Dashboard Tài khoản
+	.woocommerce-MyAccount-navigation
+		@apply md:float-left md:w-1/4 mb-8 md:mb-0 p-0
+		ul
+			@apply list-none p-0 border rounded-lg overflow-hidden bg-white
+			border-color: var(--woo-border)
+			li
+				border-bottom: 1px solid var(--woo-border)
+				&:last-child
+					border-bottom: 0
+				a
+					@apply block px-4 py-3 text-sm font-semibold transition-colors
+					color: var(--woo-text)
+					&:hover
+						background-color: var(--woo-bg)
+						color: var(--woo-primary)
+				&.is-active
+					a
+						background-color: var(--woo-bg)
+						color: var(--woo-primary)
+
+	.woocommerce-MyAccount-content
+		@apply md:float-right md:w-[70%] bg-white p-6 rounded-lg border
+		border-color: var(--woo-border)
+		h2, h3
+			@apply text-lg font-bold mb-4 pb-2 border-b
+			color: var(--woo-text)
+			border-color: var(--woo-border)
+		p
+			@apply text-sm leading-relaxed mb-4
+			color: var(--woo-text)
+			a
+				@apply font-semibold hover:underline
+				color: var(--woo-primary)

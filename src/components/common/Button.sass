@@ -1,0 +1,246 @@
+// ======================================================
+// 1. MIXINS: CORE BUTTON BASE
+// ======================================================
+@keyframes btnSpin
+	0%
+		transform: rotate(0deg)
+	100%
+		transform: rotate(360deg)
+=btn-base
+	@apply cursor-pointer select-none flex-center gap-1 relative
+	transition: width 0.3s ease, padding 0.3s ease, background-color 0.3s ease
+	&.loading
+		@apply pointer-events-none cursor-wait
+		&::before
+			@apply content-[''] hidden
+		// Trường hợp 1: Nút KHÔNG có icon (ẩn chữ, căn spinner chính giữa nút)
+		color: transparent !important
+		span, i, .icon, .content-btn, .wrap-text, .wrap-icon
+			@apply opacity-0 transition-200
+		> .btn-spinner
+			@apply content-[''] absolute block inset-0 m-auto w-5 h-5 border-2 border-white/30 border-r-white rounded-full z-10 #{!important}
+			animation: btnSpin 0.6s linear infinite #{!important}
+		// Trường hợp 2: Nút CÓ icon (.icon, .wrap-icon, thẻ i) -> Giữ chữ, thay spinner vào ô icon
+		&:has(.icon, .wrap-icon, i)
+			color: inherit !important
+			// Ẩn spinner giữa nút của Trường hợp 1 nếu nút có icon
+			&::before
+				@apply opacity-0 inline-block #{!important}
+			> .btn-spinner
+				display: none !important
+			span:not(.icon):not(.wrap-icon), .content-btn, .wrap-text
+				@apply opacity-100 #{!important}
+			.icon, i
+				@apply opacity-100 relative inline-flex flex-center #{!important}
+				> i, > svg, &::before
+					@apply opacity-0 #{!important}
+				&::after, .btn-spinner
+					@apply content-[''] absolute block inset-0 m-auto w-4 h-4 border-2 border-current border-r-transparent rounded-full z-10 #{!important}
+					animation: btnSpin 0.6s linear infinite #{!important}
+				&:has(.btn-spinner)::after
+					display: none !important
+			.wrap-icon
+				@apply opacity-100 #{!important}
+	span,i,.icon
+		@apply ease-in-out-300
+// ======================================================
+// 2. MIXINS: BUTTON VARIANTS
+// ======================================================
+=btn-slide-style($bgColor: var(--linear-1), $textColor: var(--white), $iconBgColor: var(--linear-1) , $iconColor: var(--white), $hoverBgColor: var(--primary-1), $hoverTextColor: var(--white), $hoverIconBgColor: var(--primary-1), $hoverIconColor: var(--white), $borderColor: var(--primary-1), $hoverBorderColor: transparent, $icon: 'arrow_outward', $hoverIcon: 'arrow_forward')
+	+btn-base
+	@apply relative z-1 inline-flex items-center w-fit min-w-max rounded-full overflow-hidden shrink-0 select-none border-0
+	height: rr(48px)
+	min-height: rr(48px)
+	background: #{$bgColor}
+	border: 1px solid #{$borderColor}
+	color: #{$textColor}
+	transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s ease
+	transform: translateZ(0)
+	will-change: background, border-color
+	&::after
+		@apply content-[''] absolute inset-0 z-0 pointer-events-none
+		background: #{$hoverBgColor}
+		transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+		will-change: opacity
+	// Ô tròn chứa Icon (bình thường ở bên trái x=2px, size 44x44)
+	.wrap-icon, > .icon
+		@apply absolute flex-center rounded-full z-2 title-20 pointer-events-none
+		left: 1px
+		top: 1px
+		width: rr(44px)
+		height: rr(44px)
+		background: #{$iconBgColor}
+		color: #{$iconColor}
+		transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s ease
+		will-change: left, background
+		.icon
+			+move-twice-gg($content: $icon, $hoverContent: $hoverIcon, $dir: right, $size: 20, $color: #{$iconColor})
+			@apply w-full h-full title-20 pointer-events-none
+			// Hỗ trợ trường hợp nếu có icon con truyền thủ công
+			&:has(i, span, svg)
+				&::before, &::after
+					display: none !important
+				i, span, svg
+					@apply title-20 leading-none flex-center inline-block
+					color: inherit
+					transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+	// Phần chữ
+	span, .content-btn
+		@apply relative z-1 inline-flex items-center body-1 font-semibold whitespace-nowrap
+		color: #{$textColor}
+		transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s ease
+		transform: translateX(0) translateZ(0)
+		will-change: transform, color
+	// Khoảng đệm khi có icon hoặc không có icon
+	&:has(.wrap-icon, > .icon)
+		span, .content-btn
+			padding-left: rr(54px)
+			padding-right: rr(20px)
+	&:not(:has(.wrap-icon, > .icon))
+		@apply px-6
+	// Hiệu ứng HOVER / ACTIVE
+	&:hover, &.active, .group:hover &
+		&::after
+			opacity: 0
+		border-color: #{$hoverBorderColor}
+		color: #{$hoverTextColor}
+		// Ô tròn icon trượt mượt sang mép phải (cách mép phải 2px)
+		.wrap-icon, > .icon
+			left: calc(100% - 46px)
+			background: #{$hoverIconBgColor}
+			color: #{$hoverIconColor}
+			// Kích hoạt hiệu ứng mover đẩy icon vào
+			.icon
+				+move-twice-state(right, #{$hoverIconColor})
+				i, span, svg
+					transform: rotate(-45deg)
+		// Chữ trượt mượt sang mép trái (lùi lại 34px)
+		span, .content-btn
+			transform: translateX(-34px) translateZ(0)
+			color: #{$hoverTextColor}
+	// Trạng thái LOADING
+	&.loading
+		@apply pointer-events-none cursor-wait
+		background: #{$hoverBgColor} #{!important}
+		border-color: #{$hoverBorderColor} #{!important}
+		color: transparent !important
+		.wrap-icon, > .icon
+			left: calc(100% - 46px) #{!important}
+			background: #{$hoverIconBgColor} #{!important}
+			color: transparent !important
+			.icon
+				&::before, &::after
+					display: none !important
+			&::after, .btn-spinner
+				@apply content-[''] absolute block inset-0 m-auto w-5 h-5 border-2 border-white/30 border-r-white rounded-full z-10 #{!important}
+				animation: btnSpin 0.6s linear infinite #{!important}
+		span, .content-btn
+			transform: translateX(-34px) translateZ(0) #{!important}
+			color: #{$hoverTextColor} #{!important}
+	&.btn-unslide
+		&:hover, .group:hover &
+			.wrap-icon, > .icon
+				left: 2px
+			span, .content-btn
+				transform: translateX(0)
+=btn-primary-style
+	+btn-base
+	@apply w-fit px-6 py-2 border rounded-full bg-primary-1 text-white body-3
+	&:hover,&.active
+		@apply text-white bg-primary-2
+
+=btn-secondary-style
+	+btn-base
+	@apply w-fit px-6 border rounded-full bg-primary-2 text-white heading-5 font-semibold
+	&:hover,&.active
+		@apply text-white bg-primary-2
+
+=btn-outline-style
+	+btn-base
+	@apply setVw-size-[38/48] rounded-full text-utility-500 border border-utility-500
+	&:hover,&.active
+		@apply text-white bg-primary-1 border-primary-1
+
+=btn-white-style
+	+btn-base
+	@apply w-fit px-4 rounded-2 text-primary-1 border border-primary-1 gap-1 relative
+	&::after
+		content: ""
+		@apply absolute-full bg-white linear-300 rounded-2
+	span,i
+		@apply relative z-10
+	&:hover
+		span,i
+			@apply text-white
+		&::after
+			@apply opacity-0
+
+// ======================================================
+// 3. CLASSES: MAIN BUTTON
+// ======================================================
+.btn
+	+btn-base
+	&:hover
+		@apply text-white bg-primary-1
+
+	&.btn-primary
+		+btn-primary-style
+
+	&.btn-secondary
+		+btn-secondary-style
+
+	&.btn-outline
+		+btn-outline-style
+
+	&.btn-icon // class dùng cho icon
+		@apply relative gap-3
+		.icon, i
+			+move-twice-icon('\f061', right)
+		&:hover
+			.icon, i
+				+move-twice-state(right)
+
+	&.btn-white
+		+btn-white-style
+
+// ======================================================
+// 4. MIXINS: SWIPER BUTTONS (SLIDER)
+// ======================================================
+=btn-swiper
+	@apply size-10 flex-center title-20 rounded-2 linear-300 cursor-pointer select-none
+
+=btn-swiper-outline
+	@apply border border-white text-white
+	&:hover
+		@apply bg-white text-primary-1
+=btn-swiper-primary
+	@apply border border-primary-1 text-primary-1 bg-white
+	&:hover
+		@apply bg-primary-1 text-white
+=btn-swiper-white
+	@apply border border-primary-1 text-primary-1 bg-white
+	&:hover
+		@apply bg-primary-1 text-white
+// ======================================================
+// 5. CLASSES: SWIPER BUTTONS
+// ======================================================
+.btn-swiper
+	+btn-swiper
+	&.swiper-button-disabled, &.is-disabled
+		@apply opacity-30 pointer-events-none cursor-not-allowed
+	&.btn-swiper-outline
+		+btn-swiper-outline
+	&.btn-swiper-primary
+		+btn-swiper-primary
+	&.btn-swiper-white
+		+btn-swiper-white
+
+// ======================================================
+// 6. CLASSES: PAGINATION / NAVIGATION
+// ======================================================
+.btn-navigation
+	@apply p-2.5 rounded-2 bg-white flex-center
+	@apply heading-6 sq-10 transition-300
+	@apply text-utility-800 border-0
+	&:hover
+		@apply text-white

@@ -1,0 +1,77 @@
+.section-home-banner
+	@apply relative overflow-hidden bg-utility-text
+	@apply setVw-pt-[120/225] setVw-pb-[48/108]
+	.banner-bg
+		@apply absolute-full z-0 pointer-events-none
+		opacity: 0.16
+		img
+			@apply w-full h-full object-cover
+	.block-banner
+		@apply relative z-2 w-full mx-auto
+		@apply setVw-px-[16/20]
+	.block-hero
+		@apply flex-column-center text-center
+		@apply gap-6
+	.hero-text
+		@apply flex-column-center gap-3
+	.hero-subtitle
+		@apply heading-4 block
+		background: linear-gradient(90deg, #80e356 0%, #c6fd9c 51%, #80e356 100%)
+		-webkit-background-clip: text
+		background-clip: text
+		color: transparent
+	.hero-title
+		@apply heading-60 text-white rem:max-w-[648px]
+	.hero-desc
+		@apply heading-5 font-normal text-white
+	.hero-actions
+		@apply flex-center flex-wrap gap-3
+	.btn-banner-primary, .btn-banner-white
+		@apply inline-flex flex-center gap-2 rounded-full
+		@apply rem:h-[48px] px-6 heading-7 transition-snappy
+		.material-symbols-outlined
+			@apply title-20 leading-none
+	.btn-banner-primary
+		@apply text-white
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		&:hover
+			filter: brightness(1.08)
+	.btn-banner-white
+		@apply bg-white text-primary-1
+		&:hover
+			@apply bg-primary-2 text-utility-text
+	.block-stats
+		@apply grid grid-cols-2 gap-6 mt-12
+		@apply pt-3 border-t
+		border-color: rgba(217, 217, 217, 0.18)
+	.item-stat
+		@apply flex-column items-start pt-4
+	.sub-item-value
+		@apply heading-2 text-white
+	.sub-item-label
+		@apply flex items-start gap-2 pt-3
+		@apply heading-7 text-white/80
+		&::before
+			content: ""
+			@apply shrink-0 rounded-full
+			width: rr(10px)
+			height: rr(10px)
+			margin-top: rr(6px)
+			background: radial-gradient(circle, #c6fd9c 0%, #80e356 100%)
+@screen md
+	.section-home-banner
+		.block-stats
+			@apply grid-cols-3 gap-8
+@screen xl
+	.section-home-banner
+		@apply rem:min-h-[955px] rem:pt-[225px] rem:pb-[108px]
+		.block-banner
+			@apply rem:max-w-[1296px] px-0
+		.block-hero
+			@apply gap-10
+		.block-stats
+			@apply flex-between-row gap-4 rem:mt-[168px]
+		.item-stat
+			@apply rem:pt-[30px]
+		.sub-item-label
+			@apply rem:pt-[20px]

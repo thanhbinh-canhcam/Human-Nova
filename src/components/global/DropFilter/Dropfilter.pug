@@ -1,0 +1,15 @@
+mixin DropFilter()
+	.dropfilter-basic
+		button.dropfilter-toggle(type="button")
+			span.selected-text Danh mục
+			i(class="fa-solid fa-chevron-down")
+		.dropfilter-menu
+			ul
+				li
+					a(href="#" data-value="all") Tất cả
+				li
+					a(href="/home" data-value="category-1") Danh mục 1
+				li
+					a(href="/home" data-value="category-2") Danh mục 2
+				li
+					a(href="#" data-value="category-3") Danh mục 3

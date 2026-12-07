@@ -1,0 +1,242 @@
+{
+	"Pug Mixin: +CTAfix": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+CTAfix",
+			"CTAfix",
+			"mixin-CTAfix"
+		],
+		"body": [
+			"+CTAfix()$0"
+		],
+		"description": "Mixin: +CTAfix() [src/components/global/BtnCta/BtnCta_bar.pug]"
+	},
+	"Pug Mixin: +CTAHover": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+CTAHover",
+			"CTAHover",
+			"mixin-CTAHover"
+		],
+		"body": [
+			"+CTAHover()$0"
+		],
+		"description": "Mixin: +CTAHover() [src/components/global/BtnCta/BtnCta_circle.pug]"
+	},
+	"Pug Mixin: +CTASlide": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+CTASlide",
+			"CTASlide",
+			"mixin-CTASlide"
+		],
+		"body": [
+			"+CTASlide()$0"
+		],
+		"description": "Mixin: +CTASlide() [src/components/global/BtnCta/BtnCta_slide.pug]"
+	},
+	"Pug Mixin: +DropFilter": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+DropFilter",
+			"DropFilter",
+			"mixin-DropFilter"
+		],
+		"body": [
+			"+DropFilter()$0"
+		],
+		"description": "Mixin: +DropFilter() [src/components/global/DropFilter/Dropfilter.pug]"
+	},
+	"Pug Mixin: +Sidebar": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+Sidebar",
+			"Sidebar",
+			"mixin-Sidebar"
+		],
+		"body": [
+			"+Sidebar()$0"
+		],
+		"description": "Mixin: +Sidebar() [src/components/global/Sidebar/Sidebar.pug]"
+	},
+	"Pug Mixin: +subscribeForm": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+subscribeForm",
+			"subscribeForm",
+			"mixin-subscribeForm"
+		],
+		"body": [
+			"+subscribeForm()$0"
+		],
+		"description": "Mixin: +subscribeForm() [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +PugImg": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+PugImg",
+			"PugImg",
+			"mixin-PugImg"
+		],
+		"body": [
+			"+PugImg(${1:src})$0"
+		],
+		"description": "Mixin: +PugImg(src) [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +Img": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+Img",
+			"Img",
+			"mixin-Img"
+		],
+		"body": [
+			"+Img(${1:src})$0"
+		],
+		"description": "Mixin: +Img(src) [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +HeaderLanguageVertical": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+HeaderLanguageVertical",
+			"HeaderLanguageVertical",
+			"mixin-HeaderLanguageVertical"
+		],
+		"body": [
+			"+HeaderLanguageVertical()$0"
+		],
+		"description": "Mixin: +HeaderLanguageVertical() [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +HeaderLanguageHorizontal": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+HeaderLanguageHorizontal",
+			"HeaderLanguageHorizontal",
+			"mixin-HeaderLanguageHorizontal"
+		],
+		"body": [
+			"+HeaderLanguageHorizontal()$0"
+		],
+		"description": "Mixin: +HeaderLanguageHorizontal() [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +HeaderMenu": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+HeaderMenu",
+			"HeaderMenu",
+			"mixin-HeaderMenu"
+		],
+		"body": [
+			"+HeaderMenu(${1:isDrop=false})$0"
+		],
+		"description": "Mixin: +HeaderMenu(isDrop = false) [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +Hamburger": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+Hamburger",
+			"Hamburger",
+			"mixin-Hamburger"
+		],
+		"body": [
+			"+Hamburger()$0"
+		],
+		"description": "Mixin: +Hamburger() [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +navDropdown": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+navDropdown",
+			"navDropdown",
+			"mixin-navDropdown"
+		],
+		"body": [
+			"+navDropdown(${1:title})$0"
+		],
+		"description": "Mixin: +navDropdown(title) [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +BtnOption": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+BtnOption",
+			"BtnOption",
+			"mixin-BtnOption"
+		],
+		"body": [
+			"+BtnOption(${1:text=\"Xem thêm\"}, ${2:option=\"primary\"}, ${3:href=\"#\"})$0"
+		],
+		"description": "Mixin: +BtnOption(text=\"Xem thêm\" , option=\"primary\" , href=\"#\") [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +BtnSwiper": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+BtnSwiper",
+			"BtnSwiper",
+			"mixin-BtnSwiper"
+		],
+		"body": [
+			"+BtnSwiper(${1:direction=\"next\"}, ${2:variant=\"default\"}, ${3:idSwiper=\"\"})$0"
+		],
+		"description": "Mixin: +BtnSwiper(direction=\"next\" , variant=\"default\" , idSwiper=\"\" ) [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +Pagination": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+Pagination",
+			"Pagination",
+			"mixin-Pagination"
+		],
+		"body": [
+			"+Pagination()$0"
+		],
+		"description": "Mixin: +Pagination() [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +HandSwiper": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+HandSwiper",
+			"HandSwiper",
+			"mixin-HandSwiper"
+		],
+		"body": [
+			"+HandSwiper()$0"
+		],
+		"description": "Mixin: +HandSwiper() [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +Table": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+Table",
+			"Table",
+			"mixin-Table"
+		],
+		"body": [
+			"+Table()$0"
+		],
+		"description": "Mixin: +Table() [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +MaterialIcon": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+MaterialIcon",
+			"MaterialIcon",
+			"mixin-MaterialIcon"
+		],
+		"body": [
+			"+MaterialIcon(${1:name=\"search\"}, ${2:type=\"outlined\"})$0"
+		],
+		"description": "Mixin: +MaterialIcon(name=\"search\" , type=\"outlined\") [src/components/mixin.pug]"
+	},
+	"Pug Mixin: +FormGroup": {
+		"scope": "pug,jade",
+		"prefix": [
+			"+FormGroup",
+			"FormGroup",
+			"mixin-FormGroup"
+		],
+		"body": [
+			"+FormGroup(${1:label=\"Họ và tên\"}, ${2:type=\"text\"}, ${3:placeholder=\" \"}, ${4:required=true})$0"
+		],
+		"description": "Mixin: +FormGroup(label=\"Họ và tên\", type=\"text\", placeholder=\" \", required=true) [src/components/mixin.pug]"
+	}
+}

@@ -1,0 +1,52 @@
+#container-toast
+	@apply fixed top-[calc(var(--header-height)_+_0px)] right-5 z-[9999] flex flex-col gap-3.75 pointer-events-none
+.toast
+	@apply relative flex items-center rem:w-[350px] p-4 bg-white/85 backdrop-blur-md rounded-xl shadow-lg border border-white/50 overflow-hidden pointer-events-auto cursor-default opacity-0 translate-x-full transition-elastic-out td-500
+	&.show
+		@apply opacity-100 translate-x-0
+		animation: toastIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards
+	&.removing
+		animation: toastOut 0.5s ease forwards
+	&-icon
+		@apply flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-10 text-xl mr-3.75 text-white
+	&-main-content
+		@apply flex-grow
+	&-title
+		@apply text-base font-bold leading-tight mb-1 text-[#1a1a1a]
+	&-desc
+		@apply text-sm font-normal leading-normal text-[#666] line-clamp-2
+	&-action
+		@apply flex-shrink-0 size-8 flex items-center justify-center bg-transparent border-none cursor-pointer text-base text-[#999] transition-300 rounded-full
+		&:hover
+			@apply bg-black/10 text-[#333]
+	&-progress
+		@apply absolute bottom-0 left-0 w-full h-1 bg-black/10
+		&::after
+			@apply content-[''] absolute top-0 left-0 w-full h-full bg-inherit origin-left
+			animation: toastProgress linear forwards
+			animation-play-state: running
+	&.toast-success
+		@apply border-l-[5px] border-[#2ecc71]
+		.toast-icon
+			@apply bg-gradient-to-br from-[#2ecc71] to-[#27ae60]
+		.toast-progress::after
+			@apply bg-[#2ecc71]
+	&.toast-error
+		@apply border-l-[5px] border-[#e74c3c]
+		.toast-icon
+			@apply bg-gradient-to-br from-[#e74c3c] to-[#c0392b]
+		.toast-progress::after
+			@apply bg-[#e74c3c]
+	&.toast-warning
+		@apply border-l-[5px] border-[#f1c40f]
+		.toast-icon
+			@apply bg-gradient-to-br from-[#f1c40f] to-[#f39c12]
+		.toast-progress::after
+			@apply bg-[#f1c40f]
+	&.toast-message
+		@apply border-l-[5px] border-[#3498db]
+		.toast-icon
+			@apply bg-gradient-to-br from-[#3498db] to-[#2980b9]
+		.toast-progress::after
+			@apply bg-[#3498db]
+

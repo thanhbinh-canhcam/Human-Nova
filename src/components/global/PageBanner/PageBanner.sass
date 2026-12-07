@@ -1,0 +1,24 @@
+
+.page-banner-main,.swiper
+	.swiper-slide
+		.img-banner
+			@apply -md:h-[calc(100dvh_-_var(--header-height))]
+			&::after
+				content: ""
+				background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(0, 0, 0, 0.60) 100%)
+				@apply absolute-full
+			.page-banner-video
+				@apply w-full object-cover
+		.bg-page-banner
+			@apply absolute left-20 -xl:left-10 -lg:left-5 z-10 bottom-[10%] text-white flex flex-col gap-5
+	.swiper-pagination
+		@apply absolute bottom-[10%] w-auto h-4 right-[calc(80/1920*100%)] -lg:right-1/2 -lg:translate-x-1/2 left-[unset] -lg:bottom-[2%] flex items-center
+	.swiper-pagination-bullet
+		@apply bg-white rounded-full w-2 h-2 border-2 border-white  relative opacity-100
+	.swiper-pagination-bullet-active
+		@apply w-4 h-4 bg-transparent
+		&::before
+			content: ""
+			@apply w-2 h-2 bg-white rounded-full absolute-center
+.swiper-pagination.swiper-pagination-clickable.swiper-pagination-bullets.swiper-pagination-horizontal
+	@apply flex gap-2

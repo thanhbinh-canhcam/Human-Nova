@@ -1,0 +1,246 @@
+mixin subscribeForm()
+	.subscribe
+		.subscribefrm
+			input.subscribeemail(type="text" placeholder="Nhập email của bạn...")
+			button.subscribebutton Gửi
+//- =====================================IMG====================================================
+mixin PugImg(src)
+	- var url = src
+	if !src || typeof src === 'number'
+		- let seed = src || Math.floor(Math.random() * 1000)
+		- url = `https://picsum.photos/1920/1080?random=${seed}`
+	else if typeof src === 'string'
+		- var isExternalOrPath = /^(https?:\/\/|\/\/|data:|\.|\/)/.test(url)
+		if !isExternalOrPath
+			- url = url.indexOf('img/') === 0 ? './' + url : './img/' + url
+	if url && (url.toLowerCase().indexOf('.mp4') > -1 || url.toLowerCase().indexOf('.webm') > -1)
+		video(data-src=url, autoplay, loop, muted, playsinline, class="lozad")&attributes(attributes)
+	else
+		img(data-src=url, alt="" class="lozad")&attributes(attributes)
+mixin Img(src)
+	- var url = src
+	if !src || typeof src === 'number'
+		- let seed = src || Math.floor(Math.random() * 1000)
+		- url = `https://picsum.photos/1920/1080?random=${seed}`
+	else if typeof src === 'string'
+		- var isExternalOrPath = /^(https?:\/\/|\/\/|data:|\.|\/)/.test(url)
+		if !isExternalOrPath
+			- url = url.indexOf('img/') === 0 ? './' + url : './img/' + url
+
+	if url && (url.toLowerCase().indexOf('.mp4') > -1 || url.toLowerCase().indexOf('.webm') > -1)
+		video(src=url, autoplay, loop, muted, playsinline)&attributes(attributes)
+	else
+		img(src=url, alt="")&attributes(attributes)
+//- ========================================================/IMG============================================
+
+//- ==========================================================HEADER============================================
+mixin HeaderLanguageVertical()
+	ul
+		li.wpml-ls-item
+			a(href="")
+				img(src="/img/VN.png" alt="alt")
+				span.wpml-ls-native VN
+			ul
+				li
+					a(href="")
+						img(src="/img/EN.png" alt="alt")
+						span EN
+mixin HeaderLanguageHorizontal()
+	ul
+		li.wpml-ls-item
+			a(href="")
+				span.wpml-ls-native VN
+		li.wpml-ls-item
+			a(href="")
+				span.wpml-ls-native VN
+mixin HeaderMenu(isDrop = false)
+	.header-menu: ul
+		-
+			var items = [
+				{ title: 'home', isIcon: 'iconGG' },
+				{ title: 'fa-regular fa-user', isIcon: 'iconFa' },
+				{ title: 'Sản phẩm', submenu: ['Sản phẩm 1', 'Sản phẩm 2'] },
+				{ title: 'Dự án' }, { title: 'Dịch vụ' }, { title: 'Thông tin' }, { title: 'Tuyển dụng' }
+			]
+		each item in items
+			li(class=(isDrop && item.submenu ? 'menu-item-has-children' : ''))
+				a(href="")
+					if item.isIcon === 'iconGG'
+						+MaterialIcon(item.title)
+					else if item.isIcon === 'iconFa'
+						i(class=item.title)
+					else
+						!= item.title
+				if isDrop && item.submenu
+					ul: each sub in item.submenu
+						li: a(href="")= sub
+mixin Hamburger()
+	.header-hamburger&attributes(attributes)
+		.wrap
+			span
+			span
+			span
+		#pulseMe
+			.bar.left
+			.bar.top
+			.bar.right
+			.bar.bottom
+mixin navDropdown(title)
+	.nav-link-parent
+		a(href="/home")= title
+	ul
+		li
+			a(href="") Product
+		li
+			a(href="") Service
+		li
+			a(href="") Project
+		li
+			a(href="") Contact
+//- ==========================================================/HEADER============================================
+
+//- ==========================================================BUTTON============================================
+mixin BtnOption(text="Xem thêm" , option="primary" , href="#")
+	- var hasIcon = false
+	- var iconColor = ""
+	- var tag = "a"
+	- var typeBtn = "button"
+	- var finalText = text
+	- var finalOption = option
+	- var finalHref = href
+	if typeof text === 'object'
+		- var opts = text
+		- finalText = opts.text || "Xem thêm"
+		- finalOption = opts.option || "primary"
+		- finalHref = opts.href || "#"
+		- hasIcon = opts.icon || false
+		- iconColor = opts.iconColor || ""
+		- tag = opts.tag || "a"
+		- typeBtn = opts.typeBtn || ""
+	- var finalClass = "btn"
+	case finalOption
+		when 'primary'
+			- finalClass += " btn-primary"
+		when 'secondary'
+			- finalClass += " btn-secondary"
+		default
+			- finalClass += " btn-primary"
+	if hasIcon
+		- finalClass += " btn-icon"
+	- var finalIconClass = ""
+	if hasIcon || finalOption === 'icon'
+		case iconColor
+			when 'primary'
+				- finalIconClass = "is-primary"
+			when 'secondary'
+				- finalIconClass = "is-secondary"
+			default
+				- finalIconClass = ""
+	if tag === 'button'
+		button(type=typeBtn, class=finalClass)&attributes(attributes)
+			span.content-text= finalText
+			if hasIcon || finalOption === 'icon'
+				.icon(class=finalIconClass)
+			block
+	else
+		a(href=finalHref, class=finalClass)&attributes(attributes)
+			span.content-text= finalText
+			if hasIcon || finalOption === 'icon'
+				.icon(class=finalIconClass)
+			block
+mixin BtnSwiper(direction="next" , variant="default" , idSwiper="" )
+	if typeof direction === 'object'
+		- var opts = direction
+		- var direction = opts.direction || 'next'
+		- var variant = opts.variant || 'default'
+		- var idSwiper = opts.idSwiper || ''
+		- var iconClass = opts.iconClass || ''
+	- var colorClass = ""
+	case variant
+		when 'white'
+			- colorClass = "btn-swiper-white"
+		when 'outline'
+			- colorClass = "btn-swiper-outline"
+		default
+			- colorClass = "btn-swiper-primary"
+	.btn-swiper(class=`btn-${direction} ${colorClass}` data-id-swiper=idSwiper)&attributes(attributes)
+		.icon(class=iconClass)
+mixin Pagination()
+	.button-pagination
+		-for(let i = 0;i<3;i++)
+			a.btn-pagination(href="" class=(i === 0 ? 'active' : ''))
+				span= i + 1
+//- ==========================================================/BUTTON============================================
+
+//- ==========================================================COMPONENTS_DEFAULT============================================
+mixin HandSwiper()
+	.indicator-swipe.active
+		.arrow.btn-prev(class="pointer-events-auto cursor-pointer")
+			<i class="fa-duotone fa-regular fa-angle-left"></i>
+		img(src="./img/Finger drag.svg" alt="" class="hand")
+		.arrow.btn-next(class="pointer-events-auto cursor-pointer")
+			<i class="fa-duotone fa-regular fa-angle-right"></i>
+mixin Table()
+	table.table-component
+		thead
+			tr
+				th STT
+				th Tiêu đề
+				th Địa điểm
+				th Hạn nộp hồ sơ
+				th Thao tác
+		tbody
+			-for(let i=0;i<10;i++)
+				tr
+					td #{i+1===10?"":"0"}#{i+1}
+					td
+						a(href="") Front-Development
+					td HCM Office
+					td 15/07/2025
+					td
+						.btn-table
+							+BtnOption({ text: "Apply", option: "primary", href: "javascript:void(0)" })
+//- ==========================================================/COMPONENTS_DEFAULT============================================
+
+//- ==========================================================ICON============================================
+
+mixin MaterialIcon(name="search" , type="outlined")
+	if typeof name === 'object'
+		- var opts = name
+		- var name = opts.name || "search"
+		- var type = opts.type || "outlined"
+	- var iconTypeClass = `material-symbols-${type}`
+	span(class=iconTypeClass)&attributes(attributes)= name
+//- ==========================================================/ICON============================================
+
+//- ==========================================================COMPONENTS============================================
+
+//- ==========================================================//COMPONENTS===========================================
+//- ==========================================================FORM============================================
+mixin FormGroup(label="Họ và tên", type="text", placeholder=" ", required=true)
+	- var fLabel = label
+	- var fType = type
+	- var fPlaceholder = placeholder
+	- var fRequired = required
+	if typeof label === 'object' && label !== null
+		- fLabel = label.label || "Họ và tên"
+		- fType = label.type || "text"
+		- fPlaceholder = label.placeholder !== undefined ? label.placeholder : " "
+		- fRequired = label.required !== undefined ? label.required : true
+	if fType === 'textarea'
+		.block-textarea.block-input
+			span.wpcf7-form-control-wrap
+				textarea.wpcf7-form-control(placeholder=fPlaceholder rows="4")&attributes(attributes)
+			span.custom-label
+				| #{fLabel}
+				if fRequired
+					span *
+	else
+		.block-input
+			span.wpcf7-form-control-wrap
+				input.wpcf7-form-control(type=fType placeholder=fPlaceholder)&attributes(attributes)
+			span.custom-label
+				| #{fLabel}
+				if fRequired
+					span *
+//- ==========================================================//FORM============================================

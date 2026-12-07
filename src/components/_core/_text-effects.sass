@@ -1,0 +1,64 @@
+@layer utilities
+	.text-fade-in
+		opacity: 0
+		animation: fadeIn 1s ease-in-out forwards
+	.text-slide-up
+		opacity: 0
+		transform: translateY(20px)
+		animation: slideUpFade 0.8s ease-out forwards
+	.text-focus-in
+		filter: blur(12px)
+		opacity: 0
+		animation: text-focus-in 1s cubic-bezier(0.550, 0.085, 0.680, 0.530) both
+	.text-tracking-in
+		letter-spacing: -0.5em
+		opacity: 0
+		animation: tracking-in-expand 0.7s cubic-bezier(0.215, 0.610, 0.355, 1.000) both
+	.delay-100
+		animation-delay: 100ms
+	.delay-200
+		animation-delay: 200ms
+	.delay-300
+		animation-delay: 300ms
+	.delay-400
+		animation-delay: 400ms
+	.delay-500
+		animation-delay: 500ms
+	@keyframes fadeIn
+		from
+			opacity: 0
+		to
+			opacity: 1
+	@keyframes slideUpFade
+		to
+			opacity: 1
+			transform: translateY(0)
+	@keyframes shine
+		0%
+			background-position: 0
+		100%
+			background-position: 500px
+	@keyframes text-focus-in
+		0%
+			filter: blur(12px)
+			opacity: 0
+		100%
+			filter: blur(0px)
+			opacity: 1
+	@keyframes tracking-in-expand
+		0%
+			letter-spacing: -0.5em
+			opacity: 0
+		100%
+			letter-spacing: normal
+			opacity: 1
+	@keyframes typing
+		from
+			width: 0
+		to
+			width: 100%
+	@keyframes blink
+		from, to
+			border-color: transparent
+		50%
+			border-color: currentColor

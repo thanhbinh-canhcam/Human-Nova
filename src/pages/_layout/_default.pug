@@ -1,0 +1,45 @@
+block var
+	const plugins = '../../../../plugins'
+block mixin
+	include ../../components/mixin.pug
+	include ../../components/global/DropFilter/Dropfilter.pug
+	include ../../components/global/Sidebar/Sidebar.pug
+	//- include ../../components/global/BtnCta/BtnCta_fix.pug
+	include ../../components/global/BtnCta/BtnCta_circle.pug
+	//- include ../../components/global/BtnCta/BtnCta_bar.pug
+	//- include ../../components/global/BtnCta/BtnCta_slide.pug
+
+
+doctype html
+
+html(lang="en")
+	head
+		meta(charset="UTF-8")
+		meta(name="viewport" content="width=device-width, initial-scale=1.0")
+		meta(http-equiv="X-UA-Compatible" content="ie=edge")
+		link(rel="preconnect" href="https://fonts.googleapis.com")
+		link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+		link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap")
+		link(rel="stylesheet" href="./css/font.min.css")
+		link(rel="stylesheet" href="./css/core.min.css")
+		link(rel="stylesheet" href="./css/main.min.css")
+		script.
+			(function(){var d=document.documentElement;d.classList.add('icons-loading');if('fonts' in document){Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,2000)})]).then(function(){d.classList.remove('icons-loading');d.classList.add('icons-loaded')}).catch(function(){d.classList.remove('icons-loading');d.classList.add('icons-loaded')})}else{d.classList.remove('icons-loading');d.classList.add('icons-loaded')}})();
+		title #{title}
+	body(class=bodyClass data-aos-options='{"duration": 1000, "once": true, "offset": "getVw(50, 120)"}' data-lenis-options='{"duration": 1.5, "smoothWheel": true}' data-lenis-restore-scroll="true")
+		script.
+			if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+		block header
+			header
+				include ../../components/global/Header/Header.pug
+		block banner
+		main
+			block main
+		block footer
+			include ../../components/global/Footer/Footer.pug
+			include ../../components/global/Header/HeaderSearch.pug
+			include ../../components/global/Header/HeaderHambuger.pug
+			include ../../components/global/FormPoup/FormPoup.pug
+			#container-toast(data-success="Thành công" data-warning="Cảnh báo" data-error="Lỗi" data-message="Thông báo" data-close-label="Đóng thông báo")
+		script(src="./js/core.min.js")
+		script(src="./js/main.min.js")

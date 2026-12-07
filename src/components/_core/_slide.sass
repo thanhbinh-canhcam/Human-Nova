@@ -1,0 +1,80 @@
+@use "sass:math"
+
+.embla
+	overflow: hidden
+.embla__container
+	display: flex
+	touch-action: pan-y
+.swiper-wrapper
+	@apply h-auto
+
+.swiper-column-auto, .embla-column-auto
+	--mr: 15px
+	--spv: 1
+	@screen xl
+		--mr: #{rr(40px)}
+	&[data-time='0']
+		.swiper-wrapper, .embla__container
+			transition-timing-function: linear
+			@apply h-auto
+	.swiper-slide.swiper-slide, .embla__slide.embla__slide
+		@apply overflow-visible
+	.swiper-slide, .embla__slide
+		width: calc((100% - (var(--mr) * (var(--spv) - 1))) / var(--spv))
+		@apply h-auto shrink-0 min-w-0
+		&:not(:last-child)
+			margin-right: var(--mr)
+
+	// =========================================================================
+	// GÕ AUTO BAO NHIÊU RA BẤY NHIÊU SLIDE (.auto-1 đến .auto-10)
+	// Chỉ cần gõ .auto-2, .auto-3, .auto-4, .auto-5... là tự động chia số slide
+	// tương ứng và tự co giãn responsive mượt mà từ mobile lên desktop.
+	// =========================================================================
+	@for $i from 1 through 10
+		&.auto-#{$i}, &.auto-#{$i}-column, &.auto-#{$i}-col
+			@if $i == 1
+				--spv: 1
+			@else if $i == 2
+				--spv: 1
+				@screen md
+					--spv: 2
+			@else if $i == 3
+				--spv: 1
+				@screen md
+					--spv: 2
+				@screen lg
+					--spv: 3
+			@else if $i == 4
+				--spv: 1.5
+				@screen sm
+					--spv: 2
+				@screen lg
+					--spv: 3
+				@screen xl
+					--spv: 4
+			@else
+				--spv: 2
+				@screen sm
+					--spv: 2
+				@screen md
+					--spv: #{math.max(2, math.floor(math.div($i, 2)))}
+				@screen lg
+					--spv: #{$i - 1}
+				@screen xl
+					--spv: #{$i}
+
+	&.auto-3-column-custom
+		@screen md
+			--spv: 2
+		@screen lg
+			--spv: 3
+			--mr: 40px
+
+	&.show-half-mobile
+		@media (max-width: 767.98px)
+			.swiper-slide, .embla__slide
+				width: 80%
+
+	&.allow-touchMove
+		.swiper-slide, .embla__slide
+			@apply cursor-grab

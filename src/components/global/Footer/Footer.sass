@@ -1,0 +1,162 @@
+.footer-global
+	@apply relative overflow-hidden bg-utility-text
+	@apply px-4 text-white
+	.footer-watermark
+		@apply absolute pointer-events-none z-0
+		@apply right-0 bottom-0 opacity-10
+		mix-blend-mode: luminosity
+		img
+			@apply w-full h-full object-cover
+	.footer-container
+		@apply relative z-1 w-full mx-auto
+	.footer-top-block
+		@apply flex-column gap-8 pt-12 pb-10
+	.footer-logo
+		@apply block shrink-0 max-w-full
+		@apply rem:w-[256px]
+		img
+			@apply w-full h-auto object-contain
+	.footer-brand-info
+		@apply flex-column gap-6
+	.footer-desc
+		@apply body-2 text-white/80 text-justify
+		strong
+			@apply font-bold text-white
+	.footer-socials
+		@apply flex items-center gap-6
+	.social-item
+		@apply flex-center sq-4 transition-snappy
+		&:hover
+			@apply opacity-75
+	.social-icon
+		@apply w-full
+		img
+			@apply object-contain
+	.footer-main-block
+		@apply flex-column gap-10 py-12
+		@apply border-y border-white/[0.11]
+	.footer-col-newsletter
+		@apply flex-column gap-6 w-full
+	.footer-newsletter-head
+		@apply flex-column gap-4
+	.footer-heading
+		@apply heading-5 text-white
+	.footer-intro
+		@apply body-2 text-white
+	.footer-newsletter
+		@apply flex-column items-start gap-6 w-full
+	.footer-input
+		@apply w-full bg-white text-utility-text body-4
+		@apply px-6 outline-none transition-snappy
+		height: rr(60px)
+		border-radius: rr(18px)
+		border: 1px solid #eaeaea
+		&::placeholder
+			color: #a8a8a8
+		&:focus
+			@apply border-primary-1
+	.btn-footer-submit
+		@apply inline-flex flex-center gap-2 rounded-full
+		@apply px-6 text-white heading-7 transition-snappy cursor-pointer
+		height: rr(48px)
+		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		.material-symbols-outlined
+			@apply title-20 leading-none
+		&:hover
+			filter: brightness(1.08)
+	.footer-col-nav
+		@apply w-full
+	.footer-nav
+		@apply flex-column gap-3
+		a
+			@apply block heading-5 text-white transition-snappy
+			&:hover
+				@apply text-primary-2
+	.footer-col-contact
+		@apply flex-column items-start gap-3 w-full
+	.footer-addresses
+		@apply flex-column gap-1 body-2 text-white
+		strong
+			@apply font-bold
+	.footer-hotline-box
+		@apply flex-column items-start body-2
+	.hotline-label
+		@apply text-white block
+	.footer-hotline
+		@apply heading-7 font-bold block
+		background: linear-gradient(90deg, #80e356 0%, #c6fd9c 51%, #80e356 100%)
+		-webkit-background-clip: text
+		background-clip: text
+		color: transparent
+	.footer-email
+		@apply body-2 text-white transition-snappy
+		&:hover
+			@apply text-primary-2
+	.footer-bottom-block
+		@apply flex-column gap-4 py-8
+	.footer-copyright
+		@apply body-4 text-white
+	.footer-back-top
+		@apply inline-flex items-center gap-1.5 text-white
+		@apply uppercase font-bold body-4 cursor-pointer transition-snappy
+		.material-symbols-outlined
+			@apply title-20 leading-none
+		&:hover
+			@apply text-primary-2
+@screen sm
+	.footer-global
+		.footer-bottom-block
+			@apply flex-between-center-row
+@screen md
+	.footer-global
+		.footer-top-block
+			@apply flex-row items-center gap-12
+		.footer-logo
+			@apply rem:w-[320px]
+		.footer-main-block
+			@apply grid grid-cols-2 gap-10
+		.footer-col-contact
+			@apply col-span-2
+@screen xl
+	.footer-global
+		@apply rem:px-[30px]
+		.footer-watermark
+			@apply rem:w-[1316px] rem:h-[1314px]
+			left: calc(50% + #{rr(261px)})
+			bottom: #{rr(-647px)}
+			transform: translateX(-50%)
+			opacity: 0.07
+		.footer-container
+			@apply rem:max-w-[1296px]
+		.footer-top-block
+			@apply flex-row items-center rem:gap-[130px] rem:pt-[130px] rem:pb-[64px]
+		.footer-logo
+			@apply rem:w-[556px] rem:h-[369px]
+			img
+				@apply w-full h-full object-contain
+		.footer-brand-info
+			@apply flex-1 gap-0 justify-end
+		.footer-desc
+			@apply rem:pb-[40px]
+		.footer-main-block
+			@apply flex flex-row items-stretch gap-0 rem:py-[80px]
+		.footer-col-newsletter
+			@apply rem:w-[363px] shrink-0 gap-10
+		.footer-newsletter-head
+			@apply gap-6
+		.footer-col-nav
+			@apply rem:w-[324px] rem:pl-[100px] shrink-0
+		.footer-nav
+			@apply justify-between h-full gap-0
+			a
+				@apply rem:py-[7px]
+		.footer-col-contact
+			@apply flex-1 rem:pr-[70px] gap-0
+		.footer-company
+			@apply rem:pb-[25px] whitespace-nowrap
+		.footer-addresses
+			@apply rem:pb-[10px]
+		.footer-hotline-box
+			@apply rem:pb-[15px]
+		.footer-bottom-block
+			@apply rem:py-[50px]

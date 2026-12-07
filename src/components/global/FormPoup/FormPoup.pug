@@ -1,0 +1,27 @@
+section.popup-wrapper(id="popup-form")
+	.overlay
+	.popup-content
+		button.close-btn(type="button" aria-label="Close") &times;
+		.form-header
+			h2 Tiêu đề Form
+			p Mô tả ngắn gọn về mục đích của form này
+		.form-body
+			.form-row
+				.form-group
+					label(for="name") Họ và tên
+					input.form-control#name(type="text" placeholder="Nhập họ tên...")
+			.form-row.form-row-cols-2
+				.form-group
+					label(for="phone") Số điện thoại
+					input.form-control#phone(type="tel" placeholder="Nhập số điện thoại...")
+				.form-group
+					label(for="email") Email
+					input.form-control#email(type="email" placeholder="Nhập email...")
+			.form-row
+				.form-group
+					label(for="message") Nội dung
+					textarea.form-control#message(rows="4" placeholder="Nhập nội dung...")
+			.form-actions
+				button.btn-submit(type="submit") Gửi ngay
+//- button(data-toggle="popup-form") Đăng Ký Ngay
+//- data-id-poup="form-bao-gia" bắt khi có nhiều poup

@@ -1,0 +1,21 @@
+$colors-primary: (#5f9f67, #a7cf86, #5f8c42, #4f4f4f)
+$colors-secondary: (#131d44, #ea0d19, #f7f6f9)
+$colors-static: ("white": #fff, "black": #000, "text": #032707)
+$colors-linear: ("1": linear-gradient(224deg, #113083 0%, #0083c6 100%))
+
+$color-variants: (primary: $colors-primary, secondary: $colors-secondary)
+
+:root
+	--vw: 1vw
+	@media (max-width: 1199.98px)
+		--vw: 16px
+
+	@each $name, $color in $colors-static
+		--#{$name}: #{$color}
+
+	@each $prefix, $colors in $color-variants
+		@for $i from 1 through length($colors)
+			--#{$prefix}-#{$i}: #{nth($colors, $i)}
+
+	@each $name, $value in $colors-linear
+		--linear-#{$name}: #{$value}

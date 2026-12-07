@@ -1,0 +1,39 @@
+{
+	"_comment": "Set minify to false for faster builds and easier debugging. Set to true for production-ready compressed files.",
+	"_woocommerce_note": "WooCommerce JS + CSS: đổi thành true khi dự án dùng WooCommerce. Mặc định false để build nhẹ hơn cho dự án không dùng WooCommerce.",
+	"minify": true,
+	"woocommerce": false,
+	"woocommerce_modules": {
+		"cart": false,
+		"quickAddToCart": false,
+		"quantityHandler": false,
+		"search": false,
+		"checkout": false,
+		"ordersList": false,
+		"productDetail": false,
+		"loadingBar": false
+	},
+	"font": [
+		"src/assets/fonts/**"
+	],
+	"fontCss": [
+		"plugins/FontAwesome.Pro.6.1.0/css/all.min.css",
+		"node_modules/material-symbols/outlined.css"
+	],
+	"fontKeep": [],
+	"js": [
+		"node_modules/jquery/dist/jquery.min.js",
+		"plugins/Tabslet/jquery.tabslet.min.js",
+		"node_modules/@fancyapps/ui/dist/fancybox.umd.js",
+		"node_modules/countup.js/dist/countUp.umd.js",
+		"plugins/menuSpy/menuspy.js",
+		"plugins/ScrollTo/jquery.scrollTo.min.js",
+		"node_modules/gumshoejs/dist/gumshoe.min.js"
+	],
+	"css": [
+		"node_modules/swiper/swiper-bundle.min.css",
+		"node_modules/aos/dist/aos.css",
+		"node_modules/@fancyapps/ui/dist/fancybox.css"
+	],
+	"_material_symbols_note": "Sử dụng 'index.css' để dùng cả 3 kiểu (Outlined, Rounded, Sharp). Nếu chỉ dùng 1 kiểu để nhẹ máy, hãy đổi thành 'outlined.css', 'rounded.css' hoặc 'sharp.css'"
+}

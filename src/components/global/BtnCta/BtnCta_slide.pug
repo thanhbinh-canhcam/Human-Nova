@@ -1,0 +1,25 @@
+mixin CTASlide()
+	.tool-fixed-cta
+		//- Nút Back To Top
+		.btn.button-to-top(data-lenis-scroll-to='{"target": "top", "duration": 1.2}' data-width-options='{"var": "--w-icon", "source": "child"}' title="Lên đầu trang")
+			.btn-iconCTA
+				.icon
+					span.material-symbols-outlined arrow_upward
+
+		//- Nút Hotline Phone (Figma Component 10 - Node 60179:622: Nền #eafac8, Icon #29673e, Ripple pulse)
+		a.btn.btn-content.btn-phone(href="tel:19002273" data-width-options='{"var": "--w-icon", "source": "child"}' title="Gọi hotline")
+			.btn-iconCTA
+				.ripple-ring
+				.icon
+					i.fa-solid.fa-phone
+			.content
+				span.phone-text 1900 2273 – (028) 7100 0001
+
+		//- Nút WhatsApp (Figma Node 60179:627: Nền Gradient #82a85d -> #aaca07, Icon White)
+		a.btn.btn-content.btn-whatsapp(href="https://wa.me/84000000000" target="_blank" rel="noopener noreferrer" data-width-options='{"var": "--w-icon", "source": "child"}' title="Chat WhatsApp")
+			.btn-iconCTA
+				.icon
+					i.fa-brands.fa-whatsapp
+			.content
+				span.whatsapp-text Chat qua WhatsApp
+

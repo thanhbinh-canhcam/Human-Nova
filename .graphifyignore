@@ -1,0 +1,10 @@
+# Exclude vendor plugins, static assets, generated caches, agent docs, and CLI scripts from graphify indexing
+plugins/
+src/assets/
+src/js/woocommerce/
+dist/
+.cache/
+.agent/
+.vscode/
+cli/
+diff/

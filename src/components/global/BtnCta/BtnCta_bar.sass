@@ -1,0 +1,53 @@
+// @include ripple-effect
+@mixin ripple-effect
+	position: relative
+	z-index: 10
+	&::before, &::after
+		content: ''
+		@apply absolute inset-0 m-auto w-10 h-10
+		@apply rounded-full bg-white/30 z-[-1]
+		@apply animate-ring-pulse
+	&::after
+		animation-delay: 0.5s
+.tool-fixed-cta-bar
+	@apply fixed bottom-[5vh] right-0 z-50 flex flex-col gap-1
+	@apply items-end rem:w-[52px]
+	.btn
+		&.button-to-top
+			box-shadow: 0 4px 40px 0 rgba(0, 0, 0, 0.04)
+			@apply bg-utility-200 rounded-l-2
+			.btn-iconCTA
+				@apply sq-12 text-primary-1
+				+move-twice-icon($content: '\f062',$dir: top, $size: 20, $color: #f29f05)
+	.btn
+		transform: translateX(calc(100% - var(--w-icon)))
+		@apply h-12 flex rounded-r-none
+		@apply w-fit ease-in-out-300 rounded-l-2
+		&.btn-hotline
+			@apply bg-primary-1
+		&.btn-social
+			@apply bg-primary-2
+			.content
+				ul
+					@apply gap-2
+					li
+						img
+							@apply max-w-none #{!important}
+						a
+							@apply sq-8 inline-flex items-center justify-center
+							i
+								@apply font-normal
+		&:hover
+			transform: translateX(0)
+		.btn-iconCTA
+			@apply h-full flex-center rem:w-[52px]
+			.icon
+				@apply text-utility-white
+				i
+					@apply font-light body-1 animate-phone-ring
+		.content
+			@apply h-full flex items-center
+			@apply pr-3 font-semibold text-white py-2 whitespace-nowrap
+			ul
+				@apply flex items-center gap-2 h-full
+				@apply border-l border-white/40 pl-2

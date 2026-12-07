@@ -1,0 +1,160 @@
+/* ==========================================================================
+	WOOCOMMERCE SINGLE PRODUCT DETAIL
+	Gallery ảnh, thông tin sản phẩm, form mua hàng, tabs và sản phẩm liên quan.
+	Chỉ được biên dịch khi config.woocommerce = true
+	========================================================================== */
+
+body.single-product
+	div.product
+		@apply grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 my-8 relative
+
+		// Cột 1: Gallery
+		.woocommerce-product-gallery
+			@apply md:col-span-6 relative
+			.woocommerce-product-gallery__wrapper
+				@apply overflow-hidden rounded-lg border
+				border-color: var(--woo-border)
+				img
+					@apply w-full h-auto object-cover transition-transform duration-300 hover:scale-105
+			.flex-control-thumbs
+				@apply flex gap-2 mt-4 list-none p-0
+				li
+					@apply w-20 h-20 border rounded-md overflow-hidden cursor-pointer transition-colors
+					border-color: var(--woo-border)
+					&:hover
+						border-color: var(--woo-primary)
+					img
+						@apply w-full h-full object-cover
+
+		// Cột 2: Summary
+		.summary
+			@apply md:col-span-6 flex flex-col gap-4
+
+			.product_title
+				@apply text-2xl md:text-3xl font-bold leading-tight
+				color: var(--woo-text)
+
+			.price
+				@apply text-xl md:text-2xl font-extrabold flex items-center gap-2
+				color: var(--woo-accent)
+
+			.woocommerce-product-rating
+				@apply flex items-center gap-2 text-sm text-utility-500
+				.star-rating
+					@apply text-yellow-400 text-sm flex items-center
+					&::before
+						content: "★★★★★"
+					span
+						@apply hidden
+
+			.woocommerce-product-details__short-description
+				@apply text-sm leading-relaxed border-b pb-4
+				color: var(--woo-text-muted)
+				border-color: var(--woo-border)
+
+			form.cart
+				@apply flex flex-wrap items-center gap-4 py-4 border-b
+				border-color: var(--woo-border)
+				.quantity
+					@apply h-11
+					input.qty
+						@apply h-11 w-14
+				.single_add_to_cart_button
+					@apply h-11 px-8 text-base text-white font-semibold rounded-md shadow-md transition-all duration-200
+					background-color: var(--woo-primary)
+					&:hover
+						background-color: var(--woo-primary-hover)
+
+			.product_meta
+				@apply text-xs flex flex-col gap-1.5 pt-2
+				color: var(--woo-text-muted)
+				span
+					strong
+						@apply font-semibold
+						color: var(--woo-text)
+					a
+						@apply hover:underline
+						color: var(--woo-primary)
+
+		// Tabs
+		.woocommerce-tabs
+			@apply md:col-span-12 mt-12 border-t pt-8
+			border-color: var(--woo-border)
+
+			ul.tabs
+				@apply flex gap-6 border-b list-none p-0 mb-6
+				border-color: var(--woo-border)
+				li
+					@apply pb-3 text-sm font-semibold cursor-pointer relative transition-colors duration-200
+					color: var(--woo-text-muted)
+					&.active
+						color: var(--woo-primary)
+						&::after
+							content: ""
+							@apply absolute bottom-0 left-0 w-full h-0.5
+							background-color: var(--woo-primary)
+					a
+						@apply text-inherit
+						&:hover
+							color: var(--woo-primary)
+
+			.woocommerce-Tabs-panel
+				@apply text-sm leading-relaxed max-w-none
+				color: var(--woo-text)
+				h2
+					@apply text-lg font-bold mb-4
+					color: var(--woo-text)
+
+			#reviews
+				#comments
+					ol.commentlist
+						@apply list-none p-0 flex flex-col gap-6
+						li.review
+							@apply flex gap-4 p-4 rounded-lg
+							background-color: var(--woo-bg)
+							img.avatar
+								@apply w-12 h-12 rounded-full object-cover border
+								border-color: var(--woo-border)
+							.comment-text
+								@apply flex-1
+								.meta
+									@apply flex items-center justify-between text-xs mb-2
+									color: var(--woo-text-muted)
+									strong
+										@apply font-semibold
+										color: var(--woo-text)
+								.description
+									@apply text-sm leading-normal
+									color: var(--woo-text)
+
+				#review_form_wrapper
+					@apply mt-8 p-6 rounded-lg border
+					background-color: var(--woo-bg)
+					border-color: var(--woo-border)
+					#reply-title
+						@apply text-base font-bold mb-4 block
+						color: var(--woo-text)
+					.comment-form
+						@apply flex flex-col gap-4
+						label
+							@apply text-xs font-semibold mb-1
+							color: var(--woo-text)
+						input[type="text"], input[type="email"], textarea
+							@apply w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 bg-white
+							border-color: var(--woo-border)
+							&:focus
+								--tw-ring-color: var(--woo-primary)
+						.form-submit
+							@apply mt-2
+							#submit
+								@apply text-white font-semibold py-2.5 px-6 rounded-md cursor-pointer
+								background-color: var(--woo-primary)
+								&:hover
+									background-color: var(--woo-primary-hover)
+
+		.related, .upsells
+			@apply md:col-span-12 mt-16 border-t pt-10
+			border-color: var(--woo-border)
+			& > h2
+				@apply text-xl font-bold mb-6
+				color: var(--woo-text)

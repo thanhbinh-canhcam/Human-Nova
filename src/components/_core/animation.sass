@@ -1,0 +1,82 @@
+.zoom-img
+	overflow: hidden
+	img
+		transition: transform .5s ease-in-out
+	.group:hover &,&:hover
+		img
+			transform: scale(1.05) translateZ(0)
+.ring-food
+	animation: 1.5s ring-food infinite ease-in-out alternate
+.ring-chili
+	animation: 1.5s ring-chili infinite ease-in-out alternate
+.ring-food-footer
+	animation: 1.5s ring-food-footer infinite ease-in-out alternate
+@keyframes ring-chili
+	0%
+		transform: rotate(8deg)
+	100%
+		transform: rotate(-8deg)
+@keyframes ring-food-footer
+	0%
+		transform: rotate(4deg)
+	100%
+		transform: rotate(-4deg)
+@keyframes ring-food
+	0%
+		transform: rotate(300deg)
+	100%
+		transform: rotate(330deg)
+@keyframes fade-in-down
+	0%
+		opacity: 0
+		transform: translateY(-100px)
+	100%
+		opacity: 1
+		transform: none
+
+// Chống FOUC: ẩn tạm element animation trước khi JS init hoàn tất
+html.js-init-loading
+	[data-gsap], [data-gsap-options], [data-anime], [data-anime-options]
+		opacity: 0
+		visibility: hidden
+
+@keyframes toastIn
+	0%
+		@apply opacity-0 translate-x-full scale-[0.7]
+	100%
+		@apply opacity-100 translate-x-0 scale-100
+
+@keyframes toastOut
+	0%
+		@apply opacity-100 translate-x-0
+		max-height: 200px
+	100%
+		@apply opacity-0 translate-x-full scale-90
+		max-height: 0
+		margin-bottom: 0
+		padding-top: 0
+		padding-bottom: 0
+		@apply border-0 overflow-hidden
+@keyframes toastProgress
+	0%
+		@apply scale-x-100
+	100%
+		@apply scale-x-0
+
+@keyframes shake
+	0%, 100%
+		transform: translateX(0)
+	25%
+		transform: translateX(-4px)
+	75%
+		transform: translateX(4px)
+
+@keyframes slideDown
+	from
+		opacity: 0
+		transform: translateY(-5px)
+	to
+		opacity: 1
+		transform: translateY(0)
+
+

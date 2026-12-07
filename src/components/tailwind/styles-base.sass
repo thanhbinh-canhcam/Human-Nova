@@ -1,0 +1,124 @@
+@layer base
+	// html
+	// 	scroll-padding-top: 100px
+	html:has([data-sticky-menu])
+		scroll-padding-top: calc(var(--header-height) + 80px)
+	html, body
+		// font-size: 17px
+		// @screen md
+		// 	font-size: 17px
+		// font-size: max(14px, 1vw)
+		// @screen xl
+		// 	font-size: 1vw
+	.table-responsive
+		@apply overflow-auto
+		@media (max-width: 767.98px)
+			table
+				width: 900px !important
+
+	.img-full
+		img
+			@apply w-full h-full object-cover
+	.img-ratio
+		position: relative
+		display: block
+		height: 0
+		overflow: hidden
+		padding-top: 100%
+		img,iframe,video,svg
+			@apply absolute top-0 left-0 w-full h-full object-cover transition-300
+	.img-parallax, .img-parallax-full
+		position: relative
+		display: block
+		height: 0
+		overflow: hidden
+		padding-top: 100%
+		// Loại bỏ transition để không bị delay (lag) so với tốc độ tính toán pixel của GSAP
+		img,iframe,video,svg
+			@apply absolute top-0 left-0 w-full h-full object-cover transition-none duration-0
+			transform-origin: 50% 50%
+	.img-ratio-center
+		position: relative
+		height: 0
+		overflow: hidden
+		padding-top: 100%
+		@apply flex-center
+		img,iframe
+			@apply absolute top-1/2 left-1/2 w-auto h-auto object-contain transition-300 max-w-full max-h-full -translate-x-1/2 -translate-y-1/2
+	.div-ratio
+		position: relative
+		display: block
+		height: 0
+		overflow: hidden
+		padding-top: 100%
+		&>div
+			@apply absolute top-0 left-0 w-full h-full transition-300
+	.prose
+		.wrap-iframe
+			@apply img-ratio ratio:pt-[9_16]
+		.size-full
+			width: auto !important
+			height: auto !important
+	body
+		@apply text-utility-950 text-base font-primary
+		&::-webkit-scrollbar
+			@apply w-1.5
+		&::-webkit-scrollbar-thumb
+			@apply bg-primary-1 rounded-full
+		&::-webkit-scrollbar-track
+			@apply bg-utility-100 rounded-full
+	img
+		@apply inline max-w-none
+	a
+		@apply linear-200
+	p
+		@apply empty:hidden
+	input
+		@apply outline-offset-0 shadow-none ring-0 #{!important}
+	.margin-p
+		p
+			&+p
+				@apply mt-5
+	.overflow-scroll-1
+		&::-webkit-scrollbar
+			@apply w-[calc(6/1920*100rem)]
+		&::-webkit-scrollbar-track
+			background-color: rgba(#e5e5e5,.2 )
+		&::-webkit-scrollbar-thumb
+			background-color: #f1f1f1
+	body.disable-scroll
+		@apply overflow-hidden
+	.format-content
+		p
+			@apply mb-3
+		ul
+			@apply list-disc pl-5 flex flex-col gap-3 mb-3
+		ol
+			@apply list-decimal pl-5 flex flex-col gap-3 mb-3
+	.overlay-black
+		@apply relative z-2
+		&::before
+			content: ''
+			background: linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.75) 100%)
+			@apply absolute top-0 left-0 w-full h-full -z-1 pointer-events-none
+	.stretched-link
+		&::before
+			content: ''
+			@apply absolute-full z-1 pointer-events-auto
+	.item-wrap-expander-content
+		&:not(.disable-hover)
+			&:hover
+				.wrap-expander-content
+					grid-template-rows: 1fr !important
+					.expander-content
+						@apply visible
+		.wrap-expander-content
+			grid-template-rows: 0fr !important
+			transition: grid-template-rows .6s
+			overflow: hidden
+			@apply grid
+		.expander-content
+			min-height: 0
+			transition: visibility 1s
+			visibility: hidden
+			@apply mb-0

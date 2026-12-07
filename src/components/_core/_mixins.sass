@@ -1,0 +1,527 @@
+@use "sass:math"
+$vw: var(--vw, 1vw)
+
+@function strip-unit($number)
+	@if type-of($number) == 'number' and not unitless($number)
+		@return math.div($number, ($number * 0 + 1))
+	@return $number
+
+@function r($size)
+	@return unquote("calc(" + math.div(strip-unit($size), 19.2) + " * #{$vw})")
+
+@function rr($size)
+	@return r($size)
+
+@function re($size)
+	@return math.div(strip-unit($size), 1920) * 100em
+
+@function s($size)
+	@return r($size)
+
+
+
+@function setVw($min, $max: null, $minBp: 768, $maxBp: 1920, $forcePx: false)
+	$min: strip-unit($min)
+
+	@if $max == null
+		@if $min == null
+			@return 0px
+		$px: $min
+		$ratio: if($px < 24, 0.8, 0.7)
+		$max: $px
+		$min: $px * $ratio
+	@else
+		$max: strip-unit($max)
+
+	$minBp: strip-unit($minBp)
+	$maxBp: strip-unit($maxBp)
+
+	$minVal: math.min($min, $max)
+	$maxVal: math.max($min, $max)
+
+	// Tính rem tại màn 1920 (1920px = 100rem => 1rem = 19.2px)
+	$maxValStr: #{$maxVal}px
+	@if $maxBp >= 1200 and not $forcePx
+		$remVal: math.div($maxVal, 19.2)
+		$remVal: math.div(math.round($remVal * 100000), 100000)
+		$maxValStr: unquote("calc(" + $remVal + " * #{$vw})")
+
+	@if $minVal == 0 and $maxValStr == '0px'
+		@return 0px
+
+	@if $min == $max or $minBp == $maxBp
+		@return unquote("clamp(#{$minVal}px, #{$maxValStr}, #{$maxValStr})")
+
+	$slope: math.div(($max - $min), ($maxBp - $minBp))
+	$slopeVw: math.div(math.round($slope * 100 * 100000), 100000)
+	$intercept: math.div(math.round(($min - ($slope * $minBp)) * 100000), 100000)
+
+	$interceptStr: if($intercept < 0, "- #{math.abs($intercept)}px", "+ #{$intercept}px")
+	$fluid: if($intercept == 0, "#{$slopeVw}vw", "#{$slopeVw}vw #{$interceptStr}")
+
+	@return unquote("clamp(#{$minVal}px, #{$fluid}, #{$maxValStr})")
+@function _normalize-vw-props($prop)
+	@if $prop == 'size'
+		@return (width, height)
+	@if $prop == 'w'
+		@return (width)
+	@if $prop == 'h'
+		@return (height)
+	@if $prop == 'p'
+		@return (padding)
+	@if $prop == 'px'
+		@return (padding-left, padding-right)
+	@if $prop == 'py'
+		@return (padding-top, padding-bottom)
+	@if $prop == 'pt'
+		@return (padding-top)
+	@if $prop == 'pb'
+		@return (padding-bottom)
+	@if $prop == 'pl'
+		@return (padding-left)
+	@if $prop == 'pr'
+		@return (padding-right)
+	@if $prop == 'm'
+		@return (margin)
+	@if $prop == 'mx'
+		@return (margin-left, margin-right)
+	@if $prop == 'my'
+		@return (margin-top, margin-bottom)
+	@if $prop == 'mt'
+		@return (margin-top)
+	@if $prop == 'mb'
+		@return (margin-bottom)
+	@if $prop == 'ml'
+		@return (margin-left)
+	@if $prop == 'mr'
+		@return (margin-right)
+	@if $prop == 'gap'
+		@return (gap)
+	@if $prop == 'gap-x'
+		@return (column-gap)
+	@if $prop == 'gap-y'
+		@return (row-gap)
+	@if $prop == 'rounded'
+		@return (border-radius)
+	@if $prop == 'text'
+		@return (font-size)
+	@if type-of($prop) == 'list'
+		@return $prop
+	@return ($prop)
+
+// Mixin setVw: Đồng bộ 100% với setVwObj của Tailwind config:
+// 1. Mặc định render REM cho màn hình Desktop (>1200px)
+// 2. Co giãn clamp(px) cho màn hình dưới 1200px (@media max-width: 1199.98px)
+=setVw($arg1, $arg2: null, $arg3: null, $arg4: null, $arg5: null)
+	$props: null
+	$min: null
+	$max: null
+	$minBp: 768
+	$maxBp: 1920
+
+	@if type-of($arg1) == 'number'
+		$props: (font-size)
+		$min: $arg1
+		$max: $arg2
+		$minBp: if($arg3 == null, 768, $arg3)
+		$maxBp: if($arg4 == null, 1920, $arg4)
+	@else
+		$props: _normalize-vw-props($arg1)
+		$min: $arg2
+		$max: $arg3
+		$minBp: if($arg4 == null, 768, $arg4)
+		$maxBp: if($arg5 == null, 1920, $arg5)
+
+	$minParsed: strip-unit($min)
+	$maxParsed: if($max == null, $minParsed, strip-unit($max))
+	$maxVal: math.max($minParsed, $maxParsed)
+
+	// 1. Render REM trên Desktop >= 1200px (1920px = 100rem => 1rem = 19.2px)
+	$remVal: math.div($maxVal, 19.2)
+	$remVal: math.div(math.round($remVal * 100000), 100000)
+	@each $p in $props
+		#{$p}: #{$remVal}rem
+
+	// 2. Co giãn clamp(px) dưới màn 1200px / maxBp
+	$mqBp: if($maxBp >= 1200, 1199.98px, #{$maxBp}px)
+	@media (max-width: $mqBp)
+		$clampVal: setVw($min, $max, $minBp, $maxBp)
+		@each $p in $props
+			#{$p}: $clampVal
+=img-ratio($ratio,$fit:cover)
+	position: relative
+	display: block
+	height: 0
+	overflow: hidden
+	padding-top: $ratio *100%
+	img,iframe,video
+		position: absolute
+		width: 100%
+		height: 100%
+		top: 0
+		left: 0
+		object-fit: $fit
+		transition: .3s ease-in-out all
+=line($line)
+	overflow: hidden
+	display: -webkit-box
+	text-overflow: ellipsis
+	-webkit-line-clamp: $line
+	-webkit-box-orient: vertical
+=hover-underline($ratio, $color)
+	position: relative
+	transition: all .3s ease
+	background-image: linear-gradient(180deg,transparent $ratio, $color 0)
+	background-repeat: no-repeat
+	background-size: 0 100%
+	&:hover
+		background-size: 100% 100%
+=hover-line($color: white, $height: 1px, $duration: 500ms)
+	@apply pb-1 relative
+	&::before
+		content: ''
+		background-color: $color
+		height: $height
+		@apply w-0 rounded-full absolute left-0 bottom-0
+		@apply transition-all ease-in-out
+		transition-duration: $duration
+	&:hover, &[class*='current'], &.active
+		&::before
+			@apply w-full
+
+=menuUnderLine($color: white, $height: 1px, $duration: 500ms)
+	a
+		@apply pb-1 relative
+		&::before
+			content: ''
+			background-color: $color
+			height: $height
+			@apply w-0 rounded-full absolute left-0 bottom-0
+			@apply transition-all ease-in-out
+			transition-duration: $duration
+	&:hover, &[class*='current'], &.active
+		a
+			&::before
+				@apply w-full
+=type-none
+	list-style-type: none
+	margin: 0
+	padding: 0
+=lh-fz($fontSize, $lineHeight)
+	line-height: math.div(strip-unit($lineHeight), strip-unit($fontSize)) !important
+=scroll($width: 6px,$height: 6px, $thumb: var(--primary-1), $hover: var(--primary-2), $track: theme('colors.utility.100'))
+	&::-webkit-scrollbar
+		width: var(--sb-width, #{$width})
+		width: var(--sb-height, #{$height})
+	&::-webkit-scrollbar-thumb
+		background-color: var(--sb-thumb-bg, #{$thumb})
+		@apply rounded-full
+		&:hover
+			background-color: var(--sb-thumb-hover, #{$hover})
+	&::-webkit-scrollbar-track
+		background-color: var(--sb-track-bg, #{$track})
+		@apply rounded-full
+=transition-base
+	transition: transform .6s cubic-bezier(.75,0,.175,1),visibility .6s cubic-bezier(.75,0,.175,1)
+=LanguageVertical
+	.wpml-ls-legacy-dropdown
+		@apply w-auto #{!important}
+	.wpml-ls
+		&>ul
+			@apply flex items-center
+			&>li
+				@apply relative
+				&:hover
+					ul
+						@apply opacity-100 visible pointer-events-auto
+				&>a
+					@apply py-1 inline-flex px-0 border-0 bg-transparent items-center #{!important}
+					&::after
+						content: '\f107'
+						@apply font-awesome font-light ml-1 flex-shrink-0 border-0 static #{!important}
+				&>ul
+					@apply absolute top-full left-1/2 -translate-x-1/2
+					@apply opacity-0 transition-300 invisible pointer-events-none
+					@apply border-t-0 right-auto
+					li
+						a
+							@apply bg-white rounded-md px-3 py-1 text-sm border border-primary-1 hover:bg-primary-1 hover:text-white text-primary-1
+=HeaderLanguage
+	.header-language
+		.header-language-active
+			@apply flex items-center
+			li:not(.wpml-ls-current-language)
+				@apply hidden
+		.header-language-list
+			li.wpml-ls-current-language
+				@apply hidden
+=header-Dropmenu($translate: 1rem,$duration: 0.3s,$easing: ease,$origin: top)
+	&>a
+		@apply relative z-[10]
+	&>ul
+		@apply absolute left-auto z-5 opacity-0 invisible pointer-events-none
+		top: 100%
+		transform: translateY($translate)
+		transform-origin: $origin
+		transition: opacity $duration $easing, transform $duration $easing, visibility $duration $easing
+		&::before
+			content: ''
+			@apply absolute left-0 w-full h-[60px]
+			top: -60px
+	&:hover
+		&>ul
+			@apply opacity-100 visible pointer-events-auto
+			transform: translateY(0)
+
+=language-Drop
+	&>ul
+		@apply relative inline-block px-5 border border-white rounded-full
+		@apply bg-white/20
+		@content
+		&>li
+			@apply relative text-white body-1 uppercase cursor-pointer
+			&>a
+				@apply flex items-center gap-1 py-1
+				img
+					@apply size-8 flex-shrink-0 hidden
+				span
+					@apply body-1
+				&::after
+					content: 'arrow_drop_down'
+					@apply font-IconGoogle font-bold  title-20 transition-300
+			&:hover
+				&>ul
+					@apply opacity-100 visible pointer-events-auto translate-y-0 pt-2
+			a
+				@apply  w-full
+			&>ul
+				@apply flex flex-col opacity-0 invisible pointer-events-none absolute top-full left-0 min-w-max transition-300 translate-y-2 z-10
+				@apply w-full
+				li
+					@apply relative text-white body-1  uppercase
+					a
+						@apply block w-full
+						img
+							@apply size-8 flex-shrink-0 hidden
+						span
+							@apply body-1
+						&:hover
+							@apply text-primary-1
+=embla
+	.embla
+		.embla__viewport
+			@apply overflow-hidden
+			.embla__container
+				@apply flex
+				@content
+=move-twice-state($dir: right, $color: null)
+	@if $color
+		&::before
+			color: $color
+	@if $dir == right
+		&::after
+			transform: translate(calc(150% - 50%), -50%)
+			opacity: 0
+		&::before
+			transform: translate(-50%, -50%)
+			opacity: 1
+	@if $dir == left
+		&::after
+			transform: translate(calc(-150% - 50%), -50%)
+			opacity: 0
+		&::before
+			transform: translate(-50%, -50%)
+			opacity: 1
+	@if $dir == up
+		&::after
+			transform: translate(-50%, calc(-150% - 50%))
+			opacity: 0
+		&::before
+			transform: translate(-50%, -50%)
+			opacity: 1
+	@if $dir == down
+		&::after
+			transform: translate(-50%, calc(150% - 50%))
+			opacity: 0
+		&::before
+			transform: translate(-50%, -50%)
+			opacity: 1
+
+=move-twice-icon($content: '\f061', $dir: right, $size: 20, $weight: 400, $color: currentColor, $sq: null, $hoverColor: null)
+	$box-size: if($sq, $sq, $size)
+	@if $box-size
+		width: setVw(strip-unit($box-size) * 0.7, strip-unit($box-size))
+		height: setVw(strip-unit($box-size) * 0.7, strip-unit($box-size))
+	@apply relative flex-shrink-0 flex-center overflow-hidden
+	&::after,
+	&::before
+		content: $content
+		@apply font-awesome absolute transition-300
+		color: $color
+		font-weight: $weight
+		font-size: setVw(strip-unit($size) * 0.7, strip-unit($size))
+		top: 50%
+		left: 50%
+		transform: translate(-50%, -50%)
+	&::after
+		opacity: 1
+	&::before
+		opacity: 0
+	// Setup vị trí chờ ban đầu
+	@if $dir == right
+		&::before
+			transform: translate(calc(-150% - 50%), -50%)
+	@if $dir == left
+		&::before
+			transform: translate(calc(50% + 150%), -50%)
+	@if $dir == up
+		&::before
+			transform: translate(-50%, calc(50% + 150%))
+	@if $dir == down
+		&::before
+			transform: translate(-50%, calc(-150% - 50%))
+	.group:hover &, &:hover
+		+move-twice-state($dir, $hoverColor)
+
+=move-twice-gg($content: 'arrow_forward', $dir: right, $size: 20, $weight: 400, $color: currentColor, $sq: null, $hoverColor: null)
+	$box-size: if($sq, $sq, $size)
+	@if $box-size
+		width: setVw(strip-unit($box-size) * 0.7, strip-unit($box-size))
+		height: setVw(strip-unit($box-size) * 0.7, strip-unit($box-size))
+	@apply relative flex-shrink-0 flex-center overflow-hidden
+	&::after,
+	&::before
+		content: $content
+		@apply font-IconGoogle absolute transition-300
+		color: $color
+		font-weight: $weight
+		font-size: setVw(strip-unit($size) * 0.7, strip-unit($size))
+		top: 50%
+		left: 50%
+		transform: translate(-50%, -50%)
+		text-transform: none
+	&::after
+		opacity: 1
+	&::before
+		opacity: 0
+	@if $dir == right
+		&::before
+			transform: translate(calc(-150% - 50%), -50%)
+	@if $dir == left
+		&::before
+			transform: translate(calc(50% + 150%), -50%)
+	@if $dir == up
+		&::before
+			transform: translate(-50%, calc(50% + 150%))
+	@if $dir == down
+		&::before
+			transform: translate(-50%, calc(-150% - 50%))
+	.group:hover &, &:hover
+		+move-twice-state($dir, $hoverColor)
+=move-twice-svg($url, $size: 20, $dir: right)
+	@apply relative flex-shrink-0 flex items-center justify-center overflow-hidden
+	@if $size
+		width: setVw(strip-unit($size) * 0.7, strip-unit($size))
+		height: setVw(strip-unit($size) * 0.7, strip-unit($size))
+
+	&::after,
+	&::before
+		content: ''
+		position: absolute
+		width: 100%
+		height: 100%
+		background: url('#{$url}') no-repeat center / contain
+		@apply transition-500
+		top: 50%
+		left: 50%
+		transform: translate(-50%, -50%)
+	&::after
+		opacity: 1
+	&::before
+		opacity: 0
+	@if $dir == right
+		&::before
+			transform: translate(calc(-150% - 50%), -50%)
+	@if $dir == left
+		&::before
+			transform: translate(calc(50% + 150%), -50%)
+	@if $dir == up
+		&::before
+			transform: translate(-50%, calc(50% + 150%))
+	@if $dir == down
+		&::before
+			transform: translate(-50%, calc(-150% - 50%))
+	.group:hover &, &:hover
+		+move-twice-state($dir)
+=grid-res($mb: 1, $md: 2, $lg: 3, $xl: null, $xxl: null)
+	display: grid
+	grid-template-columns: repeat($mb, minmax(0, 1fr))
+	@if $md
+		@screen md
+			grid-template-columns: repeat($md, minmax(0, 1fr))
+	@if $lg
+		@screen lg
+			grid-template-columns: repeat($lg, minmax(0, 1fr))
+	@if $xl
+		@screen xl
+			grid-template-columns: repeat($xl, minmax(0, 1fr))
+	@if $xxl
+		@screen 2xl
+			grid-template-columns: repeat($xxl, minmax(0, 1fr))
+=res($min: null, $max: null)
+	@if $min and $max
+		@media (min-width: $min) and (max-width: $max)
+			@content
+	@else if $min
+		@media (min-width: $min)
+			@content
+	@else if $max
+		@media (max-width: $max)
+			@content
+=make-columns($columns, $gap)
+	$gap-rem: rr($gap)
+	// Bước 1: Tính toán số lượng khoảng trống (gap) cần trừ trên một hàng
+	$space-subtracted: calc((#{$columns} - 1) * #{$gap-rem} / #{$columns})
+	// Bước 2: Ráp vào thuộc tính flex để trình duyệt tự xử lý
+	flex: 0 0 calc((100% / #{$columns}) - #{$space-subtracted})
+	max-width: calc((100% / #{$columns}) - #{$space-subtracted})
+
+=make-columns-res($gap, $cols-default, $sm: null, $md: null, $lg: null, $xl: null, $xxl: null)
+	+make-columns($cols-default, $gap)
+	@if $sm
+		@screen sm
+			+make-columns($sm, $gap)
+	@if $md
+		@screen md
+			+make-columns($md, $gap)
+	@if $lg
+		@screen lg
+			+make-columns($lg, $gap)
+	@if $xl
+		@screen xl
+			+make-columns($xl, $gap)
+	@if $xxl
+		@screen 2xl
+			+make-columns($xxl, $gap)
+
+// =====================================================================
+// BORDER GRADIENT MIXIN (Hỗ trợ cấu hình mỗi hướng / trục x-y)
+// =====================================================================
+// $bg: Màu nền gradient cho border
+// $radius: Border radius (Có thể truyền nhiều giá trị như CSS chuẩn: 10px 20px, 10px 20px 30px 40px)
+// $border-width: Độ dày viền (Dùng như Padding: 1px 0 cho trục y, hoặc 0 0 1px 0 cho border-bottom)
+=border-gradient($bg: var(--Linear, linear-gradient(86deg, #016C51 -4.31%, #089874 48.45%, #00543F 101.22%)), $radius: 999px, $border-width: 1px)
+	position: relative
+	border-radius: $radius
+	&::before
+		content: ''
+		position: absolute
+		inset: 0
+		border-radius: $radius
+		padding: $border-width
+		background: $bg
+		-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)
+		-webkit-mask-composite: xor
+		mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)
+		mask-composite: exclude
+		pointer-events: none

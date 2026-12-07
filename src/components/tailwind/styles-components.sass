@@ -1,0 +1,96 @@
+@layer components
+	// =========================================================================
+	// Filter Dropdown & Responsive Tab-Filter (Mobile-First Compact)
+	// =========================================================================
+	.filter-dropdown,
+	.gsap-tabs-filter
+		@apply relative w-full mt-4 lg:w-auto lg:mt-0
+		// Toggle button (chỉ hiện trên Mobile)
+		.filter-toggle
+			@apply lg:hidden flex-between-center-row w-full p-4 bg-white border border-gray-100 rounded-2 cursor-pointer select-none
+			i
+				@apply transition-300
+		// Menu dropdown thông thường
+		.filter-menu
+			@apply absolute right-0 mt-2 w-full bg-white border border-gray-100 rounded-2 shadow-lg opacity-0 invisible scale-95 transition-200 z-50
+			a
+				@apply block px-4 py-2 text-black transition-300
+				&:hover,
+				&.active
+					@apply bg-primary-1/10 text-primary-1 font-semibold
+		// Tabslet / GSAP Tab Triggers (Mobile: menu đổ xuống, Desktop: thanh hàng ngang)
+		ul.tabslet-tab,
+		ul.tab-triggers
+			@apply list-none p-0 m-0 hidden absolute top-full left-0 w-full bg-white z-50 shadow-lg mt-1
+			@screen lg
+				@apply flex items-center gap-3 static opacity-100 visible bg-transparent shadow-none mt-0
+			li
+				@apply w-full lg:w-auto
+				a
+					@apply block relative w-full py-4 px-6 border-b border-gray-50 rounded-2 text-black transition-300
+					@screen lg
+						@apply w-fit py-2 border-b-0
+					span
+						@apply relative z-10 transition-300
+
+				// Gộp chung hover và active để loại bỏ lặp code
+				&:hover a,
+				&.active a
+					@apply bg-primary-1/10 text-primary-1 font-semibold
+					@screen lg
+						@apply bg-transparent
+						span
+							@apply text-white
+						&::after
+							@apply opacity-0
+		// Trạng thái mở Dropdown (.active)
+		&.active
+			.filter-toggle
+				@apply border-primary-1
+				i
+					@apply rotate-180 text-primary-1
+			.filter-menu
+				@apply opacity-100 visible scale-100
+			ul.tabslet-tab,
+			ul.tab-triggers
+				@apply flex flex-col lg:flex-row
+	// =========================================================================
+	// GSAP Tabs: Scroll Ngang (Header.pug:L7-L18 - ul.tab-triggers nằm trực tiếp)
+	// =========================================================================
+	.gsap-tabs-wrapper > ul.tab-triggers,
+	.filter-scroll ul.tab-triggers,
+	.filter-scroll ul.tabslet-tab
+		@apply list-none p-0 m-0 flex items-center flex-nowrap gap-3 w-full static visible opacity-100 bg-transparent shadow-none
+		@apply overflow-x-auto select-none my-4
+		+scroll($width: 4px, $height: 4px, $thumb: var(--primary-1), $hover: var(--primary-2), $track: theme('colors.utility.100'))
+		@screen lg
+			@apply justify-center flex-wrap overflow-visible
+		li
+			@apply flex-shrink-0 w-auto
+			a
+				@apply block relative whitespace-nowrap w-fit px-6 py-2 rounded-2 text-black transition-300 border-0 bg-gray-50
+				span
+					@apply relative z-10 transition-300
+			// Trạng thái Hover & Active
+			&:hover a,
+			&.active a
+				@apply bg-primary-1 text-white font-semibold
+				span
+					@apply text-white
+				&::after
+					@apply opacity-0
+	// Tabslet content refactored for Swiper compatibility
+	.tabslet-content
+		display: block !important
+		visibility: hidden
+		height: 0
+		overflow: hidden
+		opacity: 0
+		pointer-events: none
+		// transition: opacity 0.3s ease (GSAP handles this now)
+		&.active
+			visibility: visible
+			height: auto
+			overflow: visible
+			opacity: 1
+			pointer-events: auto
