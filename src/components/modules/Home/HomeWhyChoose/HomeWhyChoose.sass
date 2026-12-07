@@ -55,10 +55,12 @@
 	.accordion-row
 		@apply flex-column items-start text-left w-full
 		@apply border-t-2 border-utility-border cursor-pointer
-		@apply transition-snappy
+		@apply transition-smooth
 		&:hover
 			.accordion-title
 				@apply text-primary-1
+			.accordion-circle
+				@apply border-primary-2
 		&.is-active
 			.accordion-circle
 				@apply bg-primary-2 border-primary-2
@@ -69,13 +71,15 @@
 			.accordion-title
 				@apply text-primary-1
 			.accordion-panel
-				@apply block
+				@apply opacity-100 pb-6
+				grid-template-rows: 1fr
 	.accordion-summary
 		@apply flex items-center gap-4 py-4 w-full
+		@apply transition-smooth
 	.accordion-circle
 		@apply relative flex-center shrink-0 rounded-full
 		@apply rem:w-[46px] rem:h-[46px] border-2 border-utility-border
-		@apply transition-snappy
+		@apply transition-smooth
 	.accordion-icon-box
 		@apply rem:w-[13px]
 	.accordion-icon-img
@@ -87,11 +91,13 @@
 	.accordion-icon-off, .accordion-icon-off .accordion-icon-img
 		@apply block
 	.accordion-title
-		@apply heading-6 text-utility-text transition-snappy
+		@apply heading-6 text-utility-text transition-smooth
 	.accordion-panel
-		@apply hidden pl-16 pb-6 w-full
+		@apply grid pl-16 pb-0 w-full opacity-0
+		grid-template-rows: 0fr
+		transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, padding-bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1)
 	.accordion-body
-		@apply body-2 text-primary-4 text-left
+		@apply overflow-hidden body-2 text-primary-4 text-left
 	.why-commits
 		@apply relative overflow-hidden pt-12 pb-16 px-4
 	.block-commits
@@ -174,11 +180,11 @@
 @screen lg
 	.section-home-why-choose
 		.deploy-layout
-			@apply flex-row items-center gap-0
+			@apply flex-row items-start gap-0
 		.deploy-media
 			@apply w-1/2
 		.deploy-content
-			@apply w-1/2 px-base
+			@apply w-1/2 px-base pt-16
 		.commits-slider
 			.swiper-slide
 				@apply w-[31%]
@@ -191,15 +197,15 @@
 		.deploy-media
 			@apply rem:pr-[40px]
 		.deploy-content
-			@apply rem:pl-[15px] rem:pr-[297px] rem:gap-[60px]
+			@apply rem:pl-[15px] rem:pr-[297px] rem:pt-[155px] rem:gap-[60px]
 		.deploy-accordion
 			@apply rem:pb-[40px]
 		.accordion-summary
-			@apply rem:py-[17px]
-		.accordion-row.is-active .accordion-summary
-			@apply rem:gap-[24px]
+			@apply rem:py-[17px] rem:gap-[24px]
 		.accordion-panel
-			@apply rem:pl-[70px] rem:pb-[44px]
+			@apply rem:pl-[70px]
+		.accordion-row.is-active .accordion-panel
+			@apply rem:pb-[44px]
 		.why-commits
 			@apply rem:pt-[80px] rem:pb-[120px] rem:px-[30px]
 		.block-commits

@@ -6,16 +6,27 @@ const homeWhyChoose = {
 		const rows = Array.from(document.querySelectorAll('[data-accordion-btn]'));
 		if (!rows.length) return;
 
+		const setActiveRow = (target) => {
+			rows.forEach((item) => {
+				const isCurrent = item === target;
+				item.classList.toggle('is-active', isCurrent);
+				item.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
+			});
+		};
+
 		rows.forEach((row) => {
+			row.addEventListener('mouseenter', () => {
+				if (!row.classList.contains('is-active')) {
+					setActiveRow(row);
+				}
+			});
 			row.addEventListener('click', () => {
 				const wasActive = row.classList.contains('is-active');
-				rows.forEach((item) => {
-					item.classList.remove('is-active');
-					item.setAttribute('aria-expanded', 'false');
-				});
-				if (!wasActive) {
-					row.classList.add('is-active');
-					row.setAttribute('aria-expanded', 'true');
+				if (wasActive) {
+					row.classList.remove('is-active');
+					row.setAttribute('aria-expanded', 'false');
+				} else {
+					setActiveRow(row);
 				}
 			});
 		});

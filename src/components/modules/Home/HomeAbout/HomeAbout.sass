@@ -1,6 +1,6 @@
 .section-home-about
 	@apply relative bg-white px-4
-	@apply pt-16 pb-base
+	@apply pt-16
 	.block-about
 		@apply w-full mx-auto max-w-[92%]
 		@apply 2xl:max-w-[calc(919/1920*100vw)]
@@ -21,13 +21,13 @@
 		@apply inline-flex flex-center gap-2 rounded-full
 		@apply rem:h-[48px] px-6 text-white heading-7
 		@apply transition-snappy
-		background-image: linear-gradient(90deg, rgba(128, 227, 86, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
+		background-image: linear-gradient(90deg, rgba(47, 51, 45, 0.6) 0%, rgba(198, 253, 156, 0.6) 51%, rgba(128, 227, 86, 0.6) 100%), linear-gradient(90deg, #5f8c42 0%, #5f8c42 100%)
 		.material-symbols-outlined
 			@apply title-20 leading-none
 		&:hover
 			filter: brightness(1.08)
 @screen xl
 	.section-home-about
-		@apply rem:pt-[120px] rem:pb-[80px] rem:px-[30px]
+		@apply rem:pt-[120px] rem:px-[30px]
 		.block-about
 			@apply gap-base

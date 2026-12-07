@@ -31,13 +31,19 @@ const homeServices = {
 	},
 	initFieldsTabs() {
 		const tabs = Array.from(document.querySelectorAll('[data-field-tab]'));
+		const bgs = Array.from(document.querySelectorAll('[data-field-bg]'));
 		if (!tabs.length) return;
 
+		const activateTab = (tab) => {
+			const targetIdx = tab.getAttribute('data-field-tab');
+			tabs.forEach((item) => item.classList.toggle('is-active', item === tab));
+			bgs.forEach((bg) => bg.classList.toggle('is-active', bg.getAttribute('data-field-bg') === targetIdx));
+		};
+
 		tabs.forEach((tab) => {
-			tab.addEventListener('click', () => {
-				tabs.forEach((item) => item.classList.remove('is-active'));
-				tab.classList.add('is-active');
-			});
+			tab.addEventListener('mouseenter', () => activateTab(tab));
+			tab.addEventListener('focus', () => activateTab(tab));
+			tab.addEventListener('click', () => activateTab(tab));
 		});
 	},
 	init() {

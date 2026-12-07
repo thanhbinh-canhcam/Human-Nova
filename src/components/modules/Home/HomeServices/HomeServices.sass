@@ -102,9 +102,16 @@
 			@apply absolute-full z-1 pointer-events-none
 			background-image: linear-gradient(180deg, rgba(0, 17, 2, 0.2) 0%, rgba(0, 17, 2, 0.4) 40%, #001102 100%)
 	.fields-bg
-		@apply absolute-full z-0 pointer-events-none
+		@apply absolute-full z-0 pointer-events-none overflow-hidden
+	.fields-bg-item
+		@apply absolute-full opacity-0 transition-smooth
+		transform: scale(1.04)
+		transition-duration: 600ms
 		img
 			@apply w-full h-full object-cover
+		&.is-active
+			@apply opacity-100
+			transform: scale(1)
 	.block-fields
 		@apply relative z-2 w-full mx-auto
 		@apply lg:max-w-[92%] 2xl:max-w-[calc(1296/1920*100vw)]
@@ -132,26 +139,33 @@
 	.fields-tabs
 		@apply grid grid-cols-1 gap-4 pt-8
 	.field-tab
-		@apply relative flex-column items-start text-left gap-3
-		@apply pt-5 pb-2 cursor-pointer transition-snappy
+		@apply relative flex-column items-start text-left gap-0
+		@apply pt-5 pb-2 cursor-pointer transition-smooth
 		@apply opacity-50
 		&::before
 			content: ""
 			@apply absolute top-0 left-0 right-0
-			@apply rem:h-[2px] opacity-0 transition-snappy
+			@apply rem:h-[2px] opacity-0 transition-smooth
+			transform: scaleX(0)
+			transform-origin: left center
 			background-image: linear-gradient(90deg, #80e356 0%, #c6fd9c 51%, #80e356 100%)
 		&:hover
-			@apply opacity-80
+			@apply opacity-90
 		&.is-active
 			@apply opacity-100
 			&::before
 				@apply opacity-100
-			.field-tab-desc
-				@apply block
+				transform: scaleX(1)
+			.field-tab-desc-wrap
+				@apply opacity-100
+				grid-template-rows: 1fr
 	.field-tab-title
 		@apply heading-4 text-white w-full
+	.field-tab-desc-wrap
+		@apply grid w-full opacity-0 transition-smooth
+		grid-template-rows: 0fr
 	.field-tab-desc
-		@apply body-2 text-white w-full hidden
+		@apply overflow-hidden block body-2 text-white w-full pt-3
 @screen md
 	.section-home-services
 		.services-hero-badge

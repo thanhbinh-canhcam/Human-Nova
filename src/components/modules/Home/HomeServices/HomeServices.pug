@@ -138,7 +138,14 @@ section.section-home-services#services(data-gsap-layout)
 									+MaterialIcon("arrow_right_alt")
 	.services-fields#fields
 		.fields-bg
-			+PugImg("figma/home-services/industries-bg.png")
+			.fields-bg-item.is-active(data-field-bg="0")
+				+Img("figma/home-services/industries-bg.png")
+			.fields-bg-item(data-field-bg="1")
+				+Img("figma/home-services/hero-banner.png")
+			.fields-bg-item(data-field-bg="2")
+				+Img("figma/home-services/service-4.png")
+			.fields-bg-item(data-field-bg="3")
+				+Img("figma/home-news/news-1.png")
 		.block-fields
 			.fields-top
 				span.fields-badge(data-gsap="fade-up") LĨNH VỰC HOẠT ĐỘNG
@@ -153,19 +160,23 @@ section.section-home-services#services(data-gsap-layout)
 			.fields-tabs
 				button.field-tab.is-active(type="button" data-field-tab="0")
 					span.field-tab-title Kinh doanh bán lẻ
-					span.field-tab-desc
-						| Chuỗi siêu thị, cửa hàng tiện lợi,
-						br
-						| điểm bán
+					span.field-tab-desc-wrap
+						span.field-tab-desc
+							| Chuỗi siêu thị, cửa hàng tiện lợi,
+							br
+							| điểm bán
 				button.field-tab(type="button" data-field-tab="1")
 					span.field-tab-title Chuỗi thức ăn nhanh
-					span.field-tab-desc Hệ thống cửa hàng QSR, nhân sự ca linh hoạt theo giờ cao điểm
+					span.field-tab-desc-wrap
+						span.field-tab-desc Hệ thống cửa hàng QSR, nhân sự ca linh hoạt theo giờ cao điểm
 				button.field-tab(type="button" data-field-tab="2")
 					span.field-tab-title
 						| Nhà máy sản xuất
 						br
 						| - Trang trại
-					span.field-tab-desc Đội ngũ công nhân dây chuyền, đóng gói và vận hành trang trại
+					span.field-tab-desc-wrap
+						span.field-tab-desc Đội ngũ công nhân dây chuyền, đóng gói và vận hành trang trại
 				button.field-tab(type="button" data-field-tab="3")
 					span.field-tab-title Vận tải - Kho vận
-					span.field-tab-desc Nhân sự điều phối, bốc xếp và kiểm kê kho vận toàn quốc
+					span.field-tab-desc-wrap
+						span.field-tab-desc Nhân sự điều phối, bốc xếp và kiểm kê kho vận toàn quốc

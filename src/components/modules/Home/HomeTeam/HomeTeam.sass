@@ -1,5 +1,5 @@
 .section-home-team
-	@apply relative overflow-hidden px-4 py-16
+	@apply relative overflow-clip px-4 py-16
 	background-image: linear-gradient(180deg, #ffffff 0%, #eaf8de 94.532%)
 	.team-deco
 		@apply absolute z-0 pointer-events-none opacity-5
@@ -51,7 +51,7 @@
 	.team-list
 		@apply flex-column w-full
 	.item-team
-		@apply relative flex-column gap-4 py-6 px-4
+		@apply relative flex-column gap-4 py-6 px-0
 		@apply border-t border-utility-border transition-smooth
 		.sub-item-position-wrap
 			@apply grid transition-smooth
@@ -62,8 +62,10 @@
 			transform: scale(0.94)
 		.sub-item-portrait
 			@apply hidden
+			img
+				@apply object-top
 		&.is-active
-			@apply bg-white z-2
+			@apply bg-white z-2 px-4
 			box-shadow: 0 8px 28px rgba(3, 39, 7, 0.06)
 			.sub-item-position-wrap
 				grid-template-rows: 1fr
@@ -103,16 +105,17 @@
 	.section-home-team
 		.item-team
 			@apply flex-row items-center justify-between
-			@apply rem:min-h-[128px] px-7 py-6
+			@apply rem:min-h-[128px] px-0 py-6
 			.sub-item-portrait-box
 				@apply block absolute pointer-events-none z-3
 				@apply w-[27.78%] m-0
-				right: 12.8%
+				right: 17%
 				top: 50%
 				transform: translateY(-50%) scale(0.92)
 			.sub-item-portrait
 				@apply block
 			&.is-active
+				@apply px-6
 				.sub-item-portrait-box
 					transform: translateY(-50%) scale(1)
 		.sub-item-main
@@ -125,6 +128,8 @@
 			@apply flex-row items-start justify-between rem:gap-[30px]
 		.team-left
 			@apply w-[calc(443/1296*100%)] shrink-0
+			@apply sticky top-28
+			@apply sticky top-28
 		.team-right
 			@apply w-[calc(823/1296*100%)] rem:pl-[60px]
 @screen xl
@@ -139,10 +144,9 @@
 		.team-right
 			@apply rem:gap-[40px]
 		.item-team
-			@apply rem:px-[29px] py-0
+			@apply px-0 py-0
 			&.is-active
-				.sub-item-arrow
-					@apply rem:mr-[23px]
+				@apply rem:pl-[29px] rem:pr-[23px]
 @keyframes teamDecoSpin
 	from
 		transform: rotate(0deg)
